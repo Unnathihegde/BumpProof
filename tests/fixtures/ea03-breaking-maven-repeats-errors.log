@@ -1,0 +1,30 @@
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR :
+[INFO] -------------------------------------------------------------
+[ERROR] /JRedisGraph/src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java:[10,27] cannot find symbol
+  symbol:   class Client
+  location: package redis.clients.jedis
+[ERROR] /JRedisGraph/src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java:[4,36] cannot find symbol
+  symbol:   class BasicRedisPipeline
+  location: package redis.clients.jedis.commands
+[ERROR] /JRedisGraph/src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java:[5,36] cannot find symbol
+  symbol:   class BinaryRedisPipeline
+  location: package redis.clients.jedis.commands
+...
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.818 s
+...
+[WARNING]
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.10.1:compile (default-compile) on project jredisgraph: Compilation failure: Compilation failure:
+[ERROR] /JRedisGraph/src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java:[10,27] cannot find symbol
+[ERROR]   symbol:   class Client
+[ERROR]   location: package redis.clients.jedis
+[ERROR] /JRedisGraph/src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java:[4,36] cannot find symbol
+[ERROR]   symbol:   class BasicRedisPipeline
+[ERROR]   location: package redis.clients.jedis.commands
+[ERROR] /JRedisGraph/src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java:[5,36] cannot find symbol
+[ERROR]   symbol:   class BinaryRedisPipeline
+[ERROR]   location: package redis.clients.jedis.commands

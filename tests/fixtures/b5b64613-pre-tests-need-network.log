@@ -1,0 +1,25 @@
+...
+[INFO] --- surefire:2.22.1:test (default-test) @ artifactory ---
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jfrog.hudson.ArtifactoryBuilderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.138 s - in org.jfrog.hudson.ArtifactoryBuilderTest
+[INFO] Running org.jfrog.hudson.jfpipelines.JFrogPipelinesHttpClientTest
+[ERROR] Tests run: 37, Failures: 35, Errors: 0, Skipped: 0, Time elapsed: 5.573 s <<< FAILURE! - in org.jfrog.hudson.jfpipelines.JFrogPipelinesHttpClientTest
+[ERROR] sendStatusTest(org.jfrog.hudson.jfpipelines.JFrogPipelinesHttpClientTest)  Time elapsed: 0.024 s  <<< FAILURE!
+java.lang.AssertionError: UnknownHostException: httpbin.org
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.jfrog.hudson.jfpipelines.JFrogPipelinesHttpClientTest.sendStatusTest(JFrogPipelinesHttpClientTest.java:158)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+...
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:49 min

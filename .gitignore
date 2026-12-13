@@ -1,0 +1,8 @@
+# scratch: third-party clone and generated evidence
+tools/
+logs/
+
+# python
+__pycache__/
+*.pyc
+.venv/
