@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "case": {
+    "sha": "f714a41f0ffe9720939d4980da5119d1f45bd770",
+    "path": "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\data\\benchmark\\f714a41f0ffe9720939d4980da5119d1f45bd770.json",
+    "project": "XChange",
+    "org": "knowm",
+    "url": "https://github.com/knowm/XChange/pull/4683",
+    "library": "com.pubnub:pubnub-gson",
+    "group": "com.pubnub",
+    "artifact": "pubnub-gson",
+    "old_version": "4.31.3",
+    "new_version": "6.3.2",
+    "update_type": "major",
+    "java": "11",
+    "expected_category": "COMPILATION_FAILURE",
+    "pre_command": "docker run ghcr.io/chains-project/breaking-updates:f714a41f0ffe9720939d4980da5119d1f45bd770-pre",
+    "breaking_command": "docker run ghcr.io/chains-project/breaking-updates:f714a41f0ffe9720939d4980da5119d1f45bd770-breaking"
+  },
+  "network_policy": {
+    "pre": "none",
+    "breaking": "none"
+  },
+  "images": {
+    "pre": {
+      "image": "ghcr.io/chains-project/breaking-updates:f714a41f0ffe9720939d4980da5119d1f45bd770-pre",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/XChange"
+      }
+    },
+    "breaking": {
+      "image": "ghcr.io/chains-project/breaking-updates:f714a41f0ffe9720939d4980da5119d1f45bd770-breaking",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/XChange"
+      }
+    }
+  },
+  "runs": {
+    "pre": {
+      "ran": true,
+      "kind": "pre",
+      "container": "bumpproof-f714a41f0ffe-pre-7815f0",
+      "image": "ghcr.io/chains-project/breaking-updates:f714a41f0ffe9720939d4980da5119d1f45bd770-pre",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-f714a41f0ffe-pre-7815f0",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:f714a41f0ffe9720939d4980da5119d1f45bd770-pre"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 196.7,
+      "log": "logs\\f714a41f0ffe9720939d4980da5119d1f45bd770-pre.log",
+      "stderr_log": "logs\\f714a41f0ffe9720939d4980da5119d1f45bd770-pre.stderr.log",
+      "build": "FAILURE",
+      "compiler_error_count": 0,
+      "compiler_error_count_unique": 0,
+      "compiler_error_duplicates": 0,
+      "first_compiler_error": null,
+      "first_error_block": null,
+      "raw_window": null,
+      "reason": "test_failure",
+      "sandbox_network": true
+    }
+  },
+  "classification": "PRE_FAILED",
+  "reason": "test_failure",
+  "breaking": {
+    "ran": false
+  }
+}

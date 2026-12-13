@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "case": {
+    "sha": "4aab2869639226035c999c282f31efba15648ea3",
+    "path": "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\data\\benchmark\\4aab2869639226035c999c282f31efba15648ea3.json",
+    "project": "http",
+    "org": "artipie",
+    "url": "https://github.com/artipie/http/pull/508",
+    "library": "com.artipie:asto-core",
+    "group": "com.artipie",
+    "artifact": "asto-core",
+    "old_version": "v1.13.0",
+    "new_version": "v1.15.3",
+    "update_type": "other",
+    "java": "11",
+    "expected_category": "COMPILATION_FAILURE",
+    "pre_command": "docker run ghcr.io/chains-project/breaking-updates:4aab2869639226035c999c282f31efba15648ea3-pre",
+    "breaking_command": "docker run ghcr.io/chains-project/breaking-updates:4aab2869639226035c999c282f31efba15648ea3-breaking"
+  },
+  "network_policy": {
+    "pre": "none",
+    "breaking": "none"
+  },
+  "images": {
+    "pre": {
+      "image": "ghcr.io/chains-project/breaking-updates:4aab2869639226035c999c282f31efba15648ea3-pre",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/http"
+      }
+    },
+    "breaking": {
+      "image": "ghcr.io/chains-project/breaking-updates:4aab2869639226035c999c282f31efba15648ea3-breaking",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/http"
+      }
+    }
+  },
+  "runs": {
+    "pre": {
+      "ran": true,
+      "kind": "pre",
+      "container": "bumpproof-4aab28696392-pre-4d28d2",
+      "image": "ghcr.io/chains-project/breaking-updates:4aab2869639226035c999c282f31efba15648ea3-pre",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-4aab28696392-pre-4d28d2",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:4aab2869639226035c999c282f31efba15648ea3-pre"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 41.4,
+      "log": "logs\\4aab2869639226035c999c282f31efba15648ea3-pre.log",
+      "stderr_log": "logs\\4aab2869639226035c999c282f31efba15648ea3-pre.stderr.log",
+      "build": "SUCCESS",
+      "compiler_error_count": 0,
+      "compiler_error_count_unique": 0,
+      "compiler_error_duplicates": 0,
+      "first_compiler_error": null,
+      "first_error_block": null,
+      "raw_window": null,
+      "reason": "enforcer",
+      "sandbox_network": false
+    },
+    "breaking": {
+      "ran": true,
+      "kind": "breaking",
+      "container": "bumpproof-4aab28696392-breaking-94a9b4",
+      "image": "ghcr.io/chains-project/breaking-updates:4aab2869639226035c999c282f31efba15648ea3-breaking",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-4aab28696392-breaking-94a9b4",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:4aab2869639226035c999c282f31efba15648ea3-breaking"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 11.2,
+      "log": "logs\\4aab2869639226035c999c282f31efba15648ea3-breaking.log",
+      "stderr_log": "logs\\4aab2869639226035c999c282f31efba15648ea3-breaking.stderr.log",
+      "build": "FAILURE",
+      "compiler_error_count": 4,
+      "compiler_error_count_unique": 2,
+      "compiler_error_duplicates": 2,
+      "first_compiler_error": "[ERROR] /http/src/main/java/com/artipie/security/policy/YamlPolicyFactory.java:[9,32] cannot find symbol",
+      "first_error_block": "[ERROR] /http/src/main/java/com/artipie/security/policy/YamlPolicyFactory.java:[9,32] cannot find symbol\n  symbol:   class Storages\n  location: package com.artipie.asto.factory",
+      "raw_window": "[INFO] Using 'UTF-8' encoding to copy filtered properties files.\n[INFO] skip non existing resourceDirectory /http/src/main/resources\n[INFO]\n[INFO] --- compiler:3.8.1:compile (default-compile) @ http ---\n[INFO] Compiling 130 source files to /http/target/classes\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /http/src/main/java/com/artipie/security/policy/YamlPolicyFactory.java:[9,32] cannot find symbol\n  symbol:   class Storages\n  location: package com.artipie.asto.factory\n[ERROR] /http/src/main/java/com/artipie/security/policy/YamlPolicyFactory.java:[43,25] cannot find symbol\n  symbol:   class Storages\n  location: class com.artipie.security.policy.YamlPolicyFactory\n[INFO] 2 errors\n[INFO] -------------------------------------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  6.885 s",
+      "reason": null,
+      "sandbox_network": false
+    }
+  },
+  "classification": "REPRODUCED_COMPILE_FAILURE",
+  "reason": null,
+  "contradicts_benchmark": false,
+  "breaking": {
+    "ran": true,
+    "kind": "breaking",
+    "container": "bumpproof-4aab28696392-breaking-94a9b4",
+    "image": "ghcr.io/chains-project/breaking-updates:4aab2869639226035c999c282f31efba15648ea3-breaking",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "bumpproof-4aab28696392-breaking-94a9b4",
+      "--network",
+      "none",
+      "--platform",
+      "linux/amd64",
+      "ghcr.io/chains-project/breaking-updates:4aab2869639226035c999c282f31efba15648ea3-breaking"
+    ],
+    "network": "none",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_s": 11.2,
+    "log": "logs\\4aab2869639226035c999c282f31efba15648ea3-breaking.log",
+    "stderr_log": "logs\\4aab2869639226035c999c282f31efba15648ea3-breaking.stderr.log",
+    "build": "FAILURE",
+    "compiler_error_count": 4,
+    "compiler_error_count_unique": 2,
+    "compiler_error_duplicates": 2,
+    "first_compiler_error": "[ERROR] /http/src/main/java/com/artipie/security/policy/YamlPolicyFactory.java:[9,32] cannot find symbol",
+    "first_error_block": "[ERROR] /http/src/main/java/com/artipie/security/policy/YamlPolicyFactory.java:[9,32] cannot find symbol\n  symbol:   class Storages\n  location: package com.artipie.asto.factory",
+    "raw_window": "[INFO] Using 'UTF-8' encoding to copy filtered properties files.\n[INFO] skip non existing resourceDirectory /http/src/main/resources\n[INFO]\n[INFO] --- compiler:3.8.1:compile (default-compile) @ http ---\n[INFO] Compiling 130 source files to /http/target/classes\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /http/src/main/java/com/artipie/security/policy/YamlPolicyFactory.java:[9,32] cannot find symbol\n  symbol:   class Storages\n  location: package com.artipie.asto.factory\n[ERROR] /http/src/main/java/com/artipie/security/policy/YamlPolicyFactory.java:[43,25] cannot find symbol\n  symbol:   class Storages\n  location: class com.artipie.security.policy.YamlPolicyFactory\n[INFO] 2 errors\n[INFO] -------------------------------------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  6.885 s",
+    "reason": null,
+    "sandbox_network": false
+  }
+}
