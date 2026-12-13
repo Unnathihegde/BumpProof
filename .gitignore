@@ -1,6 +1,10 @@
 # scratch: third-party clone and generated evidence
 tools/
 logs/
+work/
+
+# analyzer build output
+analyzer/target/
 
 # python
 __pycache__/

@@ -1,0 +1,24 @@
+{
+  "case": "ea03f6488449fcfe8cd0a678b4c64891e1427a32",
+  "note": "Required by step 2: the three Client uses in ContextedRedisGraph.java must be found, affected, and mapped to the class removal.",
+  "requiredUses": [
+    {
+      "file": "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
+      "line": 12,
+      "contains": ["Client"],
+      "requireAffected": true
+    },
+    {
+      "file": "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
+      "line": 142,
+      "contains": ["Client"],
+      "requireAffected": true
+    },
+    {
+      "file": "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
+      "line": 157,
+      "contains": ["Client"],
+      "requireAffected": true
+    }
+  ]
+}

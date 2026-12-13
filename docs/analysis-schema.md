@@ -1,0 +1,138 @@
+# Static analysis report schema (v1.0.0)
+
+Machine-readable schema: [`analyzer/schema/analysis.schema.json`](../analyzer/schema/analysis.schema.json).
+`scripts/analyze.py` validates every report against it before writing a success
+exit code, so a shape change cannot pass silently.
+
+The report answers one question: **which places in the `-pre` source use the old
+library, and which API change in the new jar can break each of them?**
+
+## Top level
+
+| field | meaning |
+|---|---|
+| `schemaVersion` | `"1.0.0"` |
+| `generatedAt` | UTC instant of generation |
+| `case` | case identity: `sha`, `project`, `library`, `oldVersion`, `newVersion`, `javaVersion`, `expectedCategory` |
+| `inputs` | provenance: images, source, jars, tools, classpath |
+| `apiChanges` | normalized jar diff (japicmp) |
+| `uses` | every resolved use of the old library in main + test source |
+| `unresolved` | every node the symbol solver could not resolve |
+| `compilerCrosscheck` | the real `-breaking` compiler errors matched against `uses` |
+| `summary` | counts by status, kind and file |
+| `warnings` | non-fatal problems (missing classpath entry, parse failure, …) |
+
+## `inputs`
+
+- `images.pre` / `images.breaking`: `ref`, `digest` (RepoDigest), `id`, and the
+  extraction container name.
+- `source`: extracted `-pre` project root, main/test source dirs, file counts,
+  `pruned` (generated paths removed after `docker cp`), the two `pom.xml`
+  hashes, and `pomChanged`.
+- `jars.old` / `jars.new`: host path, SHA-256, byte size, class-file major
+  version (52 = Java 8, 55 = Java 11).
+- `tools`: analyzer version, host JVM, japicmp and JavaParser versions,
+  `japicmpMode` (`library` when the in-process API was used).
+- `classpath.method`: the command that produced the real classpath
+  (`mvn -o -B -X test-compile`, or the `dependency:build-classpath` fallback),
+  its exit code, its log, and every jar path both as seen in the container and
+  as mapped onto the host m2 copy. `missing` lists entries that could not be
+  mapped; they are also repeated in `warnings`.
+- `typeSolverJars`: the exact jars given to the symbol solver, with hashes.
+
+## `apiChanges`
+
+One object per normalized change. `oldName`/`newName` depend on `kind`:
+
+| `kind` | `oldName` | `newName` |
+|---|---|---|
+| `class_removed`, `class_added` | fully-qualified class name | `null` |
+| `interface_removed`, `interface_added` | fully-qualified interface name | `null` |
+| `superclass_changed` | old superclass | new superclass |
+| `method_removed`, `method_added` | `Owner#name(paramTypes)` | `null` |
+| `return_type_changed` | `Owner#name(paramTypes)` | new return type |
+| `parameter_type_changed` | `Owner#name(paramTypes)` | `null` |
+| `field_removed`, `field_added` | `Owner#field` | `null` |
+| lowercase japicmp names (`method_now_final`, …) | member signature | `null` |
+
+Parameter types are erased to simple names (`java.lang.String` → `String`,
+`java.util.Map<String,List<Integer>>` → `Map`) so that bytecode signatures and
+JavaParser signatures can be compared. This is a documented limitation: two
+overloads that differ only by parameter package would collide.
+
+Renames are **not invented**. `Client` disappearing and `Connection` appearing
+are two records; deducing a rename from evidence is a later, separate step.
+
+## `uses`
+
+`kind` is one of `import`, `type_reference`, `extends`, `implements`,
+`annotation`, `method_call`, `constructor_call`, `field_access`, `override`,
+`inherited_implementation`.
+
+- `symbol`: FQN for types; `Owner#name(paramTypes)` for members.
+- `declaringType`: where the resolved member is actually declared (for
+  `jedis.getClient()` this is typically `BinaryJedis`, not `Jedis`).
+- `receiverType`: static type of the call's scope when it could be resolved
+  (`Jedis` for the example above). This is what inheritance checks use.
+- `returnType`: old declared return type of the member.
+- `status`:
+  - `affected`: linked to at least one `apiChanges` id in `changes`;
+  - `unaffected`: explicitly listed, `changes` empty, `reason` says why;
+  - `unresolved`: only used when a use itself could not be classified (the
+    normal failure path is the `unresolved` array).
+- `override`: a method annotated `@Override` whose matching declaration lives in
+  the old jar. Overrides are uses because removing the overridden method (or its
+  interface) turns the annotation into a compiler error.
+- `inherited_implementation`: a concrete project class implements a method that
+  one of its **project** interfaces declares directly, but does not implement it
+  itself. The implementation is inherited from a library supertype
+  (`declaringType` is that library type, `receiverType` is the project class).
+  Removing the inherited method leaves the class without an implementation, so
+  the class declaration stops compiling. The use is anchored at the class's
+  `extends` clause (or the class name).
+
+### Linking rules
+
+1. A type/import/`extends`/annotation use is affected if that type was removed.
+   `implements X` is also affected if `X` was removed.
+2. A member use whose declaring type was removed is affected by that removal.
+   A member use whose **receiver type** was removed is also affected: the
+   member may still exist, but the expression's declared type no longer does
+   (`Client client = ...; client.sendCommand(...)`).
+3. `inherited_implementation` uses are affected when the inherited method was
+   removed from the new jar, because the class no longer satisfies the
+   interface method that relied on it.
+4. A member use matching a removed signature is affected **unless the member is
+   still reachable in the new jar from the receiver's type hierarchy** (checked
+   with JavaParser against the new jar). If it is reachable on another type with
+   a different return type, the use is affected and the reason names both types.
+5. If the member was declared on a supertype of the resolved owner, the old
+   hierarchy is checked before applying the removal (search by
+   `name(params)` plus `receiverType` subtype test).
+6. A surviving method whose return type changed is marked affected, because any
+   caller that consumes the result as the old type fails to compile.
+7. Parameter-type changes are affected.
+8. Everything else is `unaffected` with a reason.
+
+## `unresolved`
+
+Every node that failed `resolve()` is recorded: `file`, `line`, `column`,
+`kind`, `code`, exception `reason`, and `inLibraryScope` (the file imports the
+library, or the line mentions it). Nothing is discarded; a report may legally
+contain zero unresolved symbols.
+
+## `compilerCrosscheck`
+
+Built from the unique `[ERROR] path.java:[line,col] message` diagnostics in
+`logs/<sha>-breaking.log` (duplicates from Maven's summary are collapsed).
+
+Each entry has `covered=true` only if an **affected** use exists at the same
+file and line, plus its `useIds`. Misses are never hidden:
+
+- `only unresolved node(s) at this line: …` — the scanner saw the line but could
+  not resolve it;
+- `uses exist at this line but none is marked affected: …` — a linking gap;
+- `no jedis-resolved use was found at this line` — the parser missed the node.
+
+`missed = uniqueErrors - covered`. This is a correctness check on the analyzer,
+not a property of the case.

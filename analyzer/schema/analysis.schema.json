@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bumpproof.local/schema/analysis-1.0.0.json",
+  "title": "BumpProof static analysis report",
+  "description": "Links uses of an old library in project source to the API changes in the new jar. Version 1.0.0. Field and enum semantics are documented in docs/analysis-schema.md.",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "case", "inputs", "apiChanges", "uses", "unresolved", "summary"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "generatedAt": {"type": "string", "format": "date-time"},
+    "case": {
+      "type": "object",
+      "required": ["sha", "project", "library", "oldVersion", "newVersion"],
+      "properties": {
+        "sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "project": {"type": ["string", "null"]},
+        "library": {"type": "string"},
+        "oldVersion": {"type": ["string", "null"]},
+        "newVersion": {"type": ["string", "null"]},
+        "javaVersion": {"type": ["string", "null"]},
+        "expectedCategory": {"type": ["string", "null"]}
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["images", "source", "jars", "tools", "classpath"],
+      "properties": {
+        "images": {
+          "type": "object",
+          "required": ["pre", "breaking"],
+          "properties": {
+            "pre": {"$ref": "#/$defs/image"},
+            "breaking": {"$ref": "#/$defs/image"}
+          }
+        },
+        "source": {
+          "type": "object",
+          "required": ["root", "mainDir", "testDir", "mainFiles", "testFiles", "pruned"],
+          "properties": {
+            "root": {"type": "string"},
+            "mainDir": {"type": "string"},
+            "testDir": {"type": "string"},
+            "mainFiles": {"type": "integer", "minimum": 0},
+            "testFiles": {"type": "integer", "minimum": 0},
+            "pruned": {"type": "array", "items": {"type": "string"}},
+            "prePomSha256": {"type": ["string", "null"]},
+            "breakingPomSha256": {"type": ["string", "null"]},
+            "pomChanged": {"type": "boolean"}
+          }
+        },
+        "jars": {
+          "type": "object",
+          "required": ["old", "new"],
+          "properties": {
+            "old": {"$ref": "#/$defs/jar"},
+            "new": {"$ref": "#/$defs/jar"}
+          }
+        },
+        "tools": {
+          "type": "object",
+          "required": ["analyzerVersion", "javaVersion", "japicmp", "javaparser", "japicmpMode"],
+          "properties": {
+            "analyzerVersion": {"type": "string"},
+            "javaVersion": {"type": "string"},
+            "japicmp": {"type": "string"},
+            "javaparser": {"type": "string"},
+            "japicmpMode": {"enum": ["library", "cli-xml"]}
+          }
+        },
+        "classpath": {
+          "type": "object",
+          "required": ["method", "exitCode", "jars", "containerJars", "missing"],
+          "properties": {
+            "method": {"type": ["string", "null"]},
+            "log": {"type": ["string", "null"]},
+            "jedisJar": {"type": ["string", "null"]},
+            "exitCode": {"type": "integer"},
+            "jars": {"type": "array", "items": {"type": "string"}},
+            "containerJars": {"type": "array", "items": {"type": "string"}},
+            "missing": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "typeSolverJars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "sha256"],
+            "properties": {
+              "path": {"type": "string"},
+              "sha256": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "apiChanges": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/apiChange"}
+    },
+    "uses": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/use"}
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/unresolved"}
+    },
+    "compilerCrosscheck": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["sourceLog", "uniqueErrors", "covered", "missed", "errors"],
+          "properties": {
+            "sourceLog": {"type": ["string", "null"]},
+            "uniqueErrors": {"type": "integer", "minimum": 0},
+            "covered": {"type": "integer", "minimum": 0},
+            "missed": {"type": "integer", "minimum": 0},
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["file", "line", "column", "message", "covered", "useIds"],
+                "properties": {
+                  "file": {"type": "string"},
+                  "line": {"type": "integer", "minimum": 0},
+                  "column": {"type": "integer", "minimum": 0},
+                  "message": {"type": "string"},
+                  "covered": {"type": "boolean"},
+                  "useIds": {"type": "array", "items": {"type": "string"}},
+                  "reason": {"type": ["string", "null"]}
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "required": ["usesTotal", "affected", "unaffected", "unresolvedUses", "unresolvedSymbolsTotal", "byKind", "byStatus", "byFile"],
+      "properties": {
+        "usesTotal": {"type": "integer", "minimum": 0},
+        "affected": {"type": "integer", "minimum": 0},
+        "unaffected": {"type": "integer", "minimum": 0},
+        "unresolvedUses": {"type": "integer", "minimum": 0},
+        "unresolvedSymbolsTotal": {"type": "integer", "minimum": 0},
+        "byKind": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "byStatus": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "byFile": {"type": "object", "additionalProperties": {"type": "integer"}}
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "image": {
+      "type": "object",
+      "required": ["ref", "digest"],
+      "properties": {
+        "ref": {"type": "string"},
+        "digest": {"type": ["string", "null"]},
+        "id": {"type": ["string", "null"]},
+        "container": {"type": ["string", "null"]}
+      }
+    },
+    "jar": {
+      "type": "object",
+      "required": ["path", "sha256", "version", "bytes", "classMajor"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "version": {"type": "string"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "classMajor": {"type": "integer", "minimum": 45}
+      }
+    },
+    "apiChange": {
+      "type": "object",
+      "required": ["id", "kind", "oldName", "description", "binaryCompatible", "sourceCompatible"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^C[0-9]{3,}$"},
+        "kind": {
+          "type": "string",
+          "description": "class_removed | class_added | interface_removed | interface_added | superclass_changed | method_removed | method_added | return_type_changed | parameter_type_changed | field_removed | field_added | constructor_removed | constructor_added | lowercase japicmp compatibility change names"
+        },
+        "oldName": {"type": ["string", "null"]},
+        "newName": {"type": ["string", "null"]},
+        "description": {"type": "string"},
+        "binaryCompatible": {"type": "boolean"},
+        "sourceCompatible": {"type": "boolean"}
+      }
+    },
+    "use": {
+      "type": "object",
+      "required": ["id", "file", "line", "column", "kind", "code", "symbol", "status", "changes", "reason"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^U[0-9]{3,}$"},
+        "file": {"type": "string"},
+        "line": {"type": "integer", "minimum": 0},
+        "column": {"type": "integer", "minimum": 0},
+        "kind": {
+          "enum": ["import", "type_reference", "extends", "implements", "annotation",
+                   "method_call", "constructor_call", "field_access", "override",
+                   "inherited_implementation"]
+        },
+        "code": {"type": "string"},
+        "symbol": {"type": "string"},
+        "declaringType": {"type": ["string", "null"]},
+        "receiverType": {"type": ["string", "null"]},
+        "returnType": {"type": ["string", "null"]},
+        "status": {"enum": ["affected", "unaffected", "unresolved"]},
+        "changes": {"type": "array", "items": {"type": "string"}},
+        "reason": {"type": ["string", "null"]}
+      }
+    },
+    "unresolved": {
+      "type": "object",
+      "required": ["id", "file", "line", "column", "kind", "code", "reason", "inLibraryScope"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^X[0-9]{3,}$"},
+        "file": {"type": "string"},
+        "line": {"type": "integer", "minimum": 0},
+        "column": {"type": "integer", "minimum": 0},
+        "kind": {"type": "string"},
+        "code": {"type": "string"},
+        "reason": {"type": "string"},
+        "inLibraryScope": {"type": "boolean"}
+      }
+    }
+  }
+}
