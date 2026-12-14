@@ -9,7 +9,6 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.github.javaparser.resolution.TypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.JarTypeSolver;
-import com.github.javaparser.symbolsolver.resolution.typesolvers.JavaParserTypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.ReflectionTypeSolver;
 
 import java.io.IOException;
@@ -81,23 +80,7 @@ public final class AnalyzerMain {
         JarDiff.Result diff = JarDiff.compare(oldJar, m.jars.oldJar.version,
                 newJar, m.jars.newJar.version, classpath, libraryArtifact);
 
-        CombinedTypeSolver scanSolver = new CombinedTypeSolver();
-        scanSolver.add(new ReflectionTypeSolver());
-        for (Path dir : mainDirs) {
-            if (Files.isDirectory(dir)) {
-                scanSolver.add(new JavaParserTypeSolver(dir.toFile()));
-            }
-        }
-        for (Path dir : testDirs) {
-            if (Files.isDirectory(dir)) {
-                scanSolver.add(new JavaParserTypeSolver(dir.toFile()));
-            }
-        }
-        for (Path jar : classpath) {
-            if (Files.isRegularFile(jar)) {
-                scanSolver.add(new JarTypeSolver(jar.toString()));
-            }
-        }
+        CombinedTypeSolver scanSolver = ScanSolver.create(mainDirs, testDirs, classpath);
 
         List<Path> sources = new ArrayList<>();
         for (Path dir : mainDirs) {

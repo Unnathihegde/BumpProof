@@ -4,9 +4,6 @@ import bumpproof.analyzer.model.ApiChange;
 import bumpproof.analyzer.model.Unresolved;
 import bumpproof.analyzer.model.Use;
 import com.github.javaparser.resolution.TypeSolver;
-import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
-import com.github.javaparser.symbolsolver.resolution.typesolvers.JavaParserTypeSolver;
-import com.github.javaparser.symbolsolver.resolution.typesolvers.ReflectionTypeSolver;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -189,6 +186,42 @@ class SourceScanTest {
     }
 
     @Test
+    void jdkHttpServerTypesResolve(@TempDir Path dir) throws Exception {
+        Path file = write(dir, "src/main/java/demo/UsesHttpExchange.java",
+                "package demo;\n"
+                        + "import com.sun.net.httpserver.HttpExchange;\n"
+                        + "class UsesHttpExchange {\n"
+                        + "  void handle(final HttpExchange exchange) {}\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        assertTrue(r.unresolved.isEmpty(),
+                "JDK com.sun.net.httpserver types must resolve: " + r.unresolved);
+        assertTrue(r.uses.isEmpty());
+    }
+
+    @Test
+    void analyzerClasspathTypesStayUnresolved(@TempDir Path dir) throws Exception {
+        Path file = write(dir, "src/main/java/demo/UsesAnalyzerClass.java",
+                "package demo;\n"
+                        + "import com.github.javaparser.JavaParser;\n"
+                        + "class UsesAnalyzerClass {\n"
+                        + "  JavaParser parser;\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        boolean recorded = false;
+        for (Unresolved u : r.unresolved) {
+            if ("type".equals(u.kind)) {
+                recorded = true;
+            }
+        }
+        assertTrue(recorded, "analyzer classpath must not become resolvable");
+    }
+
+    @Test
     void unresolvedParentOfImplicitSuperIsRecorded(@TempDir Path dir) throws Exception {
         Path file = write(dir, "src/main/java/demo/Child.java",
                 "package demo;\n"
@@ -220,14 +253,13 @@ class SourceScanTest {
         };
     }
 
-    private static SourceScan.Result scan(Path root, Path file) {
+    private static SourceScan.Result scan(Path root, Path file) throws Exception {
         return scanWithSources(root, file);
     }
 
-    private static SourceScan.Result scanWithSources(Path root, Path file) {
-        TypeSolver solver = new CombinedTypeSolver(
-                new ReflectionTypeSolver(),
-                new JavaParserTypeSolver(root.resolve("src/main/java").toFile()));
+    private static SourceScan.Result scanWithSources(Path root, Path file) throws Exception {
+        TypeSolver solver = ScanSolver.create(
+                List.of(root.resolve("src/main/java")), List.of(), List.of());
         List<Path> files = new ArrayList<>();
         files.add(file);
         return new SourceScan(solver, root, List.of("demo.library")).scan(files);

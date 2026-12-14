@@ -71,7 +71,9 @@ are two records; deducing a rename from evidence is a later, separate step.
 Scope: a symbol is a use only when its declaring type's package appears in the
 old or new library jar. The package set is read from the jar entries (not from
 the Maven group id), so project types, JDK types, and unrelated dependencies are
-outside scope.
+outside scope. The scan solver adds a package-narrow resolver for the JDK's
+`com.sun.net.httpserver` package so those JDK types resolve without exposing
+the analyzer's own classpath.
 
 `kind` is one of `import`, `type_reference`, `extends`, `implements`,
 `annotation`, `method_call`, `constructor_call`, `field_access`, `override`,

@@ -1,6 +1,6 @@
 {
   "schemaVersion" : "1.0.0",
-  "generatedAt" : "2026-12-14T15:09:47.156330Z",
+  "generatedAt" : "2026-12-14T15:16:03.258441800Z",
   "inputs" : {
     "images" : {
       "pre" : {
@@ -9682,7 +9682,7 @@
     "column" : 9,
     "kind" : "method_call",
     "code" : "assertThat(requestHeader(HEADER_NAME, mockMatcher).retrieveValue(req),",
-    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.lang.String, typeParametersMap=TypeParametersMap{nameToValue={}}}}}}}, ReferenceType{jav...",
+    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Object, typeParametersMap=TypeParametersMap{nameToValue={}}}, ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.la...",
     "inLibraryScope" : false
   }, {
     "id" : "X012",
@@ -9691,7 +9691,7 @@
     "column" : 17,
     "kind" : "method_call",
     "code" : "is(allOf(notNullValue(), contains(HEADER_VALUE1, HEADER_VALUE2))));",
-    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.lang.String, typeParametersMap=TypeParametersMap{nameToValue={}}}}}}}, ReferenceType{jav...",
+    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Object, typeParametersMap=TypeParametersMap{nameToValue={}}}, ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.la...",
     "inLibraryScope" : false
   }, {
     "id" : "X013",
@@ -9700,7 +9700,7 @@
     "column" : 9,
     "kind" : "method_call",
     "code" : "assertThat(requestHeader(NO_VALUE_HEADER, mockMatcher).retrieveValue(req),",
-    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.lang.String, typeParametersMap=TypeParametersMap{nameToValue={}}}}}}}, ReferenceType{jav...",
+    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Object, typeParametersMap=TypeParametersMap{nameToValue={}}}, ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.la...",
     "inLibraryScope" : false
   }, {
     "id" : "X014",
@@ -9709,7 +9709,7 @@
     "column" : 17,
     "kind" : "method_call",
     "code" : "is(allOf(notNullValue(), contains(\"\"))));",
-    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.lang.String, typeParametersMap=TypeParametersMap{nameToValue={}}}}}}}, ReferenceType{jav...",
+    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Object, typeParametersMap=TypeParametersMap{nameToValue={}}}, ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.la...",
     "inLibraryScope" : false
   }, {
     "id" : "X015",
@@ -9718,7 +9718,7 @@
     "column" : 9,
     "kind" : "method_call",
     "code" : "assertThat(requestParameter(PARAMETER_NAME, mockMatcher).retrieveValue(req),",
-    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.lang.String, typeParametersMap=TypeParametersMap{nameToValue={}}}}}}}, ReferenceType{jav...",
+    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Object, typeParametersMap=TypeParametersMap{nameToValue={}}}, ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.la...",
     "inLibraryScope" : false
   }, {
     "id" : "X016",
@@ -9727,7 +9727,7 @@
     "column" : 17,
     "kind" : "method_call",
     "code" : "is(allOf(notNullValue(), contains(PARAMETER_VALUE1, PARAMETER_VALUE2))));",
-    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.lang.String, typeParametersMap=TypeParametersMap{nameToValue={}}}}}}}, ReferenceType{jav...",
+    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Object, typeParametersMap=TypeParametersMap{nameToValue={}}}, ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.la...",
     "inLibraryScope" : false
   }, {
     "id" : "X017",
@@ -9736,7 +9736,7 @@
     "column" : 9,
     "kind" : "method_call",
     "code" : "assertThat(requestParameter(NO_VALUE_PARAMETER_NAME, mockMatcher).retrieveValue(req),",
-    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.lang.String, typeParametersMap=TypeParametersMap{nameToValue={}}}}}}}, ReferenceType{jav...",
+    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Object, typeParametersMap=TypeParametersMap{nameToValue={}}}, ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.la...",
     "inLibraryScope" : false
   }, {
     "id" : "X018",
@@ -9745,694 +9745,10 @@
     "column" : 17,
     "kind" : "method_call",
     "code" : "is(allOf(notNullValue(), contains(\"\"))));",
-    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.lang.String, typeParametersMap=TypeParametersMap{nameToValue={}}}}}}}, ReferenceType{jav...",
+    "reason" : "IllegalStateException: Equivalent types are: [ReferenceType{java.lang.Object, typeParametersMap=TypeParametersMap{nameToValue={}}}, ReferenceType{java.lang.Iterable, typeParametersMap=TypeParametersMap{nameToValue={java.lang.Iterable.T=WildcardUsage{type=EXTENDS, boundedType=ReferenceType{java.la...",
     "inLibraryScope" : false
   }, {
     "id" : "X019",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkHandler.java",
-    "line" : 22,
-    "column" : 29,
-    "kind" : "type",
-    "code" : "class JdkHandler implements HttpHandler {",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpHandler",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X020",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkHandler.java",
-    "line" : 31,
-    "column" : 5,
-    "kind" : "override",
-    "code" : "@Override",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X021",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkHandler.java",
-    "line" : 32,
-    "column" : 30,
-    "kind" : "type",
-    "code" : "public void handle(final HttpExchange httpExchange) throws IOException {",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X022",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkHandler.java",
-    "line" : 33,
-    "column" : 29,
-    "kind" : "method_call",
-    "code" : "final Request req = RequestUtils.convert(httpExchange);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X023",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkHandler.java",
-    "line" : 43,
-    "column" : 17,
-    "kind" : "method_call",
-    "code" : "httpExchange.getResponseHeaders().add(key, value);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getResponseHeaders().add(key, value) : httpExchange.getResponseHeaders()",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X024",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkHandler.java",
-    "line" : 47,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "httpExchange.sendResponseHeaders(stubResponse.getStatus(), body.length > 0 ? body.length : -1);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.sendResponseHeaders(stubResponse.getStatus(), body.length > 0 ? body.length : -1) : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X025",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkHandler.java",
-    "line" : 50,
-    "column" : 41,
-    "kind" : "method_call",
-    "code" : "OutputStream outputStream = httpExchange.getResponseBody();",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getResponseBody() : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X026",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkStubHttpServer.java",
-    "line" : 24,
-    "column" : 19,
-    "kind" : "type",
-    "code" : "private final HttpServer server;",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpServer",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X027",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkStubHttpServer.java",
-    "line" : 30,
-    "column" : 22,
-    "kind" : "method_call",
-    "code" : "server = HttpServer.create(new InetSocketAddress(port), 0);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in HttpServer.create(new InetSocketAddress(port), 0) : HttpServer",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X028",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkStubHttpServer.java",
-    "line" : 43,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "server.createContext(\"/\", new JdkHandler(ruleProvider));",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in server.createContext(\"/\", new JdkHandler(ruleProvider)) : server",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X029",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkStubHttpServer.java",
-    "line" : 48,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "server.start();",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in server.start() : server",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X030",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkStubHttpServer.java",
-    "line" : 53,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "server.stop(0);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in server.stop(0) : server",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X031",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkStubHttpServer.java",
-    "line" : 58,
-    "column" : 16,
-    "kind" : "method_call",
-    "code" : "return server.getAddress().getPort();",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in server.getAddress().getPort() : server.getAddress()",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X032",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 22,
-    "column" : 34,
-    "kind" : "type",
-    "code" : "static Request convert(final HttpExchange httpExchange) throws IOException {",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X033",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 23,
-    "column" : 41,
-    "kind" : "method_call",
-    "code" : "final Request.Builder builder = Request.builder()",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X034",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 24,
-    "column" : 25,
-    "kind" : "method_call",
-    "code" : ".method(httpExchange.getRequestMethod())",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getRequestMethod() : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X035",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 25,
-    "column" : 29,
-    "kind" : "method_call",
-    "code" : ".requestURI(httpExchange.getRequestURI())",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getRequestURI() : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X036",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 26,
-    "column" : 23,
-    "kind" : "method_call",
-    "code" : ".body(IOUtils.toByteArray(httpExchange.getRequestBody()));",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X037",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 26,
-    "column" : 43,
-    "kind" : "method_call",
-    "code" : ".body(IOUtils.toByteArray(httpExchange.getRequestBody()));",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getRequestBody() : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X038",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 28,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "addEncoding(builder, httpExchange);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X039",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 29,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "addHeaders(builder, httpExchange);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X040",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 35,
-    "column" : 66,
-    "kind" : "type",
-    "code" : "static void addEncoding(final Request.Builder builder, final HttpExchange httpExchange) {",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X041",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 36,
-    "column" : 36,
-    "kind" : "method_call",
-    "code" : "final String contentType = httpExchange.getRequestHeaders().getFirst(\"Content-Type\");",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getRequestHeaders().getFirst(\"Content-Type\") : httpExchange.getRequestHeaders()",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X042",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 49,
-    "column" : 73,
-    "kind" : "type",
-    "code" : "private static void addHeaders(final Request.Builder builder, final HttpExchange httpExchange) {",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X043",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 50,
-    "column" : 15,
-    "kind" : "type",
-    "code" : "final Headers requestHeaders = httpExchange.getRequestHeaders();",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X044",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 50,
-    "column" : 40,
-    "kind" : "method_call",
-    "code" : "final Headers requestHeaders = httpExchange.getRequestHeaders();",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getRequestHeaders() : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X045",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 51,
-    "column" : 33,
-    "kind" : "method_call",
-    "code" : "for (final String key : requestHeaders.keySet()) {",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in requestHeaders.keySet() : requestHeaders",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X046",
-    "file" : "jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/RequestUtils.java",
-    "line" : 52,
-    "column" : 39,
-    "kind" : "method_call",
-    "code" : "for (final String value : requestHeaders.get(key)) {",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in requestHeaders.get(key) : requestHeaders",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X047",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 71,
-    "column" : 13,
-    "kind" : "type",
-    "code" : "private HttpExchange httpExchange;",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X048",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 75,
-    "column" : 13,
-    "kind" : "type",
-    "code" : "private Headers mockResponseHeaders;",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X049",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 85,
-    "column" : 29,
-    "kind" : "method_call",
-    "code" : "this.httpExchange = mock(HttpExchange.class);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X050",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 85,
-    "column" : 34,
-    "kind" : "type",
-    "code" : "this.httpExchange = mock(HttpExchange.class);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X051",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 86,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getRequestMethod()).thenReturn(METHOD);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in when(httpExchange.getRequestMethod()).thenReturn(METHOD) : when(httpExchange.getRequestMethod())",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X052",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 86,
-    "column" : 14,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getRequestMethod()).thenReturn(METHOD);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getRequestMethod() : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X053",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 87,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getRequestURI()).thenReturn(REQUEST_URI);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in when(httpExchange.getRequestURI()).thenReturn(REQUEST_URI) : when(httpExchange.getRequestURI())",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X054",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 87,
-    "column" : 14,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getRequestURI()).thenReturn(REQUEST_URI);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getRequestURI() : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X055",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 88,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getRequestBody()).thenReturn(new ByteArrayInputStream(REQUEST_BODY));",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in when(httpExchange.getRequestBody()).thenReturn(new ByteArrayInputStream(REQUEST_BODY)) : when(httpExchange.getRequestBody())",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X056",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 88,
-    "column" : 14,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getRequestBody()).thenReturn(new ByteArrayInputStream(REQUEST_BODY));",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getRequestBody() : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X057",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 90,
-    "column" : 15,
-    "kind" : "type",
-    "code" : "final Headers requestHeaders = new Headers();",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X058",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 90,
-    "column" : 40,
-    "kind" : "constructor_call",
-    "code" : "final Headers requestHeaders = new Headers();",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X059",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 90,
-    "column" : 44,
-    "kind" : "type",
-    "code" : "final Headers requestHeaders = new Headers();",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X060",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 91,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "requestHeaders.add(REQUEST_HEADER1, REQUEST_HEADER1_VALUE1);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in requestHeaders.add(REQUEST_HEADER1, REQUEST_HEADER1_VALUE1) : requestHeaders",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X061",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 92,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "requestHeaders.add(REQUEST_HEADER1, REQUEST_HEADER1_VALUE2);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in requestHeaders.add(REQUEST_HEADER1, REQUEST_HEADER1_VALUE2) : requestHeaders",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X062",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 93,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "requestHeaders.add(REQUEST_HEADER2, REQUEST_HEADER2_VALUE1);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in requestHeaders.add(REQUEST_HEADER2, REQUEST_HEADER2_VALUE1) : requestHeaders",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X063",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 94,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "requestHeaders.add(CONTENT_TYPE_HEADER, CONTENT_TYPE_VALUE);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in requestHeaders.add(CONTENT_TYPE_HEADER, CONTENT_TYPE_VALUE) : requestHeaders",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X064",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 95,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getRequestHeaders()).thenReturn(requestHeaders);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X065",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 95,
-    "column" : 14,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getRequestHeaders()).thenReturn(requestHeaders);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getRequestHeaders() : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X066",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 99,
-    "column" : 36,
-    "kind" : "method_call",
-    "code" : "this.mockResponseHeaders = mock(Headers.class);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X067",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 99,
-    "column" : 41,
-    "kind" : "type",
-    "code" : "this.mockResponseHeaders = mock(Headers.class);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X068",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 100,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getResponseHeaders()).thenReturn(mockResponseHeaders);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X069",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 100,
-    "column" : 14,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getResponseHeaders()).thenReturn(mockResponseHeaders);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getResponseHeaders() : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X070",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 103,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getResponseBody()).thenReturn(mockResponseStream);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in when(httpExchange.getResponseBody()).thenReturn(mockResponseStream) : when(httpExchange.getResponseBody())",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X071",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 103,
-    "column" : 14,
-    "kind" : "method_call",
-    "code" : "when(httpExchange.getResponseBody()).thenReturn(mockResponseStream);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in httpExchange.getResponseBody() : httpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X072",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 128,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "new JdkHandler(mockManager).handle(httpExchange);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X073",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 132,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "verify(mockResponseHeaders).add(eq(RESPONSE_HEADER1), eq(RESPONSE_HEADER1_VALUE1));",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in verify(mockResponseHeaders).add(eq(RESPONSE_HEADER1), eq(RESPONSE_HEADER1_VALUE1)) : verify(mockResponseHeaders)",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X074",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 133,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "verify(mockResponseHeaders).add(eq(RESPONSE_HEADER1), eq(RESPONSE_HEADER1_VALUE2));",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in verify(mockResponseHeaders).add(eq(RESPONSE_HEADER1), eq(RESPONSE_HEADER1_VALUE2)) : verify(mockResponseHeaders)",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X075",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 134,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "verify(mockResponseHeaders).add(eq(RESPONSE_HEADER2), eq(RESPONSE_HEADER2_VALUE1));",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in verify(mockResponseHeaders).add(eq(RESPONSE_HEADER2), eq(RESPONSE_HEADER2_VALUE1)) : verify(mockResponseHeaders)",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X076",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 135,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "verifyNoMoreInteractions(mockResponseHeaders);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X077",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 137,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "verify(httpExchange).sendResponseHeaders(RESPONSE_STATUS, RESPONSE_BODY.length());",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in verify(httpExchange).sendResponseHeaders(RESPONSE_STATUS, RESPONSE_BODY.length()) : verify(httpExchange)",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X078",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 147,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "new JdkHandler(mockManager).handle(httpExchange);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X079",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/JdkHandlerTest.java",
-    "line" : 149,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "verify(httpExchange).sendResponseHeaders(RESPONSE_STATUS, -1);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in verify(httpExchange).sendResponseHeaders(RESPONSE_STATUS, -1) : verify(httpExchange)",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X080",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 31,
-    "column" : 13,
-    "kind" : "type",
-    "code" : "private Headers requestHeaders;",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X081",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 33,
-    "column" : 13,
-    "kind" : "type",
-    "code" : "private HttpExchange mockHttpExchange;",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X082",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 37,
-    "column" : 31,
-    "kind" : "constructor_call",
-    "code" : "this.requestHeaders = new Headers();",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X083",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 37,
-    "column" : 35,
-    "kind" : "type",
-    "code" : "this.requestHeaders = new Headers();",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X084",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 39,
-    "column" : 33,
-    "kind" : "method_call",
-    "code" : "this.mockHttpExchange = mock(HttpExchange.class);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X085",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 39,
-    "column" : 38,
-    "kind" : "type",
-    "code" : "this.mockHttpExchange = mock(HttpExchange.class);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X086",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 40,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "when(mockHttpExchange.getRequestHeaders()).thenReturn(requestHeaders);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : Headers",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X087",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 40,
-    "column" : 14,
-    "kind" : "method_call",
-    "code" : "when(mockHttpExchange.getRequestHeaders()).thenReturn(requestHeaders);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in mockHttpExchange.getRequestHeaders() : mockHttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X088",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 46,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "this.requestHeaders.add(CONTENT_TYPE_HEADER, CONTENT_TYPE_WITH_ENCODING);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in this.requestHeaders.add(CONTENT_TYPE_HEADER, CONTENT_TYPE_WITH_ENCODING) : this.requestHeaders",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X089",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 49,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "RequestUtils.addEncoding(builder, mockHttpExchange);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X090",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 57,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "this.requestHeaders.add(CONTENT_TYPE_HEADER, CONTENT_TYPE_NO_ENCODING);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in this.requestHeaders.add(CONTENT_TYPE_HEADER, CONTENT_TYPE_NO_ENCODING) : this.requestHeaders",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X091",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 60,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "RequestUtils.addEncoding(builder, mockHttpExchange);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X092",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 69,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "RequestUtils.addEncoding(builder, mockHttpExchange);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X093",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 77,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "this.requestHeaders.add(CONTENT_TYPE_HEADER, CONTENT_TYPE_CRIPPLED);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol in this.requestHeaders.add(CONTENT_TYPE_HEADER, CONTENT_TYPE_CRIPPLED) : this.requestHeaders",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X094",
-    "file" : "jadler-jdk/src/test/java/net/jadler/stubbing/server/jdk/RequestUtilsTest.java",
-    "line" : 80,
-    "column" : 9,
-    "kind" : "method_call",
-    "code" : "RequestUtils.addEncoding(builder, mockHttpExchange);",
-    "reason" : "UnsolvedSymbolException: Unsolved symbol : HttpExchange",
-    "inLibraryScope" : false
-  }, {
-    "id" : "X095",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java",
     "line" : 43,
     "column" : 15,
@@ -10517,7 +9833,7 @@
     "affected" : 7,
     "unaffected" : 14,
     "unresolvedUses" : 0,
-    "unresolvedSymbolsTotal" : 95,
+    "unresolvedSymbolsTotal" : 19,
     "byKind" : {
       "constructor_call" : 3,
       "extends" : 1,
@@ -10534,7 +9850,7 @@
       "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java" : 15
     }
   },
-  "warnings" : [ "inherited-implementation scan failed for jadler-jdk/src/main/java/net/jadler/stubbing/server/jdk/JdkHandler.java: UnsolvedSymbolException{context='null', name='HttpExchange', cause='null'}" ],
+  "warnings" : [ ],
   "case" : {
     "sha" : "0e8625f492854a78c0e1ceff67b2abd7e081d42b",
     "project" : "jadler",

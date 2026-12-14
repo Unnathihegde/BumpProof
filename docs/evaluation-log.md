@@ -150,6 +150,43 @@ Rerunning both cases produced no analysis changes:
 The regenerated reports contain the same uses, statuses, unresolved symbols and
 compiler-crosscheck results as the run before this fix.
 
+### Follow-up: resolve JDK `com.sun.net.httpserver` in the scan (Group A)
+
+The 76 `jadler-jdk` unresolved entries were caused by the default
+`ReflectionTypeSolver`, which is JRE-only and accepts only `java.` / `javax.`
+names. The fix adds a package-narrow solver for the JDK's
+`com.sun.net.httpserver` package. It deliberately does **not** use
+`ReflectionTypeSolver(false)`: a non-JDK class that exists only on the
+analyzer's own classpath must stay unresolved. That is guarded by
+`analyzerClasspathTypesStayUnresolved`; `jdkHttpServerTypesResolve` failed
+before the fix and passes after it.
+
+Reruns:
+
+| Case | Uses | Affected | Unaffected | Unresolved | Compiler errors covered |
+|---|---:|---:|---:|---:|---:|
+| `ea03` | 304 | 96 | 208 | 4 | 79/79 |
+| `0e8625` before | 21 | 7 | 14 | 95 | 6/8 |
+| `0e8625` after | 21 | 7 | 14 | 19 | 6/8 |
+
+`ea03` did not change at all. In `0e8625`:
+
+- 76 Group A unresolved entries disappeared.
+- No use was added or removed, and no verdict changed. Affected stays 7 and
+  unaffected stays 14.
+- The remaining 19 unresolved entries are exactly the three other groups:
+  3 fully-qualified-name failures, 8 Hamcrest generic-equivalence failures,
+  and 8 fluent-chain failures. None mentions Jetty.
+- The 8 generic-equivalence entries remain at the same lines and kinds, but
+  their exception text changed from an `Iterable`-first list to an
+  `Object`-first list. This is a message/order change in the same JavaParser
+  failure, not a new unresolved node.
+- Coverage is unchanged at 6/8. The two misses are the Jetty
+  override/class-level gaps, not resolver gaps.
+
+Known limitations, deliberately not fixed: Groups B, C and D above, and the
+two coverage misses at `JadlerHandler.java:25` and `:39`.
+
 ## Caveats
 
 - Error coverage measures recall against the compiler, not precision. The 14
@@ -157,6 +194,6 @@ compiler-crosscheck results as the run before this fix.
   separately: 11 have a surviving member or constructor in the new hierarchy
   and look like false positives, while 3 (`U093`, `U094`, `U138`) are genuinely
   broken by removed types/members.
-- Unresolved symbols are never dropped. On `0e8625` they are almost entirely
-  JDK `com.sun.net.httpserver` types, project DSL/types, and Hamcrest generics;
-  none can hide a Jetty use.
+- Unresolved symbols are never dropped. After the Group A fix, `0e8625` has 19:
+  3 fully-qualified-name failures, 8 Hamcrest generic-equivalence failures, and
+  8 fluent-chain failures. None can hide a Jetty use.

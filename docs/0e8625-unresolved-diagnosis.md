@@ -123,26 +123,26 @@ super constructor still exists, so the class-level abstract-method error has no
 affected use. This is a linking/coverage gap in the Jetty path, not an
 unresolved-symbol gap.
 
-## Proposed fixes (waiting for approval)
+## Fix status
 
-1. **Group A (76 entries).** Add `new ReflectionTypeSolver(false)` (or a narrow
-   `ClassLoaderTypeSolver` for `com.sun.*`) to the scan solver so JDK
-   `jdk.httpserver` classes resolve. Expected: unresolved drops from 95 to 19;
-   no new Jetty uses, because `com.sun.net.httpserver` is not in the library
-   package set. Risk: `jreOnly=false` also exposes analyzer-classpath classes,
-   so use a narrow solver or place it after the source/jar solvers.
-2. **Group B (3 entries).** Add a fallback for qualified type/field names: on
-   `resolve()` failure, retry `solver.solveType(fullName)` (types) or resolve
-   the scope's type before resolving the field. Expected: 19 -> 16 unresolved;
-   no affected-count change. Risk: a wrong fallback could mis-resolve a name,
-   so use it only on the exception path and add regression tests.
-3. **Groups C and D (16 entries).** These are JavaParser limitations in
-   project/Hamcrest code, not Jetty uses. Recommended: leave them as documented
-   limitations, or upgrade JavaParser and retest. No false negative is hidden
-   in the Jetty scope.
-4. **Coverage misses.** Separate from unresolved. Covering them needs an
+1. **Group A (76 entries) — fixed.** A package-narrow `ClassLoaderTypeSolver`
+   for `com.sun.net.httpserver` was added to the scan solver. It deliberately
+   does not use `ReflectionTypeSolver(false)`, so analyzer-classpath types stay
+   unresolved; a regression test covers that. `0e8625` unresolved went from 95
+   to 19, with no new uses and no changed verdicts. The remaining 19 are
+   Groups B, C and D below.
+2. **Group B (3 entries) — known limitation, not fixed.** A fallback for fully
+   qualified type/field names would be needed. The proposed fallback is to retry
+   `solver.solveType(fullName)` for types, or resolve the scope type before the
+   field. Expected: 19 -> 16 unresolved; no affected-count change. Risk: a
+   wrong fallback could mis-resolve a name, so it should be used only on the
+   exception path and covered by regression tests.
+3. **Groups C and D (16 entries) — known limitations, not fixed.** These are
+   JavaParser limitations in project/Hamcrest code. No Jetty use is hidden in
+   this scope.
+4. **Coverage misses — known limitations, not fixed.** Covering them needs an
    `override`/class-level rule for a removed supertype method whose replacement
-   changed parameter packages, not a resolver change. Proposed only if the
-   coverage gap matters more than the false-positive risk.
+   changed parameter packages, not a resolver change.
 
-No analyzer code was changed for this diagnosis.
+The Group A fix did not change `ea03`: 304 uses, 96 affected, 208 unaffected,
+4 unresolved, 79/79 covered.
