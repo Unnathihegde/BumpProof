@@ -101,6 +101,31 @@ class SourceScanTest {
                 "demo.library.Base#<init>(String)"), constructors);
     }
 
+    @Test
+    void anonymousObjectCreationIsAConstructorCallOnTheSupertype(@TempDir Path dir) throws Exception {
+        write(dir, "src/main/java/demo/library/Base.java",
+                "package demo.library;\n"
+                        + "public class Base {\n"
+                        + "  public Base() {}\n"
+                        + "}\n");
+        Path file = write(dir, "src/main/java/demo/WithAnon.java",
+                "package demo;\n"
+                        + "import demo.library.Base;\n"
+                        + "class WithAnon {\n"
+                        + "  Object f() { return new Base() {}; }\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        List<String> constructors = new ArrayList<>();
+        for (Use u : r.uses) {
+            if ("constructor_call".equals(u.kind)) {
+                constructors.add(u.symbol);
+            }
+        }
+        assertEquals(List.of("demo.library.Base#<init>()"), constructors);
+    }
+
     private static SourceScan.Result scan(Path root, Path file) {
         return scanWithSources(root, file);
     }
