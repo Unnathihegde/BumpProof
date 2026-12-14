@@ -84,7 +84,11 @@ outside scope.
   (`Jedis` for the example above). This is what inheritance checks use.
 - `returnType`: old declared return type of the member.
 - `status`:
-  - `affected`: linked to at least one `apiChanges` id in `changes`;
+  - `affected`: linked to at least one `apiChanges` id in `changes`. This means
+    the referenced old type/signature was removed or changed under the rules
+    below; it does **not** mean javac will certainly reject the line. A
+    surviving overload or constructor can still accept the call, and a compiler
+    error can occur on a line with no affected use (a coverage miss).
   - `unaffected`: explicitly listed, `changes` empty, `reason` says why;
   - `unresolved`: only used when a use itself could not be classified (the
     normal failure path is the `unresolved` array).
@@ -150,7 +154,11 @@ Built from the unique `[ERROR] path.java:[line,col] message` diagnostics in
 `logs/<sha>-breaking.log` (duplicates from Maven's summary are collapsed).
 
 Each entry has `covered=true` only if an **affected** use exists at the same
-file and line, plus its `useIds`. Misses are never hidden:
+file and line, plus its `useIds`. This is a one-directional recall/coverage
+check, not a claim that "affected" and "fails to compile" are the same thing:
+an affected use may have no compiler error on its line (another overload still
+accepts the call), and an error may have no affected use (a miss). Misses are
+never hidden:
 
 - `only unresolved node(s) at this line: …` — the scanner saw the line but could
   not resolve it;
@@ -158,4 +166,7 @@ file and line, plus its `useIds`. Misses are never hidden:
 - `no library-resolved use was found at this line` — the parser missed the node.
 
 `missed = uniqueErrors - covered`. This is a correctness check on the analyzer,
-not a property of the case.
+not a property of the case. `scripts/analyze.py` prints the same coverage, and
+the evaluation-log table's "Compiler errors covered" column uses it; none of
+these is a precision metric that requires every affected use to be a compiler
+error.
