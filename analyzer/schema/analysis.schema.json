@@ -40,6 +40,8 @@
             "root": {"type": "string"},
             "mainDir": {"type": "string"},
             "testDir": {"type": "string"},
+            "mainDirs": {"type": "array", "items": {"type": "string"}},
+            "testDirs": {"type": "array", "items": {"type": "string"}},
             "mainFiles": {"type": "integer", "minimum": 0},
             "testFiles": {"type": "integer", "minimum": 0},
             "pruned": {"type": "array", "items": {"type": "string"}},
@@ -73,7 +75,7 @@
           "properties": {
             "method": {"type": ["string", "null"]},
             "log": {"type": ["string", "null"]},
-            "jedisJar": {"type": ["string", "null"]},
+            "libraryJar": {"type": ["string", "null"]},
             "exitCode": {"type": "integer"},
             "jars": {"type": "array", "items": {"type": "string"}},
             "containerJars": {"type": "array", "items": {"type": "string"}},

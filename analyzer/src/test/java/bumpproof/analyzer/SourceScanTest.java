@@ -66,7 +66,7 @@ class SourceScanTest {
         TypeSolver solver = new CombinedTypeSolver(new ReflectionTypeSolver());
         List<Path> files = new ArrayList<>();
         files.add(file);
-        return new SourceScan(solver, root).scan(files);
+        return new SourceScan(solver, root, List.of("demo.library")).scan(files);
     }
 
     private static Path write(Path root, String rel, String content) throws Exception {

@@ -58,6 +58,8 @@ public final class AnalysisReport {
         public String root;
         public String mainDir;
         public String testDir;
+        public List<String> mainDirs = new ArrayList<>();
+        public List<String> testDirs = new ArrayList<>();
         public int mainFiles;
         public int testFiles;
         public List<String> pruned = new ArrayList<>();
@@ -92,7 +94,7 @@ public final class AnalysisReport {
     public static final class ClasspathInfo {
         public String method;
         public String log;
-        public String jedisJar;
+        public String libraryJar;
         public int exitCode;
         public List<String> jars = new ArrayList<>();
         public List<String> containerJars = new ArrayList<>();

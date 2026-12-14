@@ -66,20 +66,33 @@ public final class AnalyzerMain {
         Path oldJar = Paths.get(m.jars.oldJar.path);
         Path newJar = Paths.get(m.jars.newJar.path);
         Path sourceRoot = Paths.get(m.source.root);
-        Path mainDir = Paths.get(m.source.mainDir);
-        Path testDir = Paths.get(m.source.testDir);
+        List<Path> mainDirs = sourceDirs(m.source.mainDirs, m.source.mainDir);
+        List<Path> testDirs = sourceDirs(m.source.testDirs, m.source.testDir);
         List<Path> classpath = new ArrayList<>();
         for (String s : m.classpath.jars) {
             classpath.add(Paths.get(s));
         }
+        if (m.libraryPackages == null || m.libraryPackages.isEmpty()) {
+            throw new IllegalStateException(
+                    "manifest has no libraryPackages; re-run scripts/analyze.py");
+        }
+        String libraryArtifact = artifactOf(m.caseInfo.library);
 
         JarDiff.Result diff = JarDiff.compare(oldJar, m.jars.oldJar.version,
-                newJar, m.jars.newJar.version, classpath);
+                newJar, m.jars.newJar.version, classpath, libraryArtifact);
 
         CombinedTypeSolver scanSolver = new CombinedTypeSolver();
         scanSolver.add(new ReflectionTypeSolver());
-        scanSolver.add(new JavaParserTypeSolver(mainDir.toFile()));
-        scanSolver.add(new JavaParserTypeSolver(testDir.toFile()));
+        for (Path dir : mainDirs) {
+            if (Files.isDirectory(dir)) {
+                scanSolver.add(new JavaParserTypeSolver(dir.toFile()));
+            }
+        }
+        for (Path dir : testDirs) {
+            if (Files.isDirectory(dir)) {
+                scanSolver.add(new JavaParserTypeSolver(dir.toFile()));
+            }
+        }
         for (Path jar : classpath) {
             if (Files.isRegularFile(jar)) {
                 scanSolver.add(new JarTypeSolver(jar.toString()));
@@ -87,14 +100,19 @@ public final class AnalyzerMain {
         }
 
         List<Path> sources = new ArrayList<>();
-        addJavaFiles(mainDir, sources);
-        addJavaFiles(testDir, sources);
+        for (Path dir : mainDirs) {
+            addJavaFiles(dir, sources);
+        }
+        for (Path dir : testDirs) {
+            addJavaFiles(dir, sources);
+        }
         sources.sort(Comparator.comparing(Path::toString));
 
-        SourceScan.Result scan = new SourceScan(scanSolver, sourceRoot).scan(sources);
+        SourceScan.Result scan = new SourceScan(scanSolver, sourceRoot,
+                m.libraryPackages).scan(sources);
 
-        TypeSolver oldSolver = jarSolver(oldJar, classpath);
-        TypeSolver newSolver = jarSolver(newJar, classpath);
+        TypeSolver oldSolver = jarSolver(oldJar, classpath, libraryArtifact);
+        TypeSolver newSolver = jarSolver(newJar, classpath, libraryArtifact);
         Linker linker = new Linker(diff.changes,
                 new JavaParserHierarchyProbe(newSolver),
                 new JavaParserHierarchyProbe(oldSolver));
@@ -132,6 +150,8 @@ public final class AnalyzerMain {
         report.inputs.source.root = m.source.root;
         report.inputs.source.mainDir = m.source.mainDir;
         report.inputs.source.testDir = m.source.testDir;
+        report.inputs.source.mainDirs = dirStrings(m.source.mainDirs, m.source.mainDir);
+        report.inputs.source.testDirs = dirStrings(m.source.testDirs, m.source.testDir);
         report.inputs.source.mainFiles = m.source.mainFiles;
         report.inputs.source.testFiles = m.source.testFiles;
         report.inputs.source.pruned = m.source.pruned;
@@ -145,7 +165,7 @@ public final class AnalyzerMain {
         report.inputs.tools.javaVersion = System.getProperty("java.version");
         report.inputs.classpath.method = m.classpath.method;
         report.inputs.classpath.log = m.classpath.log;
-        report.inputs.classpath.jedisJar = m.classpath.jedisJar;
+        report.inputs.classpath.libraryJar = m.classpath.libraryJar;
         report.inputs.classpath.exitCode = m.classpath.exitCode;
         report.inputs.classpath.jars = m.classpath.jars;
         report.inputs.classpath.containerJars = m.classpath.containerJars;
@@ -247,18 +267,59 @@ public final class AnalyzerMain {
         return out;
     }
 
-    private static TypeSolver jarSolver(Path jar, List<Path> classpath) throws IOException {
+    private static TypeSolver jarSolver(Path jar, List<Path> classpath,
+                                        String libraryArtifact) throws IOException {
         CombinedTypeSolver solver = new CombinedTypeSolver();
         solver.add(new ReflectionTypeSolver());
         solver.add(new JarTypeSolver(jar.toString()));
+        String libraryPrefix = libraryArtifact + "-";
         for (Path p : classpath) {
             String name = p.getFileName().toString();
-            if (name.startsWith("jedis-") || p.equals(jar) || !Files.isRegularFile(p)) {
+            if (name.startsWith(libraryPrefix) || p.equals(jar) || !Files.isRegularFile(p)) {
                 continue;
             }
             solver.add(new JarTypeSolver(p.toString()));
         }
         return solver;
+    }
+
+    /** Manifest v2 lists every module; a v1 manifest has a single dir. */
+    private static List<Path> sourceDirs(List<String> dirs, String legacy) {
+        List<Path> out = new ArrayList<>();
+        if (dirs != null) {
+            for (String s : dirs) {
+                if (s != null && !s.isEmpty()) {
+                    out.add(Paths.get(s));
+                }
+            }
+        }
+        if (out.isEmpty() && legacy != null && !legacy.isEmpty()) {
+            out.add(Paths.get(legacy));
+        }
+        return out;
+    }
+
+    private static List<String> dirStrings(List<String> dirs, String legacy) {
+        List<String> out = new ArrayList<>();
+        if (dirs != null) {
+            for (String s : dirs) {
+                if (s != null && !s.isEmpty()) {
+                    out.add(s);
+                }
+            }
+        }
+        if (out.isEmpty() && legacy != null && !legacy.isEmpty()) {
+            out.add(legacy);
+        }
+        return out;
+    }
+
+    private static String artifactOf(String library) {
+        if (library == null) {
+            return "";
+        }
+        int colon = library.indexOf(':');
+        return colon < 0 ? library : library.substring(colon + 1);
     }
 
     private static void addJavaFiles(Path dir, List<Path> out) throws IOException {

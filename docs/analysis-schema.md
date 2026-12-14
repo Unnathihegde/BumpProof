@@ -28,7 +28,9 @@ library, and which API change in the new jar can break each of them?**
   extraction container name.
 - `source`: extracted `-pre` project root, main/test source dirs, file counts,
   `pruned` (generated paths removed after `docker cp`), the two `pom.xml`
-  hashes, and `pomChanged`.
+  hashes, and `pomChanged`. `mainDirs`/`testDirs` list every module's
+  `src/{main,test}/java`; the singular `mainDir`/`testDir` repeat the first one
+  (they are the whole list for a single-module project).
 - `jars.old` / `jars.new`: host path, SHA-256, byte size, class-file major
   version (52 = Java 8, 55 = Java 11).
 - `tools`: analyzer version, host JVM, japicmp and JavaParser versions,
@@ -36,8 +38,9 @@ library, and which API change in the new jar can break each of them?**
 - `classpath.method`: the command that produced the real classpath
   (`mvn -o -B -X test-compile`, or the `dependency:build-classpath` fallback),
   its exit code, its log, and every jar path both as seen in the container and
-  as mapped onto the host m2 copy. `missing` lists entries that could not be
-  mapped; they are also repeated in `warnings`.
+  as mapped onto the host m2 copy. `libraryJar` is the classpath's copy of the
+  updated dependency. `missing` lists entries that could not be mapped; they
+  are also repeated in `warnings`.
 - `typeSolverJars`: the exact jars given to the symbol solver, with hashes.
 
 ## `apiChanges`
@@ -64,6 +67,11 @@ Renames are **not invented**. `Client` disappearing and `Connection` appearing
 are two records; deducing a rename from evidence is a later, separate step.
 
 ## `uses`
+
+Scope: a symbol is a use only when its declaring type's package appears in the
+old or new library jar. The package set is read from the jar entries (not from
+the Maven group id), so project types, JDK types, and unrelated dependencies are
+outside scope.
 
 `kind` is one of `import`, `type_reference`, `extends`, `implements`,
 `annotation`, `method_call`, `constructor_call`, `field_access`, `override`,
@@ -132,7 +140,7 @@ file and line, plus its `useIds`. Misses are never hidden:
 - `only unresolved node(s) at this line: …` — the scanner saw the line but could
   not resolve it;
 - `uses exist at this line but none is marked affected: …` — a linking gap;
-- `no jedis-resolved use was found at this line` — the parser missed the node.
+- `no library-resolved use was found at this line` — the parser missed the node.
 
 `missed = uniqueErrors - covered`. This is a correctness check on the analyzer,
 not a property of the case.

@@ -32,6 +32,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -39,8 +40,6 @@ import java.util.Set;
 
 /** JavaParser + symbol solver pass over the -pre main and test sources. */
 public final class SourceScan {
-    public static final String LIB_PREFIX = "redis.clients.jedis";
-
     public static final class Result {
         public final List<Use> uses = new ArrayList<>();
         public final List<Unresolved> unresolved = new ArrayList<>();
@@ -49,14 +48,17 @@ public final class SourceScan {
 
     private final TypeSolver solver;
     private final Path projectRoot;
+    private final List<String> libraryPrefixes;
     private final JavaParser parser;
     private final Set<String> useKeys = new LinkedHashSet<>();
     private final Set<String> unresolvedKeys = new LinkedHashSet<>();
     private final Result result = new Result();
 
-    public SourceScan(TypeSolver solver, Path projectRoot) {
+    public SourceScan(TypeSolver solver, Path projectRoot,
+                      Collection<String> libraryPrefixes) {
         this.solver = solver;
         this.projectRoot = projectRoot;
+        this.libraryPrefixes = new ArrayList<>(libraryPrefixes);
         ParserConfiguration config = new ParserConfiguration()
                 .setSymbolResolver(new JavaSymbolSolver(solver));
         this.parser = new JavaParser(config);
@@ -79,8 +81,7 @@ public final class SourceScan {
             return;
         }
         String[] lines = source.split("\n", -1);
-        boolean importsLibrary = source.contains("import redis.clients.jedis")
-                || source.contains("import static redis.clients.jedis");
+        boolean importsLibrary = importsLibrary(source);
 
         ParseResult<CompilationUnit> parsed;
         try {
@@ -97,7 +98,7 @@ public final class SourceScan {
 
         for (ImportDeclaration imp : cu.findAll(ImportDeclaration.class)) {
             String name = imp.getNameAsString();
-            if (name.startsWith(LIB_PREFIX)) {
+            if (inLibrary(name)) {
                 addUse(rel, imp, "import", name, name, null, null, lineText(lines, imp));
             }
         }
@@ -386,13 +387,26 @@ public final class SourceScan {
         result.unresolved.add(u);
     }
 
-    private static boolean mentionsLibrary(String code) {
+    private boolean importsLibrary(String source) {
+        for (String prefix : libraryPrefixes) {
+            if (source.contains("import " + prefix + ".")
+                    || source.contains("import static " + prefix + ".")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean mentionsLibrary(String code) {
         if (code == null) {
             return false;
         }
-        String lower = code.toLowerCase();
-        return lower.contains("jedis") || code.contains("Client") || code.contains("Pipeline")
-                || code.contains("Transaction");
+        for (String prefix : libraryPrefixes) {
+            if (code.contains(prefix)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean insideImport(Node node) {
@@ -455,7 +469,20 @@ public final class SourceScan {
         return out;
     }
 
-    public static boolean inLibrary(String fqn) {
-        return fqn != null && fqn.startsWith(LIB_PREFIX);
+    /** True when the FQN belongs to one of the packages found in the library jars. */
+    private boolean inLibrary(String fqn) {
+        if (fqn == null) {
+            return false;
+        }
+        for (String prefix : libraryPrefixes) {
+            if (fqn.equals(prefix)) {
+                return true;
+            }
+            if (fqn.startsWith(prefix) && fqn.length() > prefix.length()
+                    && fqn.charAt(prefix.length()) == '.') {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -4,14 +4,17 @@
 Pipeline
 --------
 1. Extract, without starting the project: source and ~/.m2 out of the -pre and
-   -breaking images with `docker create` + `docker cp`.
+   -breaking images with `docker create` + `docker cp`. The project root and
+   the updated library's two jars come from the image working dir and the
+   Maven coordinates in the benchmark case.
 2. Ask Maven *inside* a --network none container for the project's real test
    classpath (`mvn -o -B -X test-compile`, falling back to
    `dependency:build-classpath`). Every jar is then resolved on the host copy
    of the m2 repository; nothing is guessed from a directory listing.
 3. Run the Java analyzer (japicmp + JavaParser symbol solver) over the -pre
    sources, link uses to API changes, and cross-check against the real
-   -breaking compiler log.
+   -breaking compiler log. The scan scope is the set of packages in the two
+   library jars.
 4. Validate the produced JSON against analyzer/schema/analysis.schema.json and,
    when tests/analysis/<sha>-expected.json exists, check required uses.
 
@@ -39,6 +42,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import time
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -54,7 +58,6 @@ EXPECT_DIR = ROOT / "tests" / "analysis"
 
 IMAGE_REPO = "ghcr.io/chains-project/breaking-updates"
 PLATFORM = "linux/amd64"
-PROJECT_ROOT_CONTAINER = "/JRedisGraph"
 M2_CONTAINER = "/root/.m2/repository"
 NETWORK_POLICY = "none"
 
@@ -68,6 +71,8 @@ EXIT = {
 
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 DEBUG_JAR = re.compile(r"^\[DEBUG\]\s+(/\S+\.jar)\s*$", re.M)
+DEBUG_PATH_LIST = re.compile(
+    r"\[DEBUG\]\s+\(f\)\s+(?:compilePath|testPath)\s*=\s*\[(.*?)\]", re.S)
 
 
 class Fail(Exception):
@@ -83,12 +88,29 @@ def run(cmd: list[str], timeout: float | None = None,
 
 
 def java_home() -> str | None:
-    """Derive JAVA_HOME from the java on PATH; the inherited value here is stale."""
+    """Derive JAVA_HOME from the JDK on PATH; the inherited value may be stale."""
+    for exe in ("javac", "java"):
+        found = shutil.which(exe)
+        if not found:
+            continue
+        home = Path(found).resolve().parents[1]
+        if (home / "bin" / "javac.exe").is_file() or (home / "bin" / "javac").is_file():
+            return str(home)
+    # Oracle's javapath shim is not a JDK layout; ask the JVM where it really is.
     java = shutil.which("java")
-    if not java:
-        return None
-    home = Path(java).resolve().parents[1]
-    return str(home) if (home / "bin" / "javac.exe").is_file() or (home / "bin" / "javac").is_file() else None
+    if java:
+        try:
+            p = run([java, "-XshowSettings:properties", "-version"], timeout=30)
+            for line in (p.stdout + p.stderr).splitlines():
+                key, sep, value = line.partition("=")
+                if sep and key.strip() == "java.home":
+                    home = Path(value.strip())
+                    if ((home / "bin" / "javac.exe").is_file()
+                            or (home / "bin" / "javac").is_file()):
+                        return str(home)
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return None
 
 
 def docker(*args: str, timeout: float | None = None) -> subprocess.CompletedProcess[str]:
@@ -149,6 +171,45 @@ def load_case(path: Path) -> dict[str, Any]:
     }
 
 
+def library_coords(case: dict[str, Any]) -> tuple[str, str]:
+    group, _, artifact = (case.get("library") or "").partition(":")
+    if not group or not artifact:
+        raise Fail(EXIT["ENVIRONMENT"],
+                   f"case has no library coordinates: {case.get('library')!r}")
+    return group, artifact
+
+
+def m2_relative(group: str, artifact: str, version: str) -> Path:
+    return Path(*group.split(".")) / artifact / version
+
+
+def source_roots(root: Path, kind: str) -> list[Path]:
+    """All <module>/src/<kind>/java dirs, skipping generated and VCS trees."""
+    found = []
+    for p in root.glob(f"**/src/{kind}/java"):
+        if not p.is_dir():
+            continue
+        rel = p.relative_to(root)
+        if any(part in ("target", ".git") for part in rel.parts):
+            continue
+        found.append(p)
+    return sorted(found)
+
+
+def jar_packages(path: Path) -> list[str]:
+    """Package prefixes (dot form) of every class in a jar."""
+    packages = set()
+    with zipfile.ZipFile(path) as jar:
+        for info in jar.infolist():
+            name = info.filename
+            if not name.endswith(".class") or name.startswith("META-INF/"):
+                continue
+            if "/" not in name:
+                continue
+            packages.add(name.rsplit("/", 1)[0].replace("/", "."))
+    return sorted(packages)
+
+
 # --------------------------------------------------------------------------- docker
 
 def require_docker() -> None:
@@ -172,6 +233,19 @@ def image_meta(image: str) -> dict[str, str]:
                    f"image not present: {image}\n  fix: docker pull {image}")
     image_id, _, digest = p.stdout.strip().partition("|")
     return {"id": image_id, "digest": digest}
+
+
+def image_working_dir(image: str) -> str:
+    """The project root inside the image, from its configured working dir."""
+    p = docker("image", "inspect", image, "--format", "{{.Config.WorkingDir}}")
+    if p.returncode != 0:
+        raise Fail(EXIT["ENVIRONMENT"],
+                   f"cannot read working dir of {image}: {p.stderr.strip()}")
+    wd = p.stdout.strip()
+    if not wd or not wd.startswith("/"):
+        raise Fail(EXIT["EXTRACT"],
+                   f"{image} has no absolute working dir (got {wd!r})")
+    return wd
 
 
 def copy_out(container: str, src: str, dest: Path, required: bool = True) -> bool:
@@ -202,7 +276,17 @@ def copy_m2(container: str, dest: Path) -> None:
     p = docker("cp", f"{container}:{M2_CONTAINER}", str(tmp))
     if p.returncode != 0:
         raise Fail(EXIT["EXTRACT"], f"docker cp of {M2_CONTAINER} failed: {p.stderr.strip()}")
-    tmp.rename(dest)
+    # On Windows a just-copied tree can stay briefly locked by sync/AV scanners.
+    last: OSError | None = None
+    for delay in (0, 1, 2, 4, 8):
+        if delay:
+            time.sleep(delay)
+        try:
+            tmp.rename(dest)
+            return
+        except PermissionError as e:
+            last = e
+    raise Fail(EXIT["EXTRACT"], f"cannot move extracted m2 into place: {last}")
 
 
 def find_in_image(image: str, pattern: str) -> list[str]:
@@ -218,6 +302,13 @@ def find_in_image(image: str, pattern: str) -> list[str]:
 def parse_debug_classpath(log_text: str) -> list[str]:
     text = ANSI.sub("", log_text)
     seen: list[str] = []
+    # Maven prints resolved plugin paths as `(f) compilePath = [/a.jar, /b.jar]`
+    # (possibly spanning lines); older output prints one jar per line.
+    for m in DEBUG_PATH_LIST.finditer(text):
+        for raw in m.group(1).split(","):
+            entry = raw.strip()
+            if entry.endswith(".jar") and entry not in seen:
+                seen.append(entry)
     for m in DEBUG_JAR.finditer(text):
         entry = m.group(1)
         if entry not in seen:
@@ -242,15 +333,16 @@ def map_container_jar(entry: str, m2_host: Path) -> Path | None:
     return m2_host / rel
 
 
-def maven_classpath(image: str, src_dir: Path, work: Path) -> dict[str, Any]:
+def maven_classpath(image: str, src_dir: Path, project_root: str,
+                    work: Path) -> dict[str, Any]:
     log_path = work / "classpath.log"
 
     def execute(args: list[str]) -> subprocess.CompletedProcess[str]:
         cmd = ["docker", "run", "--rm", "--network", NETWORK_POLICY,
                "--platform", PLATFORM,
                "--name", f"bp-cp-{secrets.token_hex(4)}",
-               "-v", f"{src_dir}:{PROJECT_ROOT_CONTAINER}",
-               "-w", PROJECT_ROOT_CONTAINER, image, *args]
+               "-v", f"{src_dir}:{project_root}",
+               "-w", project_root, image, *args]
         return run(cmd, timeout=1800)
 
     proc = execute(["mvn", "-o", "-B", "-X", "test-compile"])
@@ -261,7 +353,7 @@ def maven_classpath(image: str, src_dir: Path, work: Path) -> dict[str, Any]:
     if not entries:
         proc2 = execute(["mvn", "-o", "-B", "dependency:build-classpath",
                          "-Dmdep.includeScope=test",
-                         f"-Dmdep.outputFile={PROJECT_ROOT_CONTAINER}/target/bp-cp.txt"])
+                         f"-Dmdep.outputFile={project_root}/target/bp-cp.txt"])
         log_path.write_text(log_path.read_text(encoding="utf-8", errors="replace")
                             + "\n\n===== fallback: dependency:build-classpath =====\n"
                             + proc2.stdout + proc2.stderr, encoding="utf-8")
@@ -297,6 +389,7 @@ def repair_manifest(path: Path) -> None:
 
 def extraction_manifest(case: dict[str, Any], refresh: bool) -> Path:
     sha = case["sha"]
+    group, artifact = library_coords(case)
     work = WORK_DIR / sha
     manifest_path = work / "extraction.json"
     if manifest_path.is_file() and not refresh:
@@ -313,6 +406,7 @@ def extraction_manifest(case: dict[str, Any], refresh: bool) -> Path:
     brk_img = f"{IMAGE_REPO}:{sha}-breaking"
     pre_meta = image_meta(pre_img)
     brk_meta = image_meta(brk_img)
+    project_root = image_working_dir(pre_img)
 
     pre_name = f"bp-extract-{sha[:12]}-pre-{secrets.token_hex(3)}"
     brk_name = f"bp-extract-{sha[:12]}-brk-{secrets.token_hex(3)}"
@@ -326,17 +420,20 @@ def extraction_manifest(case: dict[str, Any], refresh: bool) -> Path:
 
         pre_src_parent = work / "pre"
         pre_src_parent.mkdir()
-        copy_out(pre_name, PROJECT_ROOT_CONTAINER, pre_src_parent / "JRedisGraph")
-        copy_out(brk_name, f"{PROJECT_ROOT_CONTAINER}/pom.xml", work / "breaking-pom.xml")
+        copy_out(pre_name, project_root, pre_src_parent / "source")
+        copy_out(brk_name, f"{project_root}/pom.xml", work / "breaking-pom.xml")
         copy_m2(pre_name, work / "m2")
 
         new_target = libs / "new.jar"
         new_version = case["new_version"] or ""
-        new_container = f"{M2_CONTAINER}/redis/clients/jedis/{new_version}/jedis-{new_version}.jar"
+        new_container = (f"{M2_CONTAINER}/"
+                         f"{m2_relative(group, artifact, new_version).as_posix()}/"
+                         f"{artifact}-{new_version}.jar")
         if not copy_out(brk_name, new_container, new_target, required=False):
-            found = find_in_image(brk_img, f"jedis-{new_version}.jar")
+            found = find_in_image(brk_img, f"{artifact}-{new_version}.jar")
             if not found:
-                raise Fail(EXIT["EXTRACT"], f"new jedis jar {new_version} not found in {brk_img}")
+                raise Fail(EXIT["EXTRACT"],
+                           f"new {group}:{artifact} jar {new_version} not found in {brk_img}")
             p = docker("cp", f"{brk_name}:{found[0]}", str(new_target))
             if p.returncode != 0:
                 raise Fail(EXIT["EXTRACT"], f"docker cp new jar failed: {p.stderr.strip()}")
@@ -344,18 +441,21 @@ def extraction_manifest(case: dict[str, Any], refresh: bool) -> Path:
         for name in created:
             docker("rm", "-f", name)
 
-    pre_root = work / "pre" / "JRedisGraph"
+    pre_root = work / "pre" / "source"
     pruned = prune_generated(pre_root)
     pre_pom = pre_root / "pom.xml"
 
-    old_jars = sorted((work / "m2" / "redis" / "clients" / "jedis").glob("*/jedis-*.jar"))
     old_version = case["old_version"] or ""
-    old_candidates = [j for j in old_jars if old_version and old_version in j.name]
+    old_home = work / "m2" / Path(*group.split(".")) / artifact
+    old_jars = sorted(old_home.glob(f"*/{artifact}-*.jar"))
+    exact = [j for j in old_jars if j.name == f"{artifact}-{old_version}.jar"]
+    old_candidates = exact or [j for j in old_jars if old_version and old_version in j.name]
     old_jar = old_candidates[0] if old_candidates else (old_jars[0] if old_jars else None)
     if old_jar is None:
-        raise Fail(EXIT["EXTRACT"], "old jedis jar not found in the extracted m2")
+        raise Fail(EXIT["EXTRACT"],
+                   f"old {group}:{artifact} jar not found in the extracted m2")
 
-    cp = maven_classpath(pre_img, pre_root, work)
+    cp = maven_classpath(pre_img, pre_root, project_root, work)
     m2_host = work / "m2"
     host_jars = []
     missing = []
@@ -371,16 +471,24 @@ def extraction_manifest(case: dict[str, Any], refresh: bool) -> Path:
         raise Fail(EXIT["EXTRACT"],
                    f"Maven produced no usable classpath jars (log: {cp['log']})")
 
-    jedis_entry = next((p for p in host_jars if Path(p).name.startswith("jedis-")), None)
-    if jedis_entry is None:
-        jedis_entry = str(old_jar)
-        host_jars.insert(0, jedis_entry)
+    library_entry = next((p for p in host_jars if Path(p).name == old_jar.name), None)
+    if library_entry is None:
+        library_entry = str(old_jar)
+        host_jars.insert(0, library_entry)
 
-    main_dir = pre_root / "src" / "main" / "java"
-    test_dir = pre_root / "src" / "test" / "java"
-    main_files = len(list(main_dir.rglob("*.java"))) if main_dir.is_dir() else 0
-    test_files = len(list(test_dir.rglob("*.java"))) if test_dir.is_dir() else 0
+    main_dirs = source_roots(pre_root, "main")
+    test_dirs = source_roots(pre_root, "test")
+    if not main_dirs and not test_dirs:
+        raise Fail(EXIT["EXTRACT"],
+                   f"no src/main/java or src/test/java dirs under {pre_root}")
+    main_files = sum(len(list(d.rglob("*.java"))) for d in main_dirs)
+    test_files = sum(len(list(d.rglob("*.java"))) for d in test_dirs)
     breaking_pom = work / "breaking-pom.xml"
+
+    library_packages = sorted(set(jar_packages(old_jar)) | set(jar_packages(new_target)))
+    if not library_packages:
+        raise Fail(EXIT["EXTRACT"],
+                   f"no package names in {artifact} jars; cannot scope the scan")
 
     manifest = {
         "schemaVersion": 1,
@@ -393,11 +501,14 @@ def extraction_manifest(case: dict[str, Any], refresh: bool) -> Path:
             "javaVersion": str(case["java"] or ""),
             "expectedCategory": case["expected_category"],
         },
-        "projectRootContainer": PROJECT_ROOT_CONTAINER,
+        "projectRootContainer": project_root,
+        "libraryPackages": library_packages,
         "source": {
             "root": str(pre_root),
-            "mainDir": str(main_dir),
-            "testDir": str(test_dir),
+            "mainDir": str(main_dirs[0]) if main_dirs else "",
+            "testDir": str(test_dirs[0]) if test_dirs else "",
+            "mainDirs": [str(d) for d in main_dirs],
+            "testDirs": [str(d) for d in test_dirs],
             "mainFiles": main_files,
             "testFiles": test_files,
             "pruned": pruned,
@@ -425,7 +536,7 @@ def extraction_manifest(case: dict[str, Any], refresh: bool) -> Path:
         "classpath": {
             "method": cp["method"],
             "log": cp["log"],
-            "jedisJar": jedis_entry,
+            "libraryJar": library_entry,
             "exitCode": cp["exit_code"],
             "jars": host_jars,
             "containerJars": cp["container_jars"],
