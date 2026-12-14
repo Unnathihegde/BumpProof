@@ -1,5 +1,7 @@
 package bumpproof.analyzer;
 
+import bumpproof.analyzer.model.ApiChange;
+import bumpproof.analyzer.model.Unresolved;
 import bumpproof.analyzer.model.Use;
 import com.github.javaparser.resolution.TypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
@@ -16,6 +18,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SourceScanTest {
@@ -124,6 +127,67 @@ class SourceScanTest {
             }
         }
         assertEquals(List.of("demo.library.Base#<init>()"), constructors);
+    }
+
+    @Test
+    void implicitSuperOnVarargsParentUsesArrayConstructor(@TempDir Path dir) throws Exception {
+        write(dir, "src/main/java/demo/library/Parent.java",
+                "package demo.library;\n"
+                        + "public class Parent {\n"
+                        + "  public Parent(String... names) {}\n"
+                        + "}\n");
+        Path file = write(dir, "src/main/java/demo/Child.java",
+                "package demo;\n"
+                        + "import demo.library.Parent;\n"
+                        + "class Child extends Parent {}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+        Use superUse = null;
+        for (Use u : r.uses) {
+            if ("constructor_call".equals(u.kind)) {
+                superUse = u;
+            }
+        }
+        assertNotNull(superUse);
+        assertEquals("demo.library.Parent#<init>(String[])", superUse.symbol);
+
+        ApiChange removed = new ApiChange("C001", "constructor_removed",
+                "demo.library.Parent#<init>(String[])", null,
+                "constructor removed", false, false);
+        new Linker(List.of(removed), noHierarchy(), noHierarchy()).link(r.uses);
+        assertEquals("affected", superUse.status);
+    }
+
+    @Test
+    void unresolvedParentOfImplicitSuperIsRecorded(@TempDir Path dir) throws Exception {
+        Path file = write(dir, "src/main/java/demo/Child.java",
+                "package demo;\n"
+                        + "import demo.library.Missing;\n"
+                        + "class Child extends Missing {}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        boolean recorded = false;
+        for (Unresolved u : r.unresolved) {
+            if ("constructor_call".equals(u.kind)) {
+                recorded = true;
+            }
+        }
+        assertTrue(recorded, "unresolved implicit super must not be silently dropped");
+    }
+
+    private static HierarchyProbe noHierarchy() {
+        return new HierarchyProbe() {
+            @Override
+            public Found find(String typeFqn, String name, List<String> paramTypes) {
+                return null;
+            }
+
+            @Override
+            public boolean isSubtypeOf(String typeFqn, String ancestorFqn) {
+                return typeFqn.equals(ancestorFqn);
+            }
+        };
     }
 
     private static SourceScan.Result scan(Path root, Path file) {

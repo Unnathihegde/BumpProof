@@ -217,46 +217,74 @@ public final class SourceScan {
         }
 
         for (ClassOrInterfaceDeclaration decl : cu.findAll(ClassOrInterfaceDeclaration.class)) {
-            if (decl.isInterface()) {
+            if (decl.isInterface() || decl.getExtendedTypes().isEmpty()) {
                 continue;
             }
-            String parent = libraryParent(decl);
-            if (parent == null) {
+            ClassOrInterfaceType parentType = decl.getExtendedTypes().get(0);
+            String parent;
+            try {
+                ResolvedType rt = parentType.resolve();
+                if (!rt.isReferenceType()) {
+                    continue;
+                }
+                parent = rt.asReferenceType().getQualifiedName();
+                if (!inLibrary(parent)) {
+                    continue;
+                }
+            } catch (Throwable e) {
+                addUnresolved(rel, parentType, "constructor_call",
+                        lineText(lines, parentType), e, importsLibrary);
                 continue;
             }
             for (ConstructorDeclaration ctor : decl.getConstructors()) {
                 if (startsWithConstructorInvocation(ctor)) {
                     continue;
                 }
-                addSuperUse(rel, ctor, parent, lines);
+                addImplicitSuperUse(rel, ctor, parent, lines, importsLibrary);
             }
             // No declared constructor means the compiler inserts a default one,
             // whose first action is an implicit super().
             if (decl.getConstructors().isEmpty()) {
-                addSuperUse(rel, decl, parent, lines);
+                addImplicitSuperUse(rel, decl, parent, lines, importsLibrary);
             }
         }
     }
 
-    private void addSuperUse(String rel, Node anchor, String parent, String[] lines) {
-        addUse(rel, anchor, "constructor_call", parent + "#<init>()", parent,
-                null, null, lineText(lines, anchor));
-    }
-
-    private String libraryParent(ClassOrInterfaceDeclaration decl) {
-        if (decl.getExtendedTypes().isEmpty()) {
-            return null;
-        }
+    /**
+     * Resolve the constructor that an implicit super() selects. A zero-argument
+     * constructor wins; otherwise a single variadic parameter is applicable to
+     * zero arguments. Constructors live under their erased/array signature.
+     */
+    private void addImplicitSuperUse(String rel, Node anchor, String parent, String[] lines,
+                                     boolean importsLibrary) {
+        String code = lineText(lines, anchor);
         try {
-            ResolvedType rt = decl.getExtendedTypes().get(0).resolve();
-            if (!rt.isReferenceType()) {
-                return null;
+            ResolvedReferenceTypeDeclaration decl = solver.solveType(parent);
+            ResolvedConstructorDeclaration ctor = implicitSuperConstructor(decl);
+            if (ctor == null) {
+                throw new IllegalStateException(
+                        "no zero-argument or variadic constructor on " + parent);
             }
-            String fqn = rt.asReferenceType().getQualifiedName();
-            return inLibrary(fqn) ? fqn : null;
+            String symbol = Canon.signature(parent, "<init>", paramTypes(ctor));
+            addUse(rel, anchor, "constructor_call", symbol, parent, null, null, code);
         } catch (Throwable e) {
-            return null;
+            addUnresolved(rel, anchor, "constructor_call", code, e, importsLibrary);
         }
+    }
+
+    private static ResolvedConstructorDeclaration implicitSuperConstructor(
+            ResolvedReferenceTypeDeclaration decl) {
+        for (ResolvedConstructorDeclaration ctor : decl.getConstructors()) {
+            if (ctor.getNumberOfParams() == 0) {
+                return ctor;
+            }
+        }
+        for (ResolvedConstructorDeclaration ctor : decl.getConstructors()) {
+            if (ctor.getNumberOfParams() == 1 && ctor.getParam(0).isVariadic()) {
+                return ctor;
+            }
+        }
+        return null;
     }
 
     private static boolean startsWithConstructorInvocation(ConstructorDeclaration ctor) {

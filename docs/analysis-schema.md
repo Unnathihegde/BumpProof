@@ -101,7 +101,10 @@ outside scope.
 - `constructor_call`: `new C(...)`, plus an explicit or implicit `super(...)`
   call in a constructor. Constructors are not inherited. A `new C(...)` call is
   judged only against constructors declared on `C`; a `super(...)` call is
-  judged only against constructors declared on the direct parent.
+  judged only against constructors declared on the direct parent. An implicit
+  `super()` records the constructor the compiler actually selects, so a
+  variadic parent constructor appears as its array signature
+  (`Parent(String...)` -> `Parent#<init>(String[])`).
 
 ### Linking rules
 
@@ -123,7 +126,9 @@ outside scope.
    `name(params)` plus `receiverType` subtype test). This fallback does **not**
    apply to constructors: they are not inherited. A `constructor_call` matches
    only a removed constructor on the class being constructed (the direct parent
-   for a `super(...)` call).
+   for a `super(...)` call). This is a signature-level test: it does not
+   simulate overload resolution to see whether a different constructor could
+   accept the same call.
 6. A surviving method whose return type changed is marked affected, because any
    caller that consumes the result as the old type fails to compile.
 7. Parameter-type changes are affected.

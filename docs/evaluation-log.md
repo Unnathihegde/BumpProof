@@ -98,6 +98,35 @@ Concrete changes:
   `JadlerHandler.java:33` (implicit `AbstractHandler()`) -> unaffected.
   Affected and covered counts did not change.
 
+### Follow-up: varargs implicit super and unresolved parents
+
+Two further issues were raised after reviewing that fix, both fixed after seeing
+the results:
+
+- An implicit `super()` on a parent whose only applicable constructor is
+  variadic is now recorded with the constructor the compiler actually selects,
+  e.g. `Parent(String...)` -> `Parent#<init>(String[])`, not `Parent#<init>()`.
+- If the direct parent type of an implicit `super()` cannot be resolved, the
+  scanner now records an unresolved `constructor_call` instead of silently
+  skipping the class. A parent that resolves successfully but is outside the
+  library is still skipped as before.
+
+Rerunning both cases produced no analysis changes:
+
+| Case | Uses | Affected | Unaffected | Unresolved symbols | Compiler errors covered |
+|---|---:|---:|---:|---:|---:|
+| `ea03` | 304 | 96 | 208 | 4 | 79/79 |
+| `0e8625` | 21 | 7 | 14 | 95 | 6/8 |
+
+The reports were regenerated, but every use, status, unresolved symbol and
+compiler-crosscheck result is identical to the previous run.
+
+A removed constructor is still treated as a signature-level match: the analyzer
+does not simulate overload resolution to decide whether a different constructor
+could accept the same call. That is the same limitation as method calls, so
+"affected" means the exact old signature is gone or unreachable, not that javac
+will certainly reject the line.
+
 ## Caveats
 
 - Error coverage measures recall against the compiler, not precision. The 14
