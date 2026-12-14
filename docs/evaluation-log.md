@@ -127,6 +127,29 @@ could accept the same call. That is the same limitation as method calls, so
 "affected" means the exact old signature is gone or unreachable, not that javac
 will certainly reject the line.
 
+### Follow-up: ambiguous varargs implicit super
+
+An implicit `super()` with no zero-argument constructor and more than one
+applicable variadic parent constructor used to take the first match (whichever
+constructor the solver returned first). It now records an unresolved
+`constructor_call` with an `ambiguous implicit super()` reason instead of
+choosing one.
+
+Regression test: `Parent(Object...)` and `Parent(String...)`, with
+`class Child extends Parent {}`. Before the fix the scan produced a
+`Parent#<init>(Object[])` use; now it produces no constructor use and one
+unresolved entry.
+
+Rerunning both cases produced no analysis changes:
+
+| Case | Uses | Affected | Unaffected | Unresolved symbols | Compiler errors covered |
+|---|---:|---:|---:|---:|---:|
+| `ea03` | 304 | 96 | 208 | 4 | 79/79 |
+| `0e8625` | 21 | 7 | 14 | 95 | 6/8 |
+
+The regenerated reports contain the same uses, statuses, unresolved symbols and
+compiler-crosscheck results as the run before this fix.
+
 ## Caveats
 
 - Error coverage measures recall against the compiler, not precision. The 14

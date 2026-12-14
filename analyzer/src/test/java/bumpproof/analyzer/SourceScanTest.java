@@ -159,6 +159,36 @@ class SourceScanTest {
     }
 
     @Test
+    void ambiguousVarargsImplicitSuperIsUnresolved(@TempDir Path dir) throws Exception {
+        write(dir, "src/main/java/demo/library/Parent.java",
+                "package demo.library;\n"
+                        + "public class Parent {\n"
+                        + "  public Parent(Object... values) {}\n"
+                        + "  public Parent(String... names) {}\n"
+                        + "}\n");
+        Path file = write(dir, "src/main/java/demo/Child.java",
+                "package demo;\n"
+                        + "import demo.library.Parent;\n"
+                        + "class Child extends Parent {}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        for (Use u : r.uses) {
+            assertFalse("constructor_call".equals(u.kind),
+                    "ambiguous implicit super must not pick a constructor: " + u.symbol);
+        }
+        Unresolved unresolved = null;
+        for (Unresolved u : r.unresolved) {
+            if ("constructor_call".equals(u.kind)) {
+                unresolved = u;
+            }
+        }
+        assertNotNull(unresolved, "ambiguous implicit super must be recorded as unresolved");
+        assertTrue(unresolved.reason.contains("ambiguous"),
+                "reason should say the implicit super is ambiguous: " + unresolved.reason);
+    }
+
+    @Test
     void unresolvedParentOfImplicitSuperIsRecorded(@TempDir Path dir) throws Exception {
         Path file = write(dir, "src/main/java/demo/Child.java",
                 "package demo;\n"

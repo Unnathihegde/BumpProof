@@ -254,6 +254,8 @@ public final class SourceScan {
      * Resolve the constructor that an implicit super() selects. A zero-argument
      * constructor wins; otherwise a single variadic parameter is applicable to
      * zero arguments. Constructors live under their erased/array signature.
+     * More than one applicable variadic constructor is ambiguous: do not pick
+     * the first one, record the call as unresolved instead.
      */
     private void addImplicitSuperUse(String rel, Node anchor, String parent, String[] lines,
                                      boolean importsLibrary) {
@@ -279,10 +281,23 @@ public final class SourceScan {
                 return ctor;
             }
         }
+        List<ResolvedConstructorDeclaration> varargs = new ArrayList<>();
         for (ResolvedConstructorDeclaration ctor : decl.getConstructors()) {
             if (ctor.getNumberOfParams() == 1 && ctor.getParam(0).isVariadic()) {
-                return ctor;
+                varargs.add(ctor);
             }
+        }
+        if (varargs.size() == 1) {
+            return varargs.get(0);
+        }
+        if (varargs.size() > 1) {
+            List<String> signatures = new ArrayList<>();
+            for (ResolvedConstructorDeclaration ctor : varargs) {
+                signatures.add(Canon.type(ctor.getParam(0).getType().describe()));
+            }
+            throw new IllegalStateException("ambiguous implicit super(): "
+                    + varargs.size() + " applicable varargs constructors on "
+                    + decl.getQualifiedName() + " (" + String.join(", ", signatures) + ")");
         }
         return null;
     }

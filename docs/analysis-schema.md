@@ -104,7 +104,10 @@ outside scope.
   judged only against constructors declared on the direct parent. An implicit
   `super()` records the constructor the compiler actually selects, so a
   variadic parent constructor appears as its array signature
-  (`Parent(String...)` -> `Parent#<init>(String[])`).
+  (`Parent(String...)` -> `Parent#<init>(String[])`). If there is no
+  zero-argument constructor and more than one variadic constructor is
+  applicable, the implicit `super()` is ambiguous and is recorded in
+  `unresolved` instead of picking one.
 
 ### Linking rules
 
