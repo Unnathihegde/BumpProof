@@ -187,6 +187,16 @@ Reruns:
 Known limitations, deliberately not fixed: Groups B, C and D above, and the
 two coverage misses at `JadlerHandler.java:25` and `:39`.
 
+## Frozen version for held-out evaluation
+
+The analyzer is frozen at commit
+**`5609f820ff12e32b07eecd98cf58dcc104e71a95`** (`5609f82`). The
+`analyzer/src` tree at that commit is
+`f9ec4b2d29cd8477baef689ad412ee67ff082bd5`. The case list, selection rule and
+metrics were fixed before any held-out run in
+[`docs/heldout-evaluation.md`](heldout-evaluation.md); nothing under
+`analyzer/` changes once that run starts.
+
 ## Caveats
 
 - Error coverage measures recall against the compiler, not precision. The 14
