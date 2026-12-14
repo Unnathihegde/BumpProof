@@ -98,6 +98,10 @@ outside scope.
   Removing the inherited method leaves the class without an implementation, so
   the class declaration stops compiling. The use is anchored at the class's
   `extends` clause (or the class name).
+- `constructor_call`: `new C(...)`, plus an explicit or implicit `super(...)`
+  call in a constructor. Constructors are not inherited. A `new C(...)` call is
+  judged only against constructors declared on `C`; a `super(...)` call is
+  judged only against constructors declared on the direct parent.
 
 ### Linking rules
 
@@ -116,7 +120,10 @@ outside scope.
    a different return type, the use is affected and the reason names both types.
 5. If the member was declared on a supertype of the resolved owner, the old
    hierarchy is checked before applying the removal (search by
-   `name(params)` plus `receiverType` subtype test).
+   `name(params)` plus `receiverType` subtype test). This fallback does **not**
+   apply to constructors: they are not inherited. A `constructor_call` matches
+   only a removed constructor on the class being constructed (the direct parent
+   for a `super(...)` call).
 6. A surviving method whose return type changed is marked affected, because any
    caller that consumes the result as the old type fails to compile.
 7. Parameter-type changes are affected.

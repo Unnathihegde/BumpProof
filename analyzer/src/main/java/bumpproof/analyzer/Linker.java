@@ -132,10 +132,17 @@ public final class Linker {
         }
 
         ApiChange removal = removedBySignature.get(sig);
-        if (removal == null) {
+        // Constructors are not inherited: a new C() or super() call can only be
+        // satisfied by a constructor declared on the class being constructed.
+        if (removal == null && !"<init>".equals(name)) {
             removal = inheritedRemoval(u, name, params);
         }
         if (removal != null) {
+            if ("<init>".equals(name)) {
+                affected(u, removal, "constructor " + sig + " no longer exists on "
+                        + u.declaringType);
+                return;
+            }
             HierarchyProbe.Found found = newApi.find(probeType, name, params);
             if (found == null && !probeType.equals(u.declaringType)) {
                 found = newApi.find(u.declaringType, name, params);

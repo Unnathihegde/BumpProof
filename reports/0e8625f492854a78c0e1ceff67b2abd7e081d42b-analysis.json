@@ -1,6 +1,6 @@
 {
   "schemaVersion" : "1.0.0",
-  "generatedAt" : "2026-12-14T08:53:14.837744400Z",
+  "generatedAt" : "2026-12-14T12:06:57.864248400Z",
   "inputs" : {
     "images" : {
       "pre" : {
@@ -9335,6 +9335,20 @@
   }, {
     "id" : "U004",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java",
+    "line" : 33,
+    "column" : 5,
+    "kind" : "constructor_call",
+    "code" : "JadlerHandler(final RequestManager requestManager) {",
+    "symbol" : "org.eclipse.jetty.server.handler.AbstractHandler#<init>()",
+    "declaringType" : "org.eclipse.jetty.server.handler.AbstractHandler",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "no API change affects this use"
+  }, {
+    "id" : "U005",
+    "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java",
     "line" : 40,
     "column" : 51,
     "kind" : "type_reference",
@@ -9347,7 +9361,7 @@
     "changes" : [ ],
     "reason" : "type still exists in the new jar"
   }, {
-    "id" : "U005",
+    "id" : "U006",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java",
     "line" : 49,
     "column" : 9,
@@ -9361,7 +9375,7 @@
     "changes" : [ ],
     "reason" : "no API change affects this use"
   }, {
-    "id" : "U006",
+    "id" : "U007",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 10,
     "column" : 1,
@@ -9375,7 +9389,7 @@
     "changes" : [ ],
     "reason" : "type still exists in the new jar"
   }, {
-    "id" : "U007",
+    "id" : "U008",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 11,
     "column" : 1,
@@ -9389,7 +9403,7 @@
     "changes" : [ ],
     "reason" : "type still exists in the new jar"
   }, {
-    "id" : "U008",
+    "id" : "U009",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 12,
     "column" : 1,
@@ -9403,7 +9417,7 @@
     "changes" : [ "C206" ],
     "reason" : "type org.eclipse.jetty.server.nio.SelectChannelConnector no longer exists in the new jar"
   }, {
-    "id" : "U009",
+    "id" : "U010",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 23,
     "column" : 19,
@@ -9417,7 +9431,7 @@
     "changes" : [ ],
     "reason" : "type still exists in the new jar"
   }, {
-    "id" : "U010",
+    "id" : "U011",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 24,
     "column" : 19,
@@ -9431,7 +9445,7 @@
     "changes" : [ ],
     "reason" : "type still exists in the new jar"
   }, {
-    "id" : "U011",
+    "id" : "U012",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 32,
     "column" : 23,
@@ -9445,7 +9459,7 @@
     "changes" : [ ],
     "reason" : "no API change affects this use"
   }, {
-    "id" : "U012",
+    "id" : "U013",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 32,
     "column" : 27,
@@ -9459,7 +9473,7 @@
     "changes" : [ ],
     "reason" : "type still exists in the new jar"
   }, {
-    "id" : "U013",
+    "id" : "U014",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 33,
     "column" : 9,
@@ -9473,7 +9487,7 @@
     "changes" : [ "C990" ],
     "reason" : "not reachable from org.eclipse.jetty.server.Server in the new jar hierarchy"
   }, {
-    "id" : "U014",
+    "id" : "U015",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 34,
     "column" : 9,
@@ -9487,7 +9501,7 @@
     "changes" : [ "C989" ],
     "reason" : "not reachable from org.eclipse.jetty.server.Server in the new jar hierarchy"
   }, {
-    "id" : "U015",
+    "id" : "U016",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 36,
     "column" : 30,
@@ -9501,7 +9515,7 @@
     "changes" : [ "C206" ],
     "reason" : "declaring type org.eclipse.jetty.server.nio.SelectChannelConnector was removed"
   }, {
-    "id" : "U016",
+    "id" : "U017",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 36,
     "column" : 34,
@@ -9515,7 +9529,7 @@
     "changes" : [ "C206" ],
     "reason" : "type org.eclipse.jetty.server.nio.SelectChannelConnector no longer exists in the new jar"
   }, {
-    "id" : "U017",
+    "id" : "U018",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 37,
     "column" : 9,
@@ -9529,7 +9543,7 @@
     "changes" : [ "C909" ],
     "reason" : "not reachable from org.eclipse.jetty.server.Connector in the new jar hierarchy"
   }, {
-    "id" : "U018",
+    "id" : "U019",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 38,
     "column" : 9,
@@ -9543,7 +9557,7 @@
     "changes" : [ ],
     "reason" : "no API change affects this use"
   }, {
-    "id" : "U019",
+    "id" : "U020",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 49,
     "column" : 9,
@@ -9557,7 +9571,7 @@
     "changes" : [ ],
     "reason" : "no API change affects this use"
   }, {
-    "id" : "U020",
+    "id" : "U021",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
     "line" : 80,
     "column" : 16,
@@ -10438,7 +10452,7 @@
       "column" : 35,
       "message" : "error: package org.eclipse.jetty.server.nio does not exist",
       "covered" : true,
-      "useIds" : [ "U008" ],
+      "useIds" : [ "U009" ],
       "reason" : null
     }, {
       "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java",
@@ -10462,7 +10476,7 @@
       "column" : 19,
       "message" : "error: cannot find symbol",
       "covered" : true,
-      "useIds" : [ "U013" ],
+      "useIds" : [ "U014" ],
       "reason" : null
     }, {
       "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -10470,7 +10484,7 @@
       "column" : 19,
       "message" : "error: cannot find symbol",
       "covered" : true,
-      "useIds" : [ "U014" ],
+      "useIds" : [ "U015" ],
       "reason" : null
     }, {
       "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -10478,7 +10492,7 @@
       "column" : 33,
       "message" : "error: cannot find symbol",
       "covered" : true,
-      "useIds" : [ "U015", "U016" ],
+      "useIds" : [ "U016", "U017" ],
       "reason" : null
     }, {
       "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -10486,7 +10500,7 @@
       "column" : 26,
       "message" : "error: cannot find symbol",
       "covered" : true,
-      "useIds" : [ "U017" ],
+      "useIds" : [ "U018" ],
       "reason" : null
     }, {
       "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -10494,18 +10508,18 @@
       "column" : 28,
       "message" : "error: cannot find symbol",
       "covered" : true,
-      "useIds" : [ "U020" ],
+      "useIds" : [ "U021" ],
       "reason" : null
     } ]
   },
   "summary" : {
-    "usesTotal" : 20,
+    "usesTotal" : 21,
     "affected" : 7,
-    "unaffected" : 13,
+    "unaffected" : 14,
     "unresolvedUses" : 0,
     "unresolvedSymbolsTotal" : 95,
     "byKind" : {
-      "constructor_call" : 2,
+      "constructor_call" : 3,
       "extends" : 1,
       "import" : 5,
       "method_call" : 7,
@@ -10513,10 +10527,10 @@
     },
     "byStatus" : {
       "affected" : 7,
-      "unaffected" : 13
+      "unaffected" : 14
     },
     "byFile" : {
-      "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java" : 5,
+      "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java" : 6,
       "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java" : 15
     }
   },

@@ -7,6 +7,8 @@ evidence that the rules generalize.
 
 The linking rules in `analyzer/src/main/java/bumpproof/analyzer/Linker.java`
 were frozen after the `ea03` work. They were not changed for the `0e8625` run.
+One later, post-result correction to constructor linking is recorded under
+"Fixes made after seeing results" below.
 
 ## First runs
 
@@ -54,6 +56,47 @@ same 2,949 changes, 299 uses, 95 affected, 204 unaffected, 4 unresolved, and
 79/79 errors covered, with every use record identical. Only provenance changed
 (`pre/source` project root, `mainDirs`/`testDirs`, and `jedisJar` →
 `libraryJar`).
+
+## Fixes made after seeing results
+
+### `ea03`: `new JedisPool()` was a constructor false positive
+
+The first `ea03` report marked `InstantiationTest.java:33` (`new JedisPool()`)
+affected. `javap` shows `JedisPool()` still exists in jedis 4.3.2. The linker
+only matched it to the removed `redis.clients.jedis.util.Pool#<init>()` through
+the old subtype relation. Constructors are not inherited, so that match was
+invalid.
+
+Fix: a `constructor_call` is now matched only against a removed constructor
+declared on the class being constructed. The scanner also emits explicit and
+implicit `super(...)` calls as `constructor_call` uses against the direct
+parent, so a removed parent constructor is still reported while a removed
+grandparent constructor is not attributed to the child.
+
+This was found and fixed **after** the first `ea03` and `0e8625` results, so
+`ea03` remains a tuned case, not independent evidence.
+
+| Case | Uses | Affected | Unaffected | Compiler errors covered |
+|---|---:|---:|---:|---:|
+| `ea03` before | 299 | 95 | 204 | 79/79 |
+| `ea03` after | 304 | 96 | 208 | 79/79 |
+| `0e8625` before | 20 | 7 | 13 | 6/8 |
+| `0e8625` after | 21 | 7 | 14 | 6/8 |
+
+Concrete changes:
+
+- `ea03`, `InstantiationTest.java:33` (`new JedisPool()`): affected ->
+  unaffected; the removed `Pool#<init>()` no longer matches.
+- `ea03`, five new `constructor_call` uses from super calls:
+  - `RedisGraphPipeline.java:26` (implicit `Pipeline()`) -> affected,
+    `Pipeline#<init>()`.
+  - `RedisGraphTransaction.java:28` (`super(client)`) -> affected,
+    `Transaction#<init>(Client)`.
+  - `JRedisGraphException.java:13`, `:17`, `:21` -> unaffected, the
+    `JedisDataException` constructors still exist.
+- `0e8625`, one new `constructor_call` use:
+  `JadlerHandler.java:33` (implicit `AbstractHandler()`) -> unaffected.
+  Affected and covered counts did not change.
 
 ## Caveats
 

@@ -1,7 +1,9 @@
 package bumpproof.analyzer;
 
+import bumpproof.analyzer.model.Use;
 import com.github.javaparser.resolution.TypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
+import com.github.javaparser.symbolsolver.resolution.typesolvers.JavaParserTypeSolver;
 import com.github.javaparser.symbolsolver.resolution.typesolvers.ReflectionTypeSolver;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -62,8 +64,51 @@ class SourceScanTest {
         assertTrue(r.uses.isEmpty());
     }
 
+    @Test
+    void explicitAndImplicitSuperCallsTargetTheDirectParent(@TempDir Path dir) throws Exception {
+        write(dir, "src/main/java/demo/library/Base.java",
+                "package demo.library;\n"
+                        + "public class Base {\n"
+                        + "  public Base() {}\n"
+                        + "  public Base(String s) {}\n"
+                        + "}\n");
+        Path file = write(dir, "src/main/java/demo/Child.java",
+                "package demo;\n"
+                        + "import demo.library.Base;\n"
+                        + "class Explicit extends Base {\n"
+                        + "  Explicit() { super(\"x\"); }\n"
+                        + "}\n"
+                        + "class Implicit extends Base {\n"
+                        + "  Implicit() {}\n"
+                        + "}\n"
+                        + "class Chained extends Base {\n"
+                        + "  Chained() { this(\"x\"); }\n"
+                        + "  Chained(String s) { super(s); }\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        List<String> constructors = new ArrayList<>();
+        for (Use u : r.uses) {
+            if ("constructor_call".equals(u.kind)) {
+                constructors.add(u.symbol);
+            }
+        }
+        constructors.sort(null);
+        assertEquals(List.of(
+                "demo.library.Base#<init>()",
+                "demo.library.Base#<init>(String)",
+                "demo.library.Base#<init>(String)"), constructors);
+    }
+
     private static SourceScan.Result scan(Path root, Path file) {
-        TypeSolver solver = new CombinedTypeSolver(new ReflectionTypeSolver());
+        return scanWithSources(root, file);
+    }
+
+    private static SourceScan.Result scanWithSources(Path root, Path file) {
+        TypeSolver solver = new CombinedTypeSolver(
+                new ReflectionTypeSolver(),
+                new JavaParserTypeSolver(root.resolve("src/main/java").toFile()));
         List<Path> files = new ArrayList<>();
         files.add(file);
         return new SourceScan(solver, root, List.of("demo.library")).scan(files);

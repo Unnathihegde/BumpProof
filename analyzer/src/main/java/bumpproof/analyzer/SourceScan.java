@@ -10,12 +10,14 @@ import com.github.javaparser.ast.ImportDeclaration;
 import com.github.javaparser.ast.Modifier;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
+import com.github.javaparser.ast.body.ConstructorDeclaration;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.expr.AnnotationExpr;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.expr.FieldAccessExpr;
 import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.ast.expr.ObjectCreationExpr;
+import com.github.javaparser.ast.stmt.ExplicitConstructorInvocationStmt;
 import com.github.javaparser.ast.type.ClassOrInterfaceType;
 import com.github.javaparser.resolution.MethodUsage;
 import com.github.javaparser.resolution.TypeSolver;
@@ -153,6 +155,8 @@ public final class SourceScan {
             }
         }
 
+        addSuperConstructorUses(rel, cu, lines, importsLibrary);
+
         for (FieldAccessExpr access : cu.findAll(FieldAccessExpr.class)) {
             try {
                 ResolvedValueDeclaration v = access.resolve();
@@ -184,6 +188,80 @@ public final class SourceScan {
 
         addOverrideUses(rel, cu, lines, importsLibrary);
         addInheritedImplementations(rel, cu, lines);
+    }
+
+    /**
+     * An explicit or implicit {@code super(...)} call is a constructor call on the
+     * direct parent, not on the caller's class. Constructors are not inherited.
+     */
+    private void addSuperConstructorUses(String rel, CompilationUnit cu, String[] lines,
+                                         boolean importsLibrary) {
+        for (ExplicitConstructorInvocationStmt inv
+                : cu.findAll(ExplicitConstructorInvocationStmt.class)) {
+            if (inv.isThis()) {
+                continue;
+            }
+            try {
+                ResolvedConstructorDeclaration ctor = inv.resolve();
+                String owner = ctor.declaringType().getQualifiedName();
+                if (!inLibrary(owner)) {
+                    continue;
+                }
+                String symbol = Canon.signature(owner, "<init>", paramTypes(ctor));
+                addUse(rel, inv, "constructor_call", symbol, owner, null, null,
+                        lineText(lines, inv));
+            } catch (Throwable e) {
+                addUnresolved(rel, inv, "constructor_call", lineText(lines, inv), e,
+                        importsLibrary);
+            }
+        }
+
+        for (ClassOrInterfaceDeclaration decl : cu.findAll(ClassOrInterfaceDeclaration.class)) {
+            if (decl.isInterface()) {
+                continue;
+            }
+            String parent = libraryParent(decl);
+            if (parent == null) {
+                continue;
+            }
+            for (ConstructorDeclaration ctor : decl.getConstructors()) {
+                if (startsWithConstructorInvocation(ctor)) {
+                    continue;
+                }
+                addSuperUse(rel, ctor, parent, lines);
+            }
+            // No declared constructor means the compiler inserts a default one,
+            // whose first action is an implicit super().
+            if (decl.getConstructors().isEmpty()) {
+                addSuperUse(rel, decl, parent, lines);
+            }
+        }
+    }
+
+    private void addSuperUse(String rel, Node anchor, String parent, String[] lines) {
+        addUse(rel, anchor, "constructor_call", parent + "#<init>()", parent,
+                null, null, lineText(lines, anchor));
+    }
+
+    private String libraryParent(ClassOrInterfaceDeclaration decl) {
+        if (decl.getExtendedTypes().isEmpty()) {
+            return null;
+        }
+        try {
+            ResolvedType rt = decl.getExtendedTypes().get(0).resolve();
+            if (!rt.isReferenceType()) {
+                return null;
+            }
+            String fqn = rt.asReferenceType().getQualifiedName();
+            return inLibrary(fqn) ? fqn : null;
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
+    private static boolean startsWithConstructorInvocation(ConstructorDeclaration ctor) {
+        return !ctor.getBody().getStatements().isEmpty()
+                && ctor.getBody().getStatement(0) instanceof ExplicitConstructorInvocationStmt;
     }
 
     /** A method annotated @Override whose matching declaration lives in the old library. */
