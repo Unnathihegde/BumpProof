@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "case": {
+    "sha": "5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7",
+    "path": "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\data\\benchmark\\5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7.json",
+    "project": "LPVS",
+    "org": "Samsung",
+    "url": "https://github.com/Samsung/LPVS/pull/183",
+    "library": "org.springframework:spring-core",
+    "group": "org.springframework",
+    "artifact": "spring-core",
+    "old_version": "5.3.27",
+    "new_version": "6.0.10",
+    "update_type": "major",
+    "java": "11",
+    "expected_category": "COMPILATION_FAILURE",
+    "pre_command": "docker run ghcr.io/chains-project/breaking-updates:5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-pre",
+    "breaking_command": "docker run ghcr.io/chains-project/breaking-updates:5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-breaking"
+  },
+  "network_policy": {
+    "pre": "none",
+    "breaking": "none"
+  },
+  "images": {
+    "pre": {
+      "image": "ghcr.io/chains-project/breaking-updates:5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-pre",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/LPVS"
+      }
+    },
+    "breaking": {
+      "image": "ghcr.io/chains-project/breaking-updates:5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-breaking",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/LPVS"
+      }
+    }
+  },
+  "runs": {
+    "pre": {
+      "ran": true,
+      "kind": "pre",
+      "container": "bumpproof-5b90c67ef2d2-pre-8362bf",
+      "image": "ghcr.io/chains-project/breaking-updates:5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-pre",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-5b90c67ef2d2-pre-8362bf",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-pre"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 38.2,
+      "log": "logs\\5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-pre.log",
+      "stderr_log": "logs\\5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-pre.stderr.log",
+      "build": "SUCCESS",
+      "compiler_error_count": 0,
+      "compiler_error_count_unique": 0,
+      "compiler_error_duplicates": 0,
+      "first_compiler_error": null,
+      "first_error_block": null,
+      "raw_window": null,
+      "reason": null,
+      "sandbox_network": false
+    },
+    "breaking": {
+      "ran": true,
+      "kind": "breaking",
+      "container": "bumpproof-5b90c67ef2d2-breaking-16ef0c",
+      "image": "ghcr.io/chains-project/breaking-updates:5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-breaking",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-5b90c67ef2d2-breaking-16ef0c",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-breaking"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 16.7,
+      "log": "logs\\5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-breaking.log",
+      "stderr_log": "logs\\5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-breaking.stderr.log",
+      "build": "FAILURE",
+      "compiler_error_count": 8,
+      "compiler_error_count_unique": 4,
+      "compiler_error_duplicates": 4,
+      "first_compiler_error": "[ERROR] /LPVS/src/main/java/com/lpvs/util/LPVSFileUtil.java:[15,32] cannot access org.springframework.util.FileSystemUtils",
+      "first_error_block": "[ERROR] /LPVS/src/main/java/com/lpvs/util/LPVSFileUtil.java:[15,32] cannot access org.springframework.util.FileSystemUtils\n  bad class file: /root/.m2/repository/org/springframework/spring-core/6.0.10/spring-core-6.0.10.jar(/org/springframework/util/FileSystemUtils.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.",
+      "raw_window": "[WARNING] Cannot find annotation method 'value()' in type 'org.springframework.core.annotation.AliasFor'\n[WARNING] Cannot find annotation method 'value()' in type 'org.springframework.core.annotation.AliasFor'\n[WARNING] Cannot find annotation method 'value()' in type 'org.springframework.core.annotation.AliasFor'\n[INFO] 96 warnings\n[INFO] -------------------------------------------------------------\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /LPVS/src/main/java/com/lpvs/util/LPVSFileUtil.java:[15,32] cannot access org.springframework.util.FileSystemUtils\n  bad class file: /root/.m2/repository/org/springframework/spring-core/6.0.10/spring-core-6.0.10.jar(/org/springframework/util/FileSystemUtils.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.\n[ERROR] /LPVS/src/main/java/com/lpvs/LicensePreValidationSystem.java:[15,37] cannot access org.springframework.core.task.TaskExecutor\n  bad class file: /root/.m2/repository/org/springframework/spring-core/6.0.10/spring-core-6.0.10.jar(/org/springframework/core/task/TaskExecutor.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.\n[ERROR] /LPVS/src/main/java/com/lpvs/controller/GitHubWebhooksController.java:[27,32] cannot access org.springframework.util.StringUtils\n  bad class file: /root/.m2/repository/org/springframework/spring-core/6.0.10/spring-core-6.0.10.jar(/org/springframework/util/StringUtils.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.",
+      "reason": null,
+      "sandbox_network": false
+    }
+  },
+  "classification": "REPRODUCED_COMPILE_FAILURE",
+  "reason": null,
+  "contradicts_benchmark": false,
+  "breaking": {
+    "ran": true,
+    "kind": "breaking",
+    "container": "bumpproof-5b90c67ef2d2-breaking-16ef0c",
+    "image": "ghcr.io/chains-project/breaking-updates:5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-breaking",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "bumpproof-5b90c67ef2d2-breaking-16ef0c",
+      "--network",
+      "none",
+      "--platform",
+      "linux/amd64",
+      "ghcr.io/chains-project/breaking-updates:5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-breaking"
+    ],
+    "network": "none",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_s": 16.7,
+    "log": "logs\\5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-breaking.log",
+    "stderr_log": "logs\\5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-breaking.stderr.log",
+    "build": "FAILURE",
+    "compiler_error_count": 8,
+    "compiler_error_count_unique": 4,
+    "compiler_error_duplicates": 4,
+    "first_compiler_error": "[ERROR] /LPVS/src/main/java/com/lpvs/util/LPVSFileUtil.java:[15,32] cannot access org.springframework.util.FileSystemUtils",
+    "first_error_block": "[ERROR] /LPVS/src/main/java/com/lpvs/util/LPVSFileUtil.java:[15,32] cannot access org.springframework.util.FileSystemUtils\n  bad class file: /root/.m2/repository/org/springframework/spring-core/6.0.10/spring-core-6.0.10.jar(/org/springframework/util/FileSystemUtils.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.",
+    "raw_window": "[WARNING] Cannot find annotation method 'value()' in type 'org.springframework.core.annotation.AliasFor'\n[WARNING] Cannot find annotation method 'value()' in type 'org.springframework.core.annotation.AliasFor'\n[WARNING] Cannot find annotation method 'value()' in type 'org.springframework.core.annotation.AliasFor'\n[INFO] 96 warnings\n[INFO] -------------------------------------------------------------\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /LPVS/src/main/java/com/lpvs/util/LPVSFileUtil.java:[15,32] cannot access org.springframework.util.FileSystemUtils\n  bad class file: /root/.m2/repository/org/springframework/spring-core/6.0.10/spring-core-6.0.10.jar(/org/springframework/util/FileSystemUtils.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.\n[ERROR] /LPVS/src/main/java/com/lpvs/LicensePreValidationSystem.java:[15,37] cannot access org.springframework.core.task.TaskExecutor\n  bad class file: /root/.m2/repository/org/springframework/spring-core/6.0.10/spring-core-6.0.10.jar(/org/springframework/core/task/TaskExecutor.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.\n[ERROR] /LPVS/src/main/java/com/lpvs/controller/GitHubWebhooksController.java:[27,32] cannot access org.springframework.util.StringUtils\n  bad class file: /root/.m2/repository/org/springframework/spring-core/6.0.10/spring-core-6.0.10.jar(/org/springframework/util/StringUtils.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.",
+    "reason": null,
+    "sandbox_network": false
+  }
+}

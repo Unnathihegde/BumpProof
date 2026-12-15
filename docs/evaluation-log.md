@@ -197,6 +197,32 @@ metrics were fixed before any held-out run in
 [`docs/heldout-evaluation.md`](heldout-evaluation.md); nothing under
 `analyzer/` changes once that run starts.
 
+### Held-out run result (2026-12-15)
+
+Four of the seven pre-registered cases were evaluable; three failed for
+environment/eligibility reasons (symlink privilege, offline Maven classpath,
+empty `spring-boot-starter` jar), and the pre-registered backup `5b90` filled
+the fourth slot. Frozen tree unchanged before/after.
+
+| Case | Project | Uses | Affected | Unaffected | Unresolved | Errors covered |
+|---|---|---:|---:|---:|---:|---:|
+| `115827c6` | dropwizard-pac4j | 5 | 4 | 1 | 10 | 3/6 |
+| `c7c9590a` | scoverage-maven-plugin | 4 | 1 | 3 | 5 | 0/3 |
+| `8e1f0f08` | jooq-meta-postgres-flyway | 10 | 0 | 10 | 1 | 0/30 |
+| `5b90c67e` | LPVS | 9 | 0 | 9 | 953 | 0/4 |
+| **Pooled** | | **28** | **5** | **23** | **969** | **3/43 (7.0%)** |
+
+Manual verdict sample (seed `20261214`; all 28 uses fell in the strata):
+affected 5/5 correct, unaffected 22/23 correct (one confirmed false negative:
+`115827` `U004`, `javax.servlet.FilterRegistration.Dynamic` marked unaffected
+although the new jar has only `jakarta.servlet.FilterRegistration$Dynamic`).
+The 34 misses in `8e1f` and `5b90` are Java 17 class-file version failures;
+3 misses in `c7c959` are an out-of-scope transitive doxia package; 3 misses in
+`115827` are indirect/overload/enum-reference gaps. Details, every missed line,
+unresolved breakdown and Wilson intervals are in
+[`docs/heldout-evaluation.md`](heldout-evaluation.md). No analyzer changes were
+made in response to this run.
+
 ## Caveats
 
 - Error coverage measures recall against the compiler, not precision. The 14
