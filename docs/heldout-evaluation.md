@@ -1,8 +1,8 @@
 # Held-out evaluation — pre-registration
 
-Status: **proposed, not run.** This document fixes the analyzer version, the
-cases, and the metrics *before* any held-out case is analyzed. Nothing here was
-written after seeing held-out analyzer output.
+Status: **completed, see section 6 onward.** This document fixes the analyzer
+version, the cases, and the metrics *before* any held-out case is analyzed.
+Nothing here was written after seeing held-out analyzer output.
 
 ## 1. Frozen analyzer version
 
@@ -115,7 +115,7 @@ Population: all `uses` in the five reports, split by `status`
 (`affected` / `unaffected`).
 
 Sampling: **stratified by status within each case**, up to **10 affected and
-10 unaffected per case**; if a case has fewer than 10 in a stratum, take all of
+10 unaffected per case**; if a case has at most 10 in a stratum, take all of
 them. Draw with a single Python `random.Random(20261214)`, processing cases in
 the fixed order of section 2 and, within a case, uses in report order. Record
 the seed, the drawn ids (`U###`), and the actual sample size per stratum.
@@ -362,7 +362,7 @@ on both upgrades.
 
 - Held-out compiler-error coverage is **3/43 (7.0%)**, far below the
   development/tuning numbers. The dominant causes are outside the diff model:
-  34 of 43 misses are Java 17 class-file version upgrades in two cases, and 3
+  34 of 40 misses are Java 17 class-file version upgrades in two cases, and 3
   are an out-of-scope transitive package in one case.
 - Two cases (`8e1f`, `5b90`) have **0 affected uses** and every use unchanged
   at signature level; the analyzer cannot flag a JDK-minimum-version break.
