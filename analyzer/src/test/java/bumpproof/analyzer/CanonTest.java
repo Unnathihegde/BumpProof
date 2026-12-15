@@ -27,6 +27,17 @@ class CanonTest {
     }
 
     @Test
+    void canonicalizesNestedBinaryNames() {
+        assertEquals("javax.servlet.FilterRegistration.Dynamic",
+                Canon.className("javax.servlet.FilterRegistration$Dynamic"));
+        assertEquals("redis.clients.jedis.Jedis",
+                Canon.className("redis.clients.jedis.Jedis"));
+        assertEquals("javax.servlet.FilterRegistration.Dynamic#m(String)",
+                Canon.signature(
+                        "javax.servlet.FilterRegistration$Dynamic#m(java.lang.String)"));
+    }
+
+    @Test
     void memberKeyDropsTheOwner() {
         assertEquals("m(String)", Canon.memberKey("a.B#m(String)"));
         assertTrue(Canon.signature("a.B#m(String)").startsWith("a.B#m("));
