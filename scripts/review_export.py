@@ -12,7 +12,9 @@ statuses and writes:
 
 Fixed seed and sample sizes (also written to manifest.json):
   SEED = 20261215
-  SAMPLE_SIZES = affected: 5, unaffected: 15, unresolved: 10
+  SAMPLE_SIZES = affected: 5, unaffected: 15
+  UNRESOLVED_PER_CASE = 3 (fixed quota per case; fewer entries are taken if
+  the case has fewer, with inLibraryScope entries taken first within each case)
 
 The finished case list has four evaluable cases. The frozen pre-registration
 (docs/heldout-evaluation.md) lists five primary cases plus two backups, but two
@@ -38,8 +40,8 @@ SEED = 20261215
 SAMPLE_SIZES = {
     "affected": 5,
     "unaffected": 15,
-    "unresolved": 10,
 }
+UNRESOLVED_PER_CASE = 3
 STRATA = ("affected", "unaffected", "unresolved")
 QUESTION = "Would this break on upgrade?"
 
@@ -181,6 +183,36 @@ def load_population(reports_dir: Path) -> tuple[dict[str, list[dict[str, Any]]],
     return strata, inputs
 
 
+def draw_unresolved(
+    unresolved: list[dict[str, Any]], rng: random.Random
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, int]]]:
+    """Draw a fixed per-case quota, taking inLibraryScope entries first."""
+    chosen: list[dict[str, Any]] = []
+    per_case: dict[str, dict[str, int]] = {}
+    for case_sha in CASES:
+        case_pool = [item for item in unresolved if item["case_sha"] == case_sha]
+        in_scope = [item for item in case_pool if item.get("in_library_scope") is True]
+        out_of_scope = [
+            item for item in case_pool if item.get("in_library_scope") is not True
+        ]
+        quota = min(UNRESOLVED_PER_CASE, len(case_pool))
+        take_in = min(quota, len(in_scope))
+        take_out = quota - take_in
+        picked_in = rng.sample(in_scope, take_in) if take_in else []
+        picked_out = rng.sample(out_of_scope, take_out) if take_out else []
+        chosen.extend(picked_in)
+        chosen.extend(picked_out)
+        per_case[case_sha] = {
+            "population": len(case_pool),
+            "in_library_scope": len(in_scope),
+            "out_of_library_scope": len(out_of_scope),
+            "sampled": len(picked_in) + len(picked_out),
+            "sampled_in_library_scope": len(picked_in),
+            "sampled_out_of_library_scope": len(picked_out),
+        }
+    return chosen, per_case
+
+
 def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
@@ -195,12 +227,18 @@ def export(reports_dir: Path, out_dir: Path) -> int:
 
     chosen_by_stratum: dict[str, list[dict[str, Any]]] = {}
     actual_sizes: dict[str, int] = {}
-    for stratum in STRATA:
+    for stratum in ("affected", "unaffected"):
         population = strata[stratum]
         requested = SAMPLE_SIZES[stratum]
         k = min(requested, len(population))
         chosen_by_stratum[stratum] = rng.sample(population, k)
         actual_sizes[stratum] = k
+
+    chosen_unresolved, unresolved_by_case = draw_unresolved(
+        strata["unresolved"], rng
+    )
+    chosen_by_stratum["unresolved"] = chosen_unresolved
+    actual_sizes["unresolved"] = len(chosen_unresolved)
 
     selected: list[tuple[str, dict[str, Any]]] = []
     for stratum in STRATA:
@@ -237,13 +275,18 @@ def export(reports_dir: Path, out_dir: Path) -> int:
     manifest_path = out_dir / "manifest.json"
 
     write_csv(sheet_path, sheet_rows)
+    requested_sizes = {
+        **SAMPLE_SIZES,
+        "unresolved_per_case": UNRESOLVED_PER_CASE,
+    }
     key_document = {
         "seed": SEED,
         "question": QUESTION,
         "sample_sizes": {
-            "requested": dict(SAMPLE_SIZES),
+            "requested": requested_sizes,
             "actual": actual_sizes,
         },
+        "unresolved_by_case": unresolved_by_case,
         "items": key_items,
     }
     key_path.write_text(
@@ -257,12 +300,21 @@ def export(reports_dir: Path, out_dir: Path) -> int:
         "rng": "Python random.Random(SEED)",
         "sampling_method": (
             "Stratified without replacement per stratum, sharing one RNG stream; "
-            "strata drawn in fixed order affected, unaffected, unresolved; "
-            "selected items shuffled with the same RNG before assigning review IDs."
+            "affected and unaffected drawn in that fixed order; unresolved drawn "
+            "as a fixed per-case quota in fixed CASES order, taking "
+            "inLibraryScope entries first within each case and filling any "
+            "remaining quota from other unresolved entries; selected items "
+            "shuffled with the same RNG before assigning review IDs."
         ),
         "strata_order": list(STRATA),
+        "unresolved_sampling": {
+            "quota_per_case": UNRESOLVED_PER_CASE,
+            "priority": "inLibraryScope entries first within each case",
+            "case_order": list(CASES),
+            "per_case": unresolved_by_case,
+        },
         "sample_sizes": {
-            "requested": dict(SAMPLE_SIZES),
+            "requested": requested_sizes,
             "actual": actual_sizes,
         },
         "population_sizes": {
@@ -301,11 +353,21 @@ def export(reports_dir: Path, out_dir: Path) -> int:
     )
     print(
         "sample_sizes requested "
-        + " ".join(f"{stratum}={SAMPLE_SIZES[stratum]}" for stratum in STRATA)
+        + " ".join(
+            f"{key}={value}" for key, value in requested_sizes.items()
+        )
     )
     print(
         "sample_sizes actual "
         + " ".join(f"{stratum}={actual_sizes[stratum]}" for stratum in STRATA)
+    )
+    print(
+        "unresolved_per_case "
+        + " ".join(
+            f"{case_sha[:7]}={unresolved_by_case[case_sha]['sampled']}"
+            f"(in_scope={unresolved_by_case[case_sha]['sampled_in_library_scope']})"
+            for case_sha in CASES
+        )
     )
     print(f"blinded_sheet={sheet_path.as_posix()}")
     print(f"key={key_path.as_posix()}")

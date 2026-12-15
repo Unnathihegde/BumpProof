@@ -12,14 +12,14 @@ Protocol: [`PROTOCOL.md`](PROTOCOL.md)
 - Pack file and SHA-256: `__________`
 - Protocol version/commit: `__________`
 - Sampler/blinded exporter: `scripts/review_export.py` at commit/version: `__________`
-- Seed and sample sizes: `seed=20261215`; `affected=5`, `unaffected=15`, `unresolved=10` (verify against `manifest.json`): `__________`
+- Seed and sample sizes: `seed=20261215`; `affected=5`, `unaffected=15`, `unresolved=3 per case` (10 total; verify against `manifest.json`): `__________`
 - Cost weights fixed before unblinding: `C_FN = ____`, `C_FP = ____` (`C_FN > C_FP` required)
 - Second/amendment reviewer (if any): `__________`
 
 ### Blinding and sampler checks (complete before starting)
 
 - [ ] The sample and blinded sheet were exported by `scripts/review_export.py`; I did not hand-pick items or build the sheet from an unblinded output file.
-- [ ] The script's sampler includes all three strata: `affected`, `unaffected`, and `unresolved`, using fixed seed `20261215` and sizes 5 / 15 / 10.
+- [ ] The script's sampler includes all three strata: `affected`, `unaffected`, and `unresolved`, using fixed seed `20261215`, sizes `5 / 15 / 10`, and unresolved quota `3 per case` with `inLibraryScope` entries sampled first within each case.
 - [ ] Frame counts, sampled counts, and inclusion probabilities are recorded below before review.
 - [ ] Pack rows contain only `review_id`, code line, old signature, new signature, agreed context (if any), and the upgrade question.
 - [ ] No analyzer status (`affected` / `unaffected` / `unresolved`), rationale, score, exception reason, case ID, or results link is visible.
@@ -115,6 +115,8 @@ Notes on unresolved sampling or deviations: `__________`
 | **Unresolved blind-spot breakage rate in `unresolved` stratum** (`FN (unresolved)`) | `____ / ____ = ____%` | `____ / ____ = ____%` | `____` |
 | FP rate in `affected` stratum | `____ / ____ = ____%` | `____ / ____ = ____%` | `____` |
 
+- Unresolved per-case sample sizes from manifest (`115827 / c7c959 / 8e1f0f / 5b90`): `____ / ____ / ____ / ____`
+- Unresolved sampled from `inLibraryScope` / other: `____ / ____`
 - Combined missed-breakage count (FN on `unaffected` + `FN (unresolved)`): `____`
 - Combined missed-breakage rate over `unaffected` + `unresolved` sampled items: `____ / ____ = ____%`
 - Design-weighted FN count estimate on `unaffected` (`sum w_i` over FN items): `__________`
