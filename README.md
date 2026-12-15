@@ -1,5 +1,7 @@
 # BumpProof
 
+Evaluation results: see docs/heldout-evaluation.md
+
 BumpProof statically analyzes one BUMP benchmark case: a project that was bumped
 to a new version of a Java library and whose build then fails to compile. For a
 given case it reports **which places in the `-pre` source use the old library,
@@ -306,3 +308,7 @@ See [docs/limitations.md](docs/limitations.md) for:
 - unresolved entries and their groups A–D;
 - the two known coverage misses at `JadlerHandler.java:25` and `:39`;
 - the constructor-overload limitation.
+
+## Credits
+
+Benchmark case data in `data/benchmark` comes from BUMP under the MIT license (`data/LICENSE-BUMP`). Developed with AI coding assistance.
