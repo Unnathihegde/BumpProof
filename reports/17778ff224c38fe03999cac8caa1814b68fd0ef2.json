@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "case": {
+    "sha": "17778ff224c38fe03999cac8caa1814b68fd0ef2",
+    "path": "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\data\\benchmark\\17778ff224c38fe03999cac8caa1814b68fd0ef2.json",
+    "project": "camunda-platform-7-mockito",
+    "org": "camunda-community-hub",
+    "url": "https://github.com/camunda-community-hub/camunda-platform-7-mockito/pull/301",
+    "library": "org.springframework:spring-context",
+    "group": "org.springframework",
+    "artifact": "spring-context",
+    "old_version": "5.3.23",
+    "new_version": "6.0.7",
+    "update_type": "major",
+    "java": "11",
+    "expected_category": "COMPILATION_FAILURE",
+    "pre_command": "docker run ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-pre",
+    "breaking_command": "docker run ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking"
+  },
+  "network_policy": {
+    "pre": "none",
+    "breaking": "none"
+  },
+  "images": {
+    "pre": {
+      "image": "ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-pre",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/camunda-platform-7-mockito"
+      }
+    },
+    "breaking": {
+      "image": "ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/camunda-platform-7-mockito"
+      }
+    }
+  },
+  "runs": {
+    "pre": {
+      "ran": true,
+      "kind": "pre",
+      "container": "bumpproof-17778ff224c3-pre-53865d",
+      "image": "ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-pre",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-17778ff224c3-pre-53865d",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-pre"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 204.5,
+      "log": "logs\\17778ff224c38fe03999cac8caa1814b68fd0ef2-pre.log",
+      "stderr_log": "logs\\17778ff224c38fe03999cac8caa1814b68fd0ef2-pre.stderr.log",
+      "build": "SUCCESS",
+      "compiler_error_count": 0,
+      "compiler_error_count_unique": 0,
+      "compiler_error_duplicates": 0,
+      "first_compiler_error": null,
+      "first_error_block": null,
+      "raw_window": null,
+      "reason": null,
+      "sandbox_network": false
+    },
+    "breaking": {
+      "ran": true,
+      "kind": "breaking",
+      "container": "bumpproof-17778ff224c3-breaking-dd91e4",
+      "image": "ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-17778ff224c3-breaking-dd91e4",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 8.4,
+      "log": "logs\\17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking.log",
+      "stderr_log": "logs\\17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking.stderr.log",
+      "build": "FAILURE",
+      "compiler_error_count": 16,
+      "compiler_error_count_unique": 8,
+      "compiler_error_duplicates": 8,
+      "first_compiler_error": "[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[5,35] cannot access org.springframework.context.ApplicationContext",
+      "first_error_block": "[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[5,35] cannot access org.springframework.context.ApplicationContext\n  bad class file: /root/.m2/repository/org/springframework/spring-context/6.0.7/spring-context-6.0.7.jar(/org/springframework/context/ApplicationContext.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.",
+      "raw_window": "[WARNING] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/service/RuntimeServiceFluentMock.java:[102,92] non-varargs call of varargs method with inexact argument type for last parameter;\n  cast to java.lang.Object for a varargs call\n  cast to java.lang.Object[] for a non-varargs call and to suppress this warning\n[INFO] 4 warnings\n[INFO] -------------------------------------------------------------\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[5,35] cannot access org.springframework.context.ApplicationContext\n  bad class file: /root/.m2/repository/org/springframework/spring-context/6.0.7/spring-context-6.0.7.jar(/org/springframework/context/ApplicationContext.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.\n[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[6,35] cannot access org.springframework.context.ConfigurableApplicationContext\n  bad class file: /root/.m2/repository/org/springframework/spring-context/6.0.7/spring-context-6.0.7.jar(/org/springframework/context/ConfigurableApplicationContext.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.\n[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[33,11] cannot find symbol\n  symbol:   class ApplicationContext\n  location: class org.camunda.community.mockito.process.CallActivityMockForSpringContext\n[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[48,73] cannot find symbol",
+      "reason": null,
+      "sandbox_network": false
+    }
+  },
+  "classification": "REPRODUCED_COMPILE_FAILURE",
+  "reason": null,
+  "contradicts_benchmark": false,
+  "breaking": {
+    "ran": true,
+    "kind": "breaking",
+    "container": "bumpproof-17778ff224c3-breaking-dd91e4",
+    "image": "ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "bumpproof-17778ff224c3-breaking-dd91e4",
+      "--network",
+      "none",
+      "--platform",
+      "linux/amd64",
+      "ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking"
+    ],
+    "network": "none",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_s": 8.4,
+    "log": "logs\\17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking.log",
+    "stderr_log": "logs\\17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking.stderr.log",
+    "build": "FAILURE",
+    "compiler_error_count": 16,
+    "compiler_error_count_unique": 8,
+    "compiler_error_duplicates": 8,
+    "first_compiler_error": "[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[5,35] cannot access org.springframework.context.ApplicationContext",
+    "first_error_block": "[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[5,35] cannot access org.springframework.context.ApplicationContext\n  bad class file: /root/.m2/repository/org/springframework/spring-context/6.0.7/spring-context-6.0.7.jar(/org/springframework/context/ApplicationContext.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.",
+    "raw_window": "[WARNING] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/service/RuntimeServiceFluentMock.java:[102,92] non-varargs call of varargs method with inexact argument type for last parameter;\n  cast to java.lang.Object for a varargs call\n  cast to java.lang.Object[] for a non-varargs call and to suppress this warning\n[INFO] 4 warnings\n[INFO] -------------------------------------------------------------\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[5,35] cannot access org.springframework.context.ApplicationContext\n  bad class file: /root/.m2/repository/org/springframework/spring-context/6.0.7/spring-context-6.0.7.jar(/org/springframework/context/ApplicationContext.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.\n[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[6,35] cannot access org.springframework.context.ConfigurableApplicationContext\n  bad class file: /root/.m2/repository/org/springframework/spring-context/6.0.7/spring-context-6.0.7.jar(/org/springframework/context/ConfigurableApplicationContext.class)\n    class file has wrong version 61.0, should be 55.0\n    Please remove or make sure it appears in the correct subdirectory of the classpath.\n[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[33,11] cannot find symbol\n  symbol:   class ApplicationContext\n  location: class org.camunda.community.mockito.process.CallActivityMockForSpringContext\n[ERROR] /camunda-platform-7-mockito/src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java:[48,73] cannot find symbol",
+    "reason": null,
+    "sandbox_network": false
+  }
+}

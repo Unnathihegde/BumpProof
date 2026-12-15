@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "case": {
+    "sha": "b1a941400d68445d76056ab8833cd6d2e3455954",
+    "path": "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\data\\benchmark\\b1a941400d68445d76056ab8833cd6d2e3455954.json",
+    "project": "fluxtion",
+    "org": "v12technology",
+    "url": "https://github.com/v12technology/fluxtion/pull/211",
+    "library": "org.yaml:snakeyaml",
+    "group": "org.yaml",
+    "artifact": "snakeyaml",
+    "old_version": "1.33",
+    "new_version": "2.0",
+    "update_type": "major",
+    "java": "11",
+    "expected_category": "COMPILATION_FAILURE",
+    "pre_command": "docker run ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-pre",
+    "breaking_command": "docker run ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-breaking"
+  },
+  "network_policy": {
+    "pre": "none",
+    "breaking": "none"
+  },
+  "images": {
+    "pre": {
+      "image": "ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-pre",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/fluxtion"
+      }
+    },
+    "breaking": {
+      "image": "ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-breaking",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/fluxtion"
+      }
+    }
+  },
+  "runs": {
+    "pre": {
+      "ran": true,
+      "kind": "pre",
+      "container": "bumpproof-b1a941400d68-pre-de5d71",
+      "image": "ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-pre",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-b1a941400d68-pre-de5d71",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-pre"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 86.6,
+      "log": "logs\\b1a941400d68445d76056ab8833cd6d2e3455954-pre.log",
+      "stderr_log": "logs\\b1a941400d68445d76056ab8833cd6d2e3455954-pre.stderr.log",
+      "build": "SUCCESS",
+      "compiler_error_count": 0,
+      "compiler_error_count_unique": 0,
+      "compiler_error_duplicates": 0,
+      "first_compiler_error": null,
+      "first_error_block": null,
+      "raw_window": null,
+      "reason": null,
+      "sandbox_network": false
+    },
+    "breaking": {
+      "ran": true,
+      "kind": "breaking",
+      "container": "bumpproof-b1a941400d68-breaking-db99a3",
+      "image": "ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-breaking",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-b1a941400d68-breaking-db99a3",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-breaking"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 30.3,
+      "log": "logs\\b1a941400d68445d76056ab8833cd6d2e3455954-breaking.log",
+      "stderr_log": "logs\\b1a941400d68445d76056ab8833cd6d2e3455954-breaking.stderr.log",
+      "build": "FAILURE",
+      "compiler_error_count": 4,
+      "compiler_error_count_unique": 2,
+      "compiler_error_duplicates": 2,
+      "first_compiler_error": "[ERROR] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/builder/factory/GraphOfInstancesTest.java:[78,39] no suitable constructor found for Constructor(no arguments)",
+      "first_error_block": "[ERROR] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/builder/factory/GraphOfInstancesTest.java:[78,39] no suitable constructor found for Constructor(no arguments)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(java.lang.Class<? extends java.lang.Object>,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(org.yaml.snakeyaml.TypeDescription,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)",
+      "raw_window": "[INFO] Compiling 199 source files to /fluxtion/compiler/target/test-classes\n[INFO] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/generation/targets/JavaTestGeneratorHelper.java: Some input files use or override a deprecated API.\n[INFO] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/generation/targets/JavaTestGeneratorHelper.java: Recompile with -Xlint:deprecation for details.\n[INFO] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/generation/util/MultipleSepTargetInProcessTest.java: Some input files use unchecked or unsafe operations.\n[INFO] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/generation/util/MultipleSepTargetInProcessTest.java: Recompile with -Xlint:unchecked for details.\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/builder/factory/GraphOfInstancesTest.java:[78,39] no suitable constructor found for Constructor(no arguments)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(java.lang.Class<? extends java.lang.Object>,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(org.yaml.snakeyaml.TypeDescription,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(org.yaml.snakeyaml.TypeDescription,java.util.Collection<org.yaml.snakeyaml.TypeDescription>,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(java.lang.String,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n[ERROR] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/builder/factory/GraphOfInstancesTest.java:[114,39] no suitable constructor found for Constructor(no arguments)",
+      "reason": null,
+      "sandbox_network": false
+    }
+  },
+  "classification": "REPRODUCED_COMPILE_FAILURE",
+  "reason": null,
+  "contradicts_benchmark": false,
+  "breaking": {
+    "ran": true,
+    "kind": "breaking",
+    "container": "bumpproof-b1a941400d68-breaking-db99a3",
+    "image": "ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-breaking",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "bumpproof-b1a941400d68-breaking-db99a3",
+      "--network",
+      "none",
+      "--platform",
+      "linux/amd64",
+      "ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-breaking"
+    ],
+    "network": "none",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_s": 30.3,
+    "log": "logs\\b1a941400d68445d76056ab8833cd6d2e3455954-breaking.log",
+    "stderr_log": "logs\\b1a941400d68445d76056ab8833cd6d2e3455954-breaking.stderr.log",
+    "build": "FAILURE",
+    "compiler_error_count": 4,
+    "compiler_error_count_unique": 2,
+    "compiler_error_duplicates": 2,
+    "first_compiler_error": "[ERROR] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/builder/factory/GraphOfInstancesTest.java:[78,39] no suitable constructor found for Constructor(no arguments)",
+    "first_error_block": "[ERROR] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/builder/factory/GraphOfInstancesTest.java:[78,39] no suitable constructor found for Constructor(no arguments)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(java.lang.Class<? extends java.lang.Object>,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(org.yaml.snakeyaml.TypeDescription,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)",
+    "raw_window": "[INFO] Compiling 199 source files to /fluxtion/compiler/target/test-classes\n[INFO] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/generation/targets/JavaTestGeneratorHelper.java: Some input files use or override a deprecated API.\n[INFO] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/generation/targets/JavaTestGeneratorHelper.java: Recompile with -Xlint:deprecation for details.\n[INFO] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/generation/util/MultipleSepTargetInProcessTest.java: Some input files use unchecked or unsafe operations.\n[INFO] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/generation/util/MultipleSepTargetInProcessTest.java: Recompile with -Xlint:unchecked for details.\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/builder/factory/GraphOfInstancesTest.java:[78,39] no suitable constructor found for Constructor(no arguments)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(java.lang.Class<? extends java.lang.Object>,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(org.yaml.snakeyaml.TypeDescription,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(org.yaml.snakeyaml.TypeDescription,java.util.Collection<org.yaml.snakeyaml.TypeDescription>,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n    constructor org.yaml.snakeyaml.constructor.Constructor.Constructor(java.lang.String,org.yaml.snakeyaml.LoaderOptions) is not applicable\n      (actual and formal argument lists differ in length)\n[ERROR] /fluxtion/compiler/src/test/java/com/fluxtion/compiler/builder/factory/GraphOfInstancesTest.java:[114,39] no suitable constructor found for Constructor(no arguments)",
+    "reason": null,
+    "sandbox_network": false
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "case": {
+    "sha": "d54b56b91c11f21b97d4903143b04b7c1f10c255",
+    "path": "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\data\\benchmark\\d54b56b91c11f21b97d4903143b04b7c1f10c255.json",
+    "project": "java-pubsub-group-kafka-connector",
+    "org": "googleapis",
+    "url": "https://github.com/googleapis/java-pubsub-group-kafka-connector/pull/21",
+    "library": "com.google.cloud:google-cloud-pubsublite",
+    "group": "com.google.cloud",
+    "artifact": "google-cloud-pubsublite",
+    "old_version": "0.6.0",
+    "new_version": "0.18.0",
+    "update_type": "minor",
+    "java": "11",
+    "expected_category": "COMPILATION_FAILURE",
+    "pre_command": "docker run ghcr.io/chains-project/breaking-updates:d54b56b91c11f21b97d4903143b04b7c1f10c255-pre",
+    "breaking_command": "docker run ghcr.io/chains-project/breaking-updates:d54b56b91c11f21b97d4903143b04b7c1f10c255-breaking"
+  },
+  "network_policy": {
+    "pre": "none",
+    "breaking": "none"
+  },
+  "images": {
+    "pre": {
+      "image": "ghcr.io/chains-project/breaking-updates:d54b56b91c11f21b97d4903143b04b7c1f10c255-pre",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/java-pubsub-group-kafka-connector"
+      }
+    },
+    "breaking": {
+      "image": "ghcr.io/chains-project/breaking-updates:d54b56b91c11f21b97d4903143b04b7c1f10c255-breaking",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/java-pubsub-group-kafka-connector"
+      }
+    }
+  },
+  "runs": {
+    "pre": {
+      "ran": true,
+      "kind": "pre",
+      "container": "bumpproof-d54b56b91c11-pre-3f02a9",
+      "image": "ghcr.io/chains-project/breaking-updates:d54b56b91c11f21b97d4903143b04b7c1f10c255-pre",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-d54b56b91c11-pre-3f02a9",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:d54b56b91c11f21b97d4903143b04b7c1f10c255-pre"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 11.5,
+      "log": "logs\\d54b56b91c11f21b97d4903143b04b7c1f10c255-pre.log",
+      "stderr_log": "logs\\d54b56b91c11f21b97d4903143b04b7c1f10c255-pre.stderr.log",
+      "build": "SUCCESS",
+      "compiler_error_count": 0,
+      "compiler_error_count_unique": 0,
+      "compiler_error_duplicates": 0,
+      "first_compiler_error": null,
+      "first_error_block": null,
+      "raw_window": null,
+      "reason": null,
+      "sandbox_network": false
+    },
+    "breaking": {
+      "ran": true,
+      "kind": "breaking",
+      "container": "bumpproof-d54b56b91c11-breaking-832df3",
+      "image": "ghcr.io/chains-project/breaking-updates:d54b56b91c11f21b97d4903143b04b7c1f10c255-breaking",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-d54b56b91c11-breaking-832df3",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:d54b56b91c11f21b97d4903143b04b7c1f10c255-breaking"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 7.5,
+      "log": "logs\\d54b56b91c11f21b97d4903143b04b7c1f10c255-breaking.log",
+      "stderr_log": "logs\\d54b56b91c11f21b97d4903143b04b7c1f10c255-breaking.stderr.log",
+      "build": "FAILURE",
+      "compiler_error_count": 14,
+      "compiler_error_count_unique": 7,
+      "compiler_error_duplicates": 7,
+      "first_compiler_error": "[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactoryImpl.java:[20,35] cannot find symbol",
+      "first_error_block": "[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactoryImpl.java:[20,35] cannot find symbol\n  symbol:   class PublishMetadata\n  location: package com.google.cloud.pubsublite",
+      "raw_window": "[INFO] Compiling 26 source files to /java-pubsub-group-kafka-connector/target/classes\n[INFO] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsub/kafka/source/CloudPubSubSourceTask.java: /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsub/kafka/source/CloudPubSubSourceTask.java uses or overrides a deprecated API.\n[INFO] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsub/kafka/source/CloudPubSubSourceTask.java: Recompile with -Xlint:deprecation for details.\n[INFO] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/Schemas.java: Some input files use unchecked or unsafe operations.\n[INFO] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/Schemas.java: Recompile with -Xlint:unchecked for details.\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactoryImpl.java:[20,35] cannot find symbol\n  symbol:   class PublishMetadata\n  location: package com.google.cloud.pubsublite\n[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactory.java:[18,35] cannot find symbol\n  symbol:   class PublishMetadata\n  location: package com.google.cloud.pubsublite\n[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactoryImpl.java:[36,20] cannot find symbol\n  symbol:   class PublishMetadata\n  location: class com.google.pubsublite.kafka.sink.PublisherFactoryImpl\n[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactory.java:[24,13] cannot find symbol\n  symbol:   class PublishMetadata\n  location: interface com.google.pubsublite.kafka.sink.PublisherFactory",
+      "reason": null,
+      "sandbox_network": false
+    }
+  },
+  "classification": "REPRODUCED_COMPILE_FAILURE",
+  "reason": null,
+  "contradicts_benchmark": false,
+  "breaking": {
+    "ran": true,
+    "kind": "breaking",
+    "container": "bumpproof-d54b56b91c11-breaking-832df3",
+    "image": "ghcr.io/chains-project/breaking-updates:d54b56b91c11f21b97d4903143b04b7c1f10c255-breaking",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "bumpproof-d54b56b91c11-breaking-832df3",
+      "--network",
+      "none",
+      "--platform",
+      "linux/amd64",
+      "ghcr.io/chains-project/breaking-updates:d54b56b91c11f21b97d4903143b04b7c1f10c255-breaking"
+    ],
+    "network": "none",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_s": 7.5,
+    "log": "logs\\d54b56b91c11f21b97d4903143b04b7c1f10c255-breaking.log",
+    "stderr_log": "logs\\d54b56b91c11f21b97d4903143b04b7c1f10c255-breaking.stderr.log",
+    "build": "FAILURE",
+    "compiler_error_count": 14,
+    "compiler_error_count_unique": 7,
+    "compiler_error_duplicates": 7,
+    "first_compiler_error": "[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactoryImpl.java:[20,35] cannot find symbol",
+    "first_error_block": "[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactoryImpl.java:[20,35] cannot find symbol\n  symbol:   class PublishMetadata\n  location: package com.google.cloud.pubsublite",
+    "raw_window": "[INFO] Compiling 26 source files to /java-pubsub-group-kafka-connector/target/classes\n[INFO] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsub/kafka/source/CloudPubSubSourceTask.java: /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsub/kafka/source/CloudPubSubSourceTask.java uses or overrides a deprecated API.\n[INFO] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsub/kafka/source/CloudPubSubSourceTask.java: Recompile with -Xlint:deprecation for details.\n[INFO] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/Schemas.java: Some input files use unchecked or unsafe operations.\n[INFO] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/Schemas.java: Recompile with -Xlint:unchecked for details.\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactoryImpl.java:[20,35] cannot find symbol\n  symbol:   class PublishMetadata\n  location: package com.google.cloud.pubsublite\n[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactory.java:[18,35] cannot find symbol\n  symbol:   class PublishMetadata\n  location: package com.google.cloud.pubsublite\n[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactoryImpl.java:[36,20] cannot find symbol\n  symbol:   class PublishMetadata\n  location: class com.google.pubsublite.kafka.sink.PublisherFactoryImpl\n[ERROR] /java-pubsub-group-kafka-connector/src/main/java/com/google/pubsublite/kafka/sink/PublisherFactory.java:[24,13] cannot find symbol\n  symbol:   class PublishMetadata\n  location: interface com.google.pubsublite.kafka.sink.PublisherFactory",
+    "reason": null,
+    "sandbox_network": false
+  }
+}

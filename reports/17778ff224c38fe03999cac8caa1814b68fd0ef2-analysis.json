@@ -1,0 +1,3572 @@
+{
+  "schemaVersion" : "1.0.0",
+  "generatedAt" : "2026-12-15T18:05:57.205237100Z",
+  "inputs" : {
+    "images" : {
+      "pre" : {
+        "ref" : "ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-pre",
+        "digest" : "ghcr.io/chains-project/breaking-updates@sha256:0faec800d7dda1cef7a1d882df85c597c9d6f0e1ef4f012a14beb9db2714869d",
+        "id" : "sha256:0faec800d7dda1cef7a1d882df85c597c9d6f0e1ef4f012a14beb9db2714869d",
+        "container" : "bp-extract-17778ff224c3-pre-fcb3fb"
+      },
+      "breaking" : {
+        "ref" : "ghcr.io/chains-project/breaking-updates:17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking",
+        "digest" : "ghcr.io/chains-project/breaking-updates@sha256:20e0ab4271403ab4d277f6541fbbd328af447cb1c2c7acb3314b2659d71754b3",
+        "id" : "sha256:20e0ab4271403ab4d277f6541fbbd328af447cb1c2c7acb3314b2659d71754b3",
+        "container" : "bp-extract-17778ff224c3-brk-b6b966"
+      }
+    },
+    "source" : {
+      "root" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\pre\\source",
+      "mainDir" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\pre\\source\\src\\main\\java",
+      "testDir" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\pre\\source\\src\\test\\java",
+      "mainDirs" : [ "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\pre\\source\\src\\main\\java" ],
+      "testDirs" : [ "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\pre\\source\\src\\test\\java" ],
+      "mainFiles" : 95,
+      "testFiles" : 37,
+      "pruned" : [ "target/" ],
+      "prePomSha256" : "be538c6f1ee3b490ec9e9688186298464a50f746e75594aba9f0c7188424b5d0",
+      "breakingPomSha256" : "3c228868c39c273d6503ab543b1916f73f393b74d73996db44ceb72ab313d467",
+      "pomChanged" : true
+    },
+    "jars" : {
+      "old" : {
+        "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-context\\5.3.23\\spring-context-5.3.23.jar",
+        "sha256" : "23ead0de51a5215526d961160d18baaea18b1fa2261e5ed50c3cfb2551ff6382",
+        "version" : "5.3.23",
+        "bytes" : 1275110,
+        "classMajor" : 52
+      },
+      "new" : {
+        "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\libs\\new.jar",
+        "sha256" : "bd720703b6eba701a9e977fedea29055c3a2606aa8deb48df053224d86435f3e",
+        "version" : "6.0.7",
+        "bytes" : 1182800,
+        "classMajor" : 61
+      }
+    },
+    "tools" : {
+      "analyzerVersion" : "0.1.0",
+      "javaVersion" : "25.0.2",
+      "japicmp" : "0.23.1",
+      "javaparser" : "3.26.4",
+      "japicmpMode" : "library"
+    },
+    "classpath" : {
+      "method" : "mvn -o -B -X test-compile",
+      "log" : "work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\classpath.log",
+      "libraryJar" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-context\\5.3.23\\spring-context-5.3.23.jar",
+      "exitCode" : 0,
+      "jars" : [ "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\camunda-engine\\7.18.0\\camunda-engine-7.18.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\model\\camunda-bpmn-model\\7.18.0\\camunda-bpmn-model-7.18.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\model\\camunda-xml-model\\7.18.0\\camunda-xml-model-7.18.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\model\\camunda-cmmn-model\\7.18.0\\camunda-cmmn-model-7.18.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\dmn\\camunda-engine-dmn\\7.18.0\\camunda-engine-dmn-7.18.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\commons\\camunda-commons-utils\\1.12.0\\camunda-commons-utils-1.12.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\model\\camunda-dmn-model\\7.18.0\\camunda-dmn-model-7.18.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\dmn\\camunda-engine-feel-api\\7.18.0\\camunda-engine-feel-api-7.18.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\dmn\\camunda-engine-feel-juel\\7.18.0\\camunda-engine-feel-juel-7.18.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\dmn\\camunda-engine-feel-scala\\7.18.0\\camunda-engine-feel-scala-7.18.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\feel\\feel-engine\\1.14.2\\feel-engine-1.14.2-scala-shaded.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\commons\\camunda-commons-logging\\1.12.0\\camunda-commons-logging-1.12.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\commons\\camunda-commons-typed-values\\7.18.0\\camunda-commons-typed-values-7.18.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\mybatis\\mybatis\\3.5.6\\mybatis-3.5.6.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-beans\\5.3.22\\spring-beans-5.3.22.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\connect\\camunda-connect-core\\1.5.6\\camunda-connect-core-1.5.6.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\connect\\camunda-connect-connectors-all\\1.5.6\\camunda-connect-connectors-all-1.5.6.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\io\\holunda\\data\\camunda-bpm-data\\1.2.8\\camunda-bpm-data-1.2.8.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\jetbrains\\kotlin\\kotlin-stdlib-common\\1.7.21\\kotlin-stdlib-common-1.7.21.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\jetbrains\\kotlin\\kotlin-reflect\\1.7.21\\kotlin-reflect-1.7.21.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\jetbrains\\kotlin\\kotlin-stdlib\\1.7.21\\kotlin-stdlib-1.7.21.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\javax\\validation\\validation-api\\2.0.1.Final\\validation-api-2.0.1.Final.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\com\\fasterxml\\jackson\\core\\jackson-annotations\\2.13.4\\jackson-annotations-2.13.4.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\com\\fasterxml\\jackson\\core\\jackson-databind\\2.13.4.2\\jackson-databind-2.13.4.2.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\com\\fasterxml\\jackson\\core\\jackson-core\\2.13.4\\jackson-core-2.13.4.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\jetbrains\\annotations\\23.0.0\\annotations-23.0.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\joda-time\\joda-time\\2.12.2\\joda-time-2.12.2.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\mockito\\mockito-core\\5.2.0\\mockito-core-5.2.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\net\\bytebuddy\\byte-buddy\\1.14.1\\byte-buddy-1.14.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\net\\bytebuddy\\byte-buddy-agent\\1.14.1\\byte-buddy-agent-1.14.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\objenesis\\objenesis\\3.3\\objenesis-3.3.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\com\\google\\code\\findbugs\\jsr305\\3.0.2\\jsr305-3.0.2.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\javax\\inject\\javax.inject\\1\\javax.inject-1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\apache\\commons\\commons-lang3\\3.12.0\\commons-lang3-3.12.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\slf4j\\slf4j-api\\2.0.7\\slf4j-api-2.0.7.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-context\\5.3.23\\spring-context-5.3.23.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-aop\\5.3.23\\spring-aop-5.3.23.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-core\\5.3.23\\spring-core-5.3.23.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-jcl\\5.3.23\\spring-jcl-5.3.23.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-expression\\5.3.23\\spring-expression-5.3.23.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\com\\h2database\\h2\\2.1.214\\h2-2.1.214.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\junit\\junit\\4.13.2\\junit-4.13.2.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\assertj\\assertj-core\\3.24.2\\assertj-core-3.24.2.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\hamcrest\\hamcrest-core\\2.2\\hamcrest-core-2.2.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\hamcrest\\hamcrest\\2.2\\hamcrest-2.2.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\hamcrest\\hamcrest-library\\2.2\\hamcrest-library-2.2.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\slf4j\\slf4j-simple\\2.0.7\\slf4j-simple-2.0.7.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\slf4j\\jcl-over-slf4j\\2.0.7\\jcl-over-slf4j-2.0.7.jar" ],
+      "containerJars" : [ "/root/.m2/repository/org/camunda/bpm/camunda-engine/7.18.0/camunda-engine-7.18.0.jar", "/root/.m2/repository/org/camunda/bpm/model/camunda-bpmn-model/7.18.0/camunda-bpmn-model-7.18.0.jar", "/root/.m2/repository/org/camunda/bpm/model/camunda-xml-model/7.18.0/camunda-xml-model-7.18.0.jar", "/root/.m2/repository/org/camunda/bpm/model/camunda-cmmn-model/7.18.0/camunda-cmmn-model-7.18.0.jar", "/root/.m2/repository/org/camunda/bpm/dmn/camunda-engine-dmn/7.18.0/camunda-engine-dmn-7.18.0.jar", "/root/.m2/repository/org/camunda/commons/camunda-commons-utils/1.12.0/camunda-commons-utils-1.12.0.jar", "/root/.m2/repository/org/camunda/bpm/model/camunda-dmn-model/7.18.0/camunda-dmn-model-7.18.0.jar", "/root/.m2/repository/org/camunda/bpm/dmn/camunda-engine-feel-api/7.18.0/camunda-engine-feel-api-7.18.0.jar", "/root/.m2/repository/org/camunda/bpm/dmn/camunda-engine-feel-juel/7.18.0/camunda-engine-feel-juel-7.18.0.jar", "/root/.m2/repository/org/camunda/bpm/dmn/camunda-engine-feel-scala/7.18.0/camunda-engine-feel-scala-7.18.0.jar", "/root/.m2/repository/org/camunda/feel/feel-engine/1.14.2/feel-engine-1.14.2-scala-shaded.jar", "/root/.m2/repository/org/camunda/commons/camunda-commons-logging/1.12.0/camunda-commons-logging-1.12.0.jar", "/root/.m2/repository/org/camunda/commons/camunda-commons-typed-values/7.18.0/camunda-commons-typed-values-7.18.0.jar", "/root/.m2/repository/org/mybatis/mybatis/3.5.6/mybatis-3.5.6.jar", "/root/.m2/repository/org/springframework/spring-beans/5.3.22/spring-beans-5.3.22.jar", "/root/.m2/repository/org/camunda/connect/camunda-connect-core/1.5.6/camunda-connect-core-1.5.6.jar", "/root/.m2/repository/org/camunda/connect/camunda-connect-connectors-all/1.5.6/camunda-connect-connectors-all-1.5.6.jar", "/root/.m2/repository/io/holunda/data/camunda-bpm-data/1.2.8/camunda-bpm-data-1.2.8.jar", "/root/.m2/repository/org/jetbrains/kotlin/kotlin-stdlib-common/1.7.21/kotlin-stdlib-common-1.7.21.jar", "/root/.m2/repository/org/jetbrains/kotlin/kotlin-reflect/1.7.21/kotlin-reflect-1.7.21.jar", "/root/.m2/repository/org/jetbrains/kotlin/kotlin-stdlib/1.7.21/kotlin-stdlib-1.7.21.jar", "/root/.m2/repository/javax/validation/validation-api/2.0.1.Final/validation-api-2.0.1.Final.jar", "/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.13.4/jackson-annotations-2.13.4.jar", "/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.13.4.2/jackson-databind-2.13.4.2.jar", "/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.13.4/jackson-core-2.13.4.jar", "/root/.m2/repository/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar", "/root/.m2/repository/joda-time/joda-time/2.12.2/joda-time-2.12.2.jar", "/root/.m2/repository/org/mockito/mockito-core/5.2.0/mockito-core-5.2.0.jar", "/root/.m2/repository/net/bytebuddy/byte-buddy/1.14.1/byte-buddy-1.14.1.jar", "/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.1/byte-buddy-agent-1.14.1.jar", "/root/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar", "/root/.m2/repository/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar", "/root/.m2/repository/javax/inject/javax.inject/1/javax.inject-1.jar", "/root/.m2/repository/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar", "/root/.m2/repository/org/slf4j/slf4j-api/2.0.7/slf4j-api-2.0.7.jar", "/root/.m2/repository/org/springframework/spring-context/5.3.23/spring-context-5.3.23.jar", "/root/.m2/repository/org/springframework/spring-aop/5.3.23/spring-aop-5.3.23.jar", "/root/.m2/repository/org/springframework/spring-core/5.3.23/spring-core-5.3.23.jar", "/root/.m2/repository/org/springframework/spring-jcl/5.3.23/spring-jcl-5.3.23.jar", "/root/.m2/repository/org/springframework/spring-expression/5.3.23/spring-expression-5.3.23.jar", "/root/.m2/repository/com/h2database/h2/2.1.214/h2-2.1.214.jar", "/root/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar", "/root/.m2/repository/org/assertj/assertj-core/3.24.2/assertj-core-3.24.2.jar", "/root/.m2/repository/org/hamcrest/hamcrest-core/2.2/hamcrest-core-2.2.jar", "/root/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar", "/root/.m2/repository/org/hamcrest/hamcrest-library/2.2/hamcrest-library-2.2.jar", "/root/.m2/repository/org/slf4j/slf4j-simple/2.0.7/slf4j-simple-2.0.7.jar", "/root/.m2/repository/org/slf4j/jcl-over-slf4j/2.0.7/jcl-over-slf4j-2.0.7.jar" ],
+      "missing" : [ ]
+    },
+    "typeSolverJars" : [ {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\camunda-engine\\7.18.0\\camunda-engine-7.18.0.jar",
+      "sha256" : "45cbe8c2b716089ef4b8b9e89854b11ec4aa86b7c4be20f4ac26eee47c3f39c0"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\model\\camunda-bpmn-model\\7.18.0\\camunda-bpmn-model-7.18.0.jar",
+      "sha256" : "4ac9605b820f065b21e3bf849abe53cb6e805aac4ec4e1a6de83013dfa4f935f"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\model\\camunda-xml-model\\7.18.0\\camunda-xml-model-7.18.0.jar",
+      "sha256" : "533f23a38865f93b72ff20a3c9793f02169dc61cb01294341ba1cd9407c5100b"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\model\\camunda-cmmn-model\\7.18.0\\camunda-cmmn-model-7.18.0.jar",
+      "sha256" : "2fb045d537094b8f8babf7204ca9b65aee8d92828296aabe2179a250325b2373"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\dmn\\camunda-engine-dmn\\7.18.0\\camunda-engine-dmn-7.18.0.jar",
+      "sha256" : "b172c03d55a59bb380708c1c99e248829780057e6ed46d26ef137001ef7b1b86"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\commons\\camunda-commons-utils\\1.12.0\\camunda-commons-utils-1.12.0.jar",
+      "sha256" : "66dfb1fcdc802b1b26480254cbdce8655ff38ca1a7c2ff0f0a12f8e59f688cd9"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\model\\camunda-dmn-model\\7.18.0\\camunda-dmn-model-7.18.0.jar",
+      "sha256" : "788231519b4b2df3301cbd872c156dd35d1d97197e5a7ffee48d2bbf96196202"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\dmn\\camunda-engine-feel-api\\7.18.0\\camunda-engine-feel-api-7.18.0.jar",
+      "sha256" : "005b28348482a09bf5f836e606eaa31e6f9a8b8e1eb57cbac076c9540d8d8e0f"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\dmn\\camunda-engine-feel-juel\\7.18.0\\camunda-engine-feel-juel-7.18.0.jar",
+      "sha256" : "76698f339114a967bcad8474ade70f41f93a153415a85784269c286e5293f93f"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\bpm\\dmn\\camunda-engine-feel-scala\\7.18.0\\camunda-engine-feel-scala-7.18.0.jar",
+      "sha256" : "9b2e41c51dab4a70eabd0c6b942b2a56c8d3d2d014c406367f1e1bbd63c66357"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\feel\\feel-engine\\1.14.2\\feel-engine-1.14.2-scala-shaded.jar",
+      "sha256" : "3708561b9088a28b63de28e857c268c87686ae4d970008fff3c09a54860c9d91"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\commons\\camunda-commons-logging\\1.12.0\\camunda-commons-logging-1.12.0.jar",
+      "sha256" : "9fb663624e8535469217f596fbef0a310e873214269a26e37da560d6787cbf8d"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\commons\\camunda-commons-typed-values\\7.18.0\\camunda-commons-typed-values-7.18.0.jar",
+      "sha256" : "4efe912a66255a8ecd09964c15a3ec1a0c596b5e29947c1564af54994a49cb6b"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\mybatis\\mybatis\\3.5.6\\mybatis-3.5.6.jar",
+      "sha256" : "f32720f23f85d073da04e8d0742f2bdbbd90ca90269057407be4283a673b8f35"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-beans\\5.3.22\\spring-beans-5.3.22.jar",
+      "sha256" : "4adff173a6f68ffc5a5333c8c8a37d10740b0cc124f9aafaed88a3a8ca431ca4"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\connect\\camunda-connect-core\\1.5.6\\camunda-connect-core-1.5.6.jar",
+      "sha256" : "51944f93cfcc908dfa7fad36f2bac15ae5cd220cf377ec11ab293838ceff53af"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\camunda\\connect\\camunda-connect-connectors-all\\1.5.6\\camunda-connect-connectors-all-1.5.6.jar",
+      "sha256" : "ef029c47e312a5d6af3f9bdfd62313b06f9f2290217d4ae04f1d71e49ef33e29"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\io\\holunda\\data\\camunda-bpm-data\\1.2.8\\camunda-bpm-data-1.2.8.jar",
+      "sha256" : "9992bebc2d6523ebbf85a79bcacb05f747389961412168b5829b3f73bdd610b3"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\jetbrains\\kotlin\\kotlin-stdlib-common\\1.7.21\\kotlin-stdlib-common-1.7.21.jar",
+      "sha256" : "e62bfeca236103a1017224b8a22a841db5dc4db49d80a39bd44dbb224684a66a"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\jetbrains\\kotlin\\kotlin-reflect\\1.7.21\\kotlin-reflect-1.7.21.jar",
+      "sha256" : "c1b17ae4c49317eed26f779c33c9690446c5669eb3c7e26c89b6e0d6cf2ca204"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\jetbrains\\kotlin\\kotlin-stdlib\\1.7.21\\kotlin-stdlib-1.7.21.jar",
+      "sha256" : "d46a9d773ffb9dee4ff1a748ac845dc8e50005c589302951760a2b5187bddd19"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\javax\\validation\\validation-api\\2.0.1.Final\\validation-api-2.0.1.Final.jar",
+      "sha256" : "9873b46df1833c9ee8f5bc1ff6853375115dadd8897bcb5a0dffb5848835ee6c"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\com\\fasterxml\\jackson\\core\\jackson-annotations\\2.13.4\\jackson-annotations-2.13.4.jar",
+      "sha256" : "ac5b27a634942391ca113850ee7db01df1499a240174021263501c05fc653b44"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\com\\fasterxml\\jackson\\core\\jackson-databind\\2.13.4.2\\jackson-databind-2.13.4.2.jar",
+      "sha256" : "ba1a368137f9b92f48dd07f299ff7a782a69487b853ef5578215426fcde8f08b"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\com\\fasterxml\\jackson\\core\\jackson-core\\2.13.4\\jackson-core-2.13.4.jar",
+      "sha256" : "4c2e043200edd9ee7ba6fc378bd5c17784a5bf2388e152d208068b51fd0839cf"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\jetbrains\\annotations\\23.0.0\\annotations-23.0.0.jar",
+      "sha256" : "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\joda-time\\joda-time\\2.12.2\\joda-time-2.12.2.jar",
+      "sha256" : "8d4d807adc8e92a83913d9ccd61e634b4907c78d88f3016d06b3b3d2b4795a02"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\mockito\\mockito-core\\5.2.0\\mockito-core-5.2.0.jar",
+      "sha256" : "46e3f8dacd8ec62c8aa6fb11f8867624fb44a03e97fdfc628609346d5dc7e159"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\net\\bytebuddy\\byte-buddy\\1.14.1\\byte-buddy-1.14.1.jar",
+      "sha256" : "63479f9a0a1b28f98313230d688a46b02bd80d09a700e127482d0bd635b47bad"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\net\\bytebuddy\\byte-buddy-agent\\1.14.1\\byte-buddy-agent-1.14.1.jar",
+      "sha256" : "f4809b9d0f00e71be98a61a25b3e14437f53f6821485694011beeb25e9231dde"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\objenesis\\objenesis\\3.3\\objenesis-3.3.jar",
+      "sha256" : "02dfd0b0439a5591e35b708ed2f5474eb0948f53abf74637e959b8e4ef69bfeb"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\com\\google\\code\\findbugs\\jsr305\\3.0.2\\jsr305-3.0.2.jar",
+      "sha256" : "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\javax\\inject\\javax.inject\\1\\javax.inject-1.jar",
+      "sha256" : "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\apache\\commons\\commons-lang3\\3.12.0\\commons-lang3-3.12.0.jar",
+      "sha256" : "d919d904486c037f8d193412da0c92e22a9fa24230b9d67a57855c5c31c7e94e"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\slf4j\\slf4j-api\\2.0.7\\slf4j-api-2.0.7.jar",
+      "sha256" : "5d6298b93a1905c32cda6478808ac14c2d4a47e91535e53c41f7feeb85d946f4"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-context\\5.3.23\\spring-context-5.3.23.jar",
+      "sha256" : "23ead0de51a5215526d961160d18baaea18b1fa2261e5ed50c3cfb2551ff6382"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-aop\\5.3.23\\spring-aop-5.3.23.jar",
+      "sha256" : "532584069f50c6f2c0a6692422a501ee77ba3245acff4a7fe51f3d658bc555db"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-core\\5.3.23\\spring-core-5.3.23.jar",
+      "sha256" : "dba23f6a6e38bf8ce58d29c31eb288da56c4d826507d3a584a27e0daac930a52"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-jcl\\5.3.23\\spring-jcl-5.3.23.jar",
+      "sha256" : "df478eb13e5eece60695a2a5c50a34b1e89c62974d27c54f5fc005811b6817c1"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\springframework\\spring-expression\\5.3.23\\spring-expression-5.3.23.jar",
+      "sha256" : "0976b322a7feb20f90691b2b64e22c5240518cd8721bf6fb2c8da90521665c5a"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\com\\h2database\\h2\\2.1.214\\h2-2.1.214.jar",
+      "sha256" : "d623cdc0f61d218cf549a8d09f1c391ff91096116b22e2475475fce4fbe72bd0"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\junit\\junit\\4.13.2\\junit-4.13.2.jar",
+      "sha256" : "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\assertj\\assertj-core\\3.24.2\\assertj-core-3.24.2.jar",
+      "sha256" : "df3d0b348f1fe806bdddcb10fa4ae63c6679e9888d4bc7055f09848517976aa3"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\hamcrest\\hamcrest-core\\2.2\\hamcrest-core-2.2.jar",
+      "sha256" : "094f5d92b4b7d9c8a2bf53cc69d356243ae89c3499457bcb4b92f7ed3bf95879"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\hamcrest\\hamcrest\\2.2\\hamcrest-2.2.jar",
+      "sha256" : "5e62846a89f05cd78cd9c1a553f340d002458380c320455dd1f8fc5497a8a1c1"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\hamcrest\\hamcrest-library\\2.2\\hamcrest-library-2.2.jar",
+      "sha256" : "3851523a201a0d4825c25a61a6edc50712825a39bd3d03391b98c48ca3cb396c"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\slf4j\\slf4j-simple\\2.0.7\\slf4j-simple-2.0.7.jar",
+      "sha256" : "50eae3f1cc9a78a970970518e005d3f43d5cd3262d234f47ebdf3ca3f8bc01a7"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\17778ff224c38fe03999cac8caa1814b68fd0ef2\\m2\\org\\slf4j\\jcl-over-slf4j\\2.0.7\\jcl-over-slf4j-2.0.7.jar",
+      "sha256" : "41806757e1d26dae5d6db2ca7d4a5176eed2d6e709cd86564d4a11dab0601742"
+    } ]
+  },
+  "apiChanges" : [ {
+    "id" : "C001",
+    "kind" : "class_added",
+    "oldName" : "org.springframework.cache.CacheExtensionsKt",
+    "newName" : null,
+    "description" : "class added: org.springframework.cache.CacheExtensionsKt",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C002",
+    "kind" : "class_added",
+    "oldName" : "org.springframework.cache.CacheManagerExtensionsKt",
+    "newName" : null,
+    "description" : "class added: org.springframework.cache.CacheManagerExtensionsKt",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C003",
+    "kind" : "class_added",
+    "oldName" : "org.springframework.context.annotation.ImportAwareAotBeanPostProcessor",
+    "newName" : null,
+    "description" : "class added: org.springframework.context.annotation.ImportAwareAotBeanPostProcessor",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C004",
+    "kind" : "class_added",
+    "oldName" : "org.springframework.context.annotation.ImportRuntimeHints",
+    "newName" : null,
+    "description" : "class added: org.springframework.context.annotation.ImportRuntimeHints",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C005",
+    "kind" : "class_added",
+    "oldName" : "org.springframework.context.aot.AbstractAotProcessor",
+    "newName" : null,
+    "description" : "class added: org.springframework.context.aot.AbstractAotProcessor",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C006",
+    "kind" : "class_added",
+    "oldName" : "org.springframework.context.aot.AbstractAotProcessor$Settings",
+    "newName" : null,
+    "description" : "class added: org.springframework.context.aot.AbstractAotProcessor$Settings",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C007",
+    "kind" : "class_added",
+    "oldName" : "org.springframework.context.aot.AbstractAotProcessor$Settings$Builder",
+    "newName" : null,
+    "description" : "class added: org.springframework.context.aot.AbstractAotProcessor$Settings$Builder",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C008",
+    "kind" : "class_added",
+    "oldName" : "org.springframework.context.aot.AotApplicationContextInitializer",
+    "newName" : null,
+    "description" : "class added: org.springframework.context.aot.AotApplicationContextInitializer",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C009",
+    "kind" : "class_added",
+    "oldName" : "org.springframework.context.aot.ApplicationContextAotGenerator",
+    "newName" : null,
+    "description" : "class added: org.springframework.context.aot.ApplicationContextAotGenerator",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C010",
+    "kind" : "class_added",
+    "oldName" : "org.springframework.context.aot.ContextAotProcessor",
+    "newName" : null,
+    "description" : "class added: org.springframework.context.aot.ContextAotProcessor",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C011",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.annotation.MBeanExportConfiguration$SpecificPlatform",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.annotation.MBeanExportConfiguration$SpecificPlatform",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C012",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$24",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$24",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C013",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$25",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$25",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C014",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$26",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$26",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C015",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$27",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$27",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C016",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$28",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$28",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C017",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$29",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$29",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C018",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$30",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$30",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C019",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$31",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$31",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C020",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$32",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$32",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C021",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$33",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$33",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C022",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$34",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$34",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C023",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$35",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$35",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C024",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$36",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$36",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C025",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$37",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$37",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C026",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$38",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$38",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C027",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$39",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$39",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C028",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$40",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$40",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C029",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$41",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$41",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C030",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$42",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$42",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C031",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$43",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$43",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C032",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$44",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$44",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C033",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$45",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$45",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C034",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$46",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$46",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C035",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.LiveBeansView",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.LiveBeansView",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C036",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.context.support.LiveBeansViewMBean",
+    "newName" : null,
+    "description" : "class removed: org.springframework.context.support.LiveBeansViewMBean",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C037",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.ejb.access.AbstractRemoteSlsbInvokerInterceptor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.ejb.access.AbstractRemoteSlsbInvokerInterceptor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C038",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.ejb.access.AbstractSlsbInvokerInterceptor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.ejb.access.AbstractSlsbInvokerInterceptor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C039",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.ejb.access.EjbAccessException",
+    "newName" : null,
+    "description" : "class removed: org.springframework.ejb.access.EjbAccessException",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C040",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.ejb.access.LocalSlsbInvokerInterceptor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.ejb.access.LocalSlsbInvokerInterceptor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C041",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.ejb.access.LocalStatelessSessionProxyFactoryBean",
+    "newName" : null,
+    "description" : "class removed: org.springframework.ejb.access.LocalStatelessSessionProxyFactoryBean",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C042",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.ejb.access.SimpleRemoteSlsbInvokerInterceptor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.ejb.access.SimpleRemoteSlsbInvokerInterceptor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C043",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.ejb.access.SimpleRemoteStatelessSessionProxyFactoryBean",
+    "newName" : null,
+    "description" : "class removed: org.springframework.ejb.access.SimpleRemoteStatelessSessionProxyFactoryBean",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C044",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.DateTimeFormatterFactory",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.DateTimeFormatterFactory",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C045",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.DateTimeFormatterFactoryBean",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.DateTimeFormatterFactoryBean",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C046",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.DateTimeParser",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.DateTimeParser",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C047",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.JodaDateTimeFormatAnnotationFormatterFactory",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.JodaDateTimeFormatAnnotationFormatterFactory",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C048",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.JodaTimeContext",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.JodaTimeContext",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C049",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.JodaTimeContextHolder",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.JodaTimeContextHolder",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C050",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.JodaTimeFormatterRegistrar",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.JodaTimeFormatterRegistrar",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C051",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.LocalDateParser",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.LocalDateParser",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C052",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.LocalDateTimeParser",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.LocalDateTimeParser",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C053",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.LocalTimeParser",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.LocalTimeParser",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C054",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.MillisecondInstantPrinter",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.MillisecondInstantPrinter",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C055",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.ReadableInstantPrinter",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.ReadableInstantPrinter",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C056",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.format.datetime.joda.ReadablePartialPrinter",
+    "newName" : null,
+    "description" : "class removed: org.springframework.format.datetime.joda.ReadablePartialPrinter",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C057",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.instrument.classloading.weblogic.WebLogicLoadTimeWeaver",
+    "newName" : null,
+    "description" : "class removed: org.springframework.instrument.classloading.weblogic.WebLogicLoadTimeWeaver",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C058",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.instrument.classloading.websphere.WebSphereLoadTimeWeaver",
+    "newName" : null,
+    "description" : "class removed: org.springframework.instrument.classloading.websphere.WebSphereLoadTimeWeaver",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C059",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.jmx.support.WebSphereMBeanServerFactoryBean",
+    "newName" : null,
+    "description" : "class removed: org.springframework.jmx.support.WebSphereMBeanServerFactoryBean",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C060",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.RemoteAccessException",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.RemoteAccessException",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C061",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.RemoteConnectFailureException",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.RemoteConnectFailureException",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C062",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.RemoteInvocationFailureException",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.RemoteInvocationFailureException",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C063",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.RemoteLookupFailureException",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.RemoteLookupFailureException",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C064",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.RemoteProxyFailureException",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.RemoteProxyFailureException",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C065",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.RemoteTimeoutException",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.RemoteTimeoutException",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C066",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.CodebaseAwareObjectInputStream",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.CodebaseAwareObjectInputStream",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C067",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.JndiRmiClientInterceptor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.JndiRmiClientInterceptor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C068",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.JndiRmiProxyFactoryBean",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.JndiRmiProxyFactoryBean",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C069",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.JndiRmiServiceExporter",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.JndiRmiServiceExporter",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C070",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.RemoteInvocationSerializingExporter",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.RemoteInvocationSerializingExporter",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C071",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.RmiBasedExporter",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.RmiBasedExporter",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C072",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.RmiClientInterceptor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.RmiClientInterceptor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C073",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.RmiClientInterceptorUtils",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.RmiClientInterceptorUtils",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C074",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.RmiInvocationHandler",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.RmiInvocationHandler",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C075",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.RmiProxyFactoryBean",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.RmiProxyFactoryBean",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C076",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.RmiRegistryFactoryBean",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.RmiRegistryFactoryBean",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C077",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.rmi.RmiServiceExporter",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.rmi.RmiServiceExporter",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C078",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.soap.SoapFaultException",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.soap.SoapFaultException",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C079",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.DefaultRemoteInvocationExecutor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.DefaultRemoteInvocationExecutor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C080",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.DefaultRemoteInvocationFactory",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.DefaultRemoteInvocationFactory",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C081",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.RemoteAccessor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.RemoteAccessor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C082",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.RemoteExporter",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.RemoteExporter",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C083",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.RemoteInvocation",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.RemoteInvocation",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C084",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.RemoteInvocationBasedAccessor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.RemoteInvocationBasedAccessor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C085",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.RemoteInvocationBasedExporter",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.RemoteInvocationBasedExporter",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C086",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.RemoteInvocationExecutor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.RemoteInvocationExecutor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C087",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.RemoteInvocationFactory",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.RemoteInvocationFactory",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C088",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.RemoteInvocationResult",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.RemoteInvocationResult",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C089",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.RemoteInvocationTraceInterceptor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.RemoteInvocationTraceInterceptor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C090",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.RemoteInvocationUtils",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.RemoteInvocationUtils",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C091",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.RemotingSupport",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.RemotingSupport",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C092",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.SimpleHttpServerFactoryBean",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.SimpleHttpServerFactoryBean",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C093",
+    "kind" : "class_removed",
+    "oldName" : "org.springframework.remoting.support.UrlBasedRemoteAccessor",
+    "newName" : null,
+    "description" : "class removed: org.springframework.remoting.support.UrlBasedRemoteAccessor",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C094",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.cache.interceptor.LoggingCacheErrorHandler#<init>(String,boolean)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.cache.interceptor.LoggingCacheErrorHandler#<init>(String,boolean)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C095",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.PayloadApplicationEvent#<init>(Object,Object,ResolvableType)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.PayloadApplicationEvent#<init>(Object,Object,ResolvableType)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C096",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$10#<init>(BeanDefinitionDsl,Function9)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$10#<init>(BeanDefinitionDsl,Function9)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C097",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$11#<init>(BeanDefinitionDsl,Function10)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$11#<init>(BeanDefinitionDsl,Function10)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C098",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$12#<init>(BeanDefinitionDsl,Function11)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$12#<init>(BeanDefinitionDsl,Function11)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C099",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$13#<init>(BeanDefinitionDsl,Function12)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$13#<init>(BeanDefinitionDsl,Function12)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C100",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$14#<init>(BeanDefinitionDsl,Function13)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$14#<init>(BeanDefinitionDsl,Function13)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C101",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$15#<init>(BeanDefinitionDsl,Function14)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$15#<init>(BeanDefinitionDsl,Function14)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C102",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$16#<init>(BeanDefinitionDsl,Function15)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$16#<init>(BeanDefinitionDsl,Function15)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C103",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$17#<init>(BeanDefinitionDsl,Function16)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$17#<init>(BeanDefinitionDsl,Function16)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C104",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$18#<init>(BeanDefinitionDsl,Function17)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$18#<init>(BeanDefinitionDsl,Function17)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C105",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$19#<init>(BeanDefinitionDsl,Function18)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$19#<init>(BeanDefinitionDsl,Function18)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C106",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$2#<init>(BeanDefinitionDsl,Function1)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$2#<init>(BeanDefinitionDsl,Function1)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C107",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$20#<init>(BeanDefinitionDsl,Function19)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$20#<init>(BeanDefinitionDsl,Function19)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C108",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$21#<init>(BeanDefinitionDsl,Function20)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$21#<init>(BeanDefinitionDsl,Function20)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C109",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$22#<init>(BeanDefinitionDsl,Function21)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$22#<init>(BeanDefinitionDsl,Function21)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C110",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$23#<init>(BeanDefinitionDsl,Function22)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$23#<init>(BeanDefinitionDsl,Function22)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C111",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$3#<init>(BeanDefinitionDsl,Function2)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$3#<init>(BeanDefinitionDsl,Function2)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C112",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$4#<init>(BeanDefinitionDsl,Function3)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$4#<init>(BeanDefinitionDsl,Function3)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C113",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$5#<init>(BeanDefinitionDsl,Function4)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$5#<init>(BeanDefinitionDsl,Function4)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C114",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$6#<init>(BeanDefinitionDsl,Function5)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$6#<init>(BeanDefinitionDsl,Function5)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C115",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$7#<init>(BeanDefinitionDsl,Function6)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$7#<init>(BeanDefinitionDsl,Function6)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C116",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$8#<init>(BeanDefinitionDsl,Function7)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$8#<init>(BeanDefinitionDsl,Function7)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C117",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$9#<init>(BeanDefinitionDsl,Function8)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$9#<init>(BeanDefinitionDsl,Function8)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C118",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$1#<init>(Function1,BeanDefinitionDsl)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.BeanDefinitionDsl$bean$1#<init>(Function1,BeanDefinitionDsl)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C119",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.GenericApplicationContextExtensionsKt$registerBean$1#<init>(Function1,GenericApplicationContext)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.GenericApplicationContextExtensionsKt$registerBean$1#<init>(Function1,GenericApplicationContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C120",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.context.support.GenericApplicationContextExtensionsKt$registerBean$2#<init>(Function1,GenericApplicationContext)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.context.support.GenericApplicationContextExtensionsKt$registerBean$2#<init>(Function1,GenericApplicationContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C121",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.scheduling.config.FixedDelayTask#<init>(Runnable,Duration,Duration)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.scheduling.config.FixedDelayTask#<init>(Runnable,Duration,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C122",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.scheduling.config.FixedRateTask#<init>(Runnable,Duration,Duration)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.scheduling.config.FixedRateTask#<init>(Runnable,Duration,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C123",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.scheduling.config.IntervalTask#<init>(Runnable,Duration)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.scheduling.config.IntervalTask#<init>(Runnable,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C124",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.scheduling.config.IntervalTask#<init>(Runnable,Duration,Duration)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.scheduling.config.IntervalTask#<init>(Runnable,Duration,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C125",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.scheduling.support.PeriodicTrigger#<init>(Duration)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.scheduling.support.PeriodicTrigger#<init>(Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C126",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.scheduling.support.SimpleTriggerContext#<init>(Instant,Instant,Instant)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.scheduling.support.SimpleTriggerContext#<init>(Instant,Instant,Instant)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C127",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#<init>(MessageInterpolator)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#<init>(MessageInterpolator)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C128",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationInterceptor#<init>(Supplier)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.validation.beanvalidation.MethodValidationInterceptor#<init>(Supplier)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C129",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationInterceptor#<init>(Validator)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.validation.beanvalidation.MethodValidationInterceptor#<init>(Validator)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C130",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationInterceptor#<init>(ValidatorFactory)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.validation.beanvalidation.MethodValidationInterceptor#<init>(ValidatorFactory)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C131",
+    "kind" : "constructor_added",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#<init>(Validator)",
+    "newName" : null,
+    "description" : "constructor added: org.springframework.validation.beanvalidation.SpringValidatorAdapter#<init>(Validator)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C132",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$10#<init>(BeanDefinitionDsl,Function4)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$10#<init>(BeanDefinitionDsl,Function4)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C133",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$11#<init>(BeanDefinitionDsl,Function5)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$11#<init>(BeanDefinitionDsl,Function5)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C134",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$12#<init>(BeanDefinitionDsl,Function5)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$12#<init>(BeanDefinitionDsl,Function5)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C135",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$13#<init>(BeanDefinitionDsl,Function6)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$13#<init>(BeanDefinitionDsl,Function6)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C136",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$14#<init>(BeanDefinitionDsl,Function6)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$14#<init>(BeanDefinitionDsl,Function6)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C137",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$15#<init>(BeanDefinitionDsl,Function7)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$15#<init>(BeanDefinitionDsl,Function7)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C138",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$16#<init>(BeanDefinitionDsl,Function7)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$16#<init>(BeanDefinitionDsl,Function7)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C139",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$17#<init>(BeanDefinitionDsl,Function8)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$17#<init>(BeanDefinitionDsl,Function8)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C140",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$18#<init>(BeanDefinitionDsl,Function8)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$18#<init>(BeanDefinitionDsl,Function8)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C141",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$19#<init>(BeanDefinitionDsl,Function9)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$19#<init>(BeanDefinitionDsl,Function9)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C142",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$2#<init>(BeanDefinitionDsl,Function0)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$2#<init>(BeanDefinitionDsl,Function0)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C143",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$20#<init>(BeanDefinitionDsl,Function9)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$20#<init>(BeanDefinitionDsl,Function9)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C144",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$21#<init>(BeanDefinitionDsl,Function10)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$21#<init>(BeanDefinitionDsl,Function10)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C145",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$22#<init>(BeanDefinitionDsl,Function10)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$22#<init>(BeanDefinitionDsl,Function10)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C146",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$23#<init>(BeanDefinitionDsl,Function11)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$23#<init>(BeanDefinitionDsl,Function11)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C147",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$3#<init>(BeanDefinitionDsl,Function1)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$3#<init>(BeanDefinitionDsl,Function1)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C148",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$4#<init>(BeanDefinitionDsl,Function1)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$4#<init>(BeanDefinitionDsl,Function1)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C149",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$5#<init>(BeanDefinitionDsl,Function2)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$5#<init>(BeanDefinitionDsl,Function2)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C150",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$6#<init>(BeanDefinitionDsl,Function2)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$6#<init>(BeanDefinitionDsl,Function2)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C151",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$7#<init>(BeanDefinitionDsl,Function3)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$7#<init>(BeanDefinitionDsl,Function3)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C152",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$8#<init>(BeanDefinitionDsl,Function3)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$8#<init>(BeanDefinitionDsl,Function3)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C153",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$9#<init>(BeanDefinitionDsl,Function4)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$$inlined$bean$9#<init>(BeanDefinitionDsl,Function4)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C154",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.BeanDefinitionDsl$bean$1#<init>(BeanDefinitionDsl,Function1)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.BeanDefinitionDsl$bean$1#<init>(BeanDefinitionDsl,Function1)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C155",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.GenericApplicationContextExtensionsKt$registerBean$1#<init>(GenericApplicationContext,Function1)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.GenericApplicationContextExtensionsKt$registerBean$1#<init>(GenericApplicationContext,Function1)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C156",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.context.support.GenericApplicationContextExtensionsKt$registerBean$2#<init>(GenericApplicationContext,Function1)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.context.support.GenericApplicationContextExtensionsKt$registerBean$2#<init>(GenericApplicationContext,Function1)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C157",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#<init>(MessageInterpolator)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#<init>(MessageInterpolator)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C158",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationInterceptor#<init>(Validator)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.validation.beanvalidation.MethodValidationInterceptor#<init>(Validator)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C159",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationInterceptor#<init>(ValidatorFactory)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.validation.beanvalidation.MethodValidationInterceptor#<init>(ValidatorFactory)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C160",
+    "kind" : "constructor_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#<init>(Validator)",
+    "newName" : null,
+    "description" : "constructor removed: org.springframework.validation.beanvalidation.SpringValidatorAdapter#<init>(Validator)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C161",
+    "kind" : "field_removed",
+    "oldName" : "org.springframework.context.annotation.AnnotationConfigUtils#REQUIRED_ANNOTATION_PROCESSOR_BEAN_NAME",
+    "newName" : null,
+    "description" : "field removed: org.springframework.context.annotation.AnnotationConfigUtils#REQUIRED_ANNOTATION_PROCESSOR_BEAN_NAME",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C162",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.context.ConfigurableApplicationContext#removeApplicationListener(ApplicationListener)",
+    "newName" : null,
+    "description" : "method added: org.springframework.context.ConfigurableApplicationContext#removeApplicationListener(ApplicationListener)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C163",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.context.annotation.Configuration#enforceUniqueMethods()",
+    "newName" : null,
+    "description" : "method added: org.springframework.context.annotation.Configuration#enforceUniqueMethods()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C164",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.context.annotation.ConfigurationClassPostProcessor#processAheadOfTime(ConfigurableListableBeanFactory)",
+    "newName" : null,
+    "description" : "method added: org.springframework.context.annotation.ConfigurationClassPostProcessor#processAheadOfTime(ConfigurableListableBeanFactory)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C165",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.context.annotation.ConfigurationClassPostProcessor#processAheadOfTime(RegisteredBean)",
+    "newName" : null,
+    "description" : "method added: org.springframework.context.annotation.ConfigurationClassPostProcessor#processAheadOfTime(RegisteredBean)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C166",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.context.annotation.ConfigurationClassUtils#initializeConfigurationClass(Class)",
+    "newName" : null,
+    "description" : "method added: org.springframework.context.annotation.ConfigurationClassUtils#initializeConfigurationClass(Class)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C167",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.context.annotation.ContextAnnotationAutowireCandidateResolver#getLazyResolutionProxyClass(DependencyDescriptor,String)",
+    "newName" : null,
+    "description" : "method added: org.springframework.context.annotation.ContextAnnotationAutowireCandidateResolver#getLazyResolutionProxyClass(DependencyDescriptor,String)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C168",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.context.support.AbstractApplicationContext#findAllAnnotationsOnBean(String,Class,boolean)",
+    "newName" : null,
+    "description" : "method added: org.springframework.context.support.AbstractApplicationContext#findAllAnnotationsOnBean(String,Class,boolean)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C169",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.context.support.AbstractApplicationContext#removeApplicationListener(ApplicationListener)",
+    "newName" : null,
+    "description" : "method added: org.springframework.context.support.AbstractApplicationContext#removeApplicationListener(ApplicationListener)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C170",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.context.support.GenericApplicationContext#refreshForAotProcessing(RuntimeHints)",
+    "newName" : null,
+    "description" : "method added: org.springframework.context.support.GenericApplicationContext#refreshForAotProcessing(RuntimeHints)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C171",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.Trigger#nextExecution(TriggerContext)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.Trigger#nextExecution(TriggerContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C172",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.TriggerContext#lastActualExecution()",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.TriggerContext#lastActualExecution()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C173",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.TriggerContext#lastCompletion()",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.TriggerContext#lastCompletion()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C174",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.TriggerContext#lastScheduledExecution()",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.TriggerContext#lastScheduledExecution()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C175",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#schedule(Runnable,Instant)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#schedule(Runnable,Instant)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C176",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleAtFixedRate(Runnable,Duration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleAtFixedRate(Runnable,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C177",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleAtFixedRate(Runnable,Instant,Duration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleAtFixedRate(Runnable,Instant,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C178",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleWithFixedDelay(Runnable,Duration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleWithFixedDelay(Runnable,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C179",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleWithFixedDelay(Runnable,Instant,Duration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleWithFixedDelay(Runnable,Instant,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C180",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#schedule(Runnable,Instant)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#schedule(Runnable,Instant)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C181",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleAtFixedRate(Runnable,Duration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleAtFixedRate(Runnable,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C182",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleAtFixedRate(Runnable,Instant,Duration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleAtFixedRate(Runnable,Instant,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C183",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleWithFixedDelay(Runnable,Duration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleWithFixedDelay(Runnable,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C184",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleWithFixedDelay(Runnable,Instant,Duration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleWithFixedDelay(Runnable,Instant,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C185",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.config.IntervalTask#getInitialDelayDuration()",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.config.IntervalTask#getInitialDelayDuration()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C186",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.config.IntervalTask#getIntervalDuration()",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.config.IntervalTask#getIntervalDuration()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C187",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.config.ScheduledTaskRegistrar#addFixedDelayTask(Runnable,Duration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.config.ScheduledTaskRegistrar#addFixedDelayTask(Runnable,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C188",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.config.ScheduledTaskRegistrar#addFixedRateTask(Runnable,Duration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.config.ScheduledTaskRegistrar#addFixedRateTask(Runnable,Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C189",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.support.CronTrigger#nextExecution(TriggerContext)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.support.CronTrigger#nextExecution(TriggerContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C190",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.support.PeriodicTrigger#getInitialDelayDuration()",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.support.PeriodicTrigger#getInitialDelayDuration()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C191",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.support.PeriodicTrigger#getPeriodDuration()",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.support.PeriodicTrigger#getPeriodDuration()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C192",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.support.PeriodicTrigger#nextExecution(TriggerContext)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.support.PeriodicTrigger#nextExecution(TriggerContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C193",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.support.PeriodicTrigger#setInitialDelay(Duration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.support.PeriodicTrigger#setInitialDelay(Duration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C194",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.support.SimpleTriggerContext#lastActualExecution()",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.support.SimpleTriggerContext#lastActualExecution()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C195",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.support.SimpleTriggerContext#lastCompletion()",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.support.SimpleTriggerContext#lastCompletion()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C196",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.support.SimpleTriggerContext#lastScheduledExecution()",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.support.SimpleTriggerContext#lastScheduledExecution()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C197",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.scheduling.support.SimpleTriggerContext#update(Instant,Instant,Instant)",
+    "newName" : null,
+    "description" : "method added: org.springframework.scheduling.support.SimpleTriggerContext#update(Instant,Instant,Instant)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C198",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.BeanValidationPostProcessor#setValidator(Validator)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.BeanValidationPostProcessor#setValidator(Validator)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C199",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.BeanValidationPostProcessor#setValidatorFactory(ValidatorFactory)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.BeanValidationPostProcessor#setValidatorFactory(ValidatorFactory)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C200",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.CustomValidatorBean#setMessageInterpolator(MessageInterpolator)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.CustomValidatorBean#setMessageInterpolator(MessageInterpolator)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C201",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.CustomValidatorBean#setTraversableResolver(TraversableResolver)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.CustomValidatorBean#setTraversableResolver(TraversableResolver)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C202",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.CustomValidatorBean#setValidatorFactory(ValidatorFactory)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.CustomValidatorBean#setValidatorFactory(ValidatorFactory)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C203",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#getClockProvider()",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#getClockProvider()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C204",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#postProcessConfiguration(Configuration)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#postProcessConfiguration(Configuration)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C205",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setConstraintValidatorFactory(ConstraintValidatorFactory)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setConstraintValidatorFactory(ConstraintValidatorFactory)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C206",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setMessageInterpolator(MessageInterpolator)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setMessageInterpolator(MessageInterpolator)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C207",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setTraversableResolver(TraversableResolver)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setTraversableResolver(TraversableResolver)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C208",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setValidationProviderResolver(ValidationProviderResolver)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setValidationProviderResolver(ValidationProviderResolver)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C209",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#interpolate(String,Context)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#interpolate(String,Context)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C210",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#interpolate(String,Context,Locale)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#interpolate(String,Context,Locale)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C211",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationPostProcessor#createMethodValidationAdvice(Supplier)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.MethodValidationPostProcessor#createMethodValidationAdvice(Supplier)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C212",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationPostProcessor#setValidator(Validator)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.MethodValidationPostProcessor#setValidator(Validator)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C213",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationPostProcessor#setValidatorFactory(ValidatorFactory)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.MethodValidationPostProcessor#setValidatorFactory(ValidatorFactory)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C214",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationPostProcessor#setValidatorProvider(ObjectProvider)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.MethodValidationPostProcessor#setValidatorProvider(ObjectProvider)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C215",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringConstraintValidatorFactory#releaseInstance(ConstraintValidator)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.SpringConstraintValidatorFactory#releaseInstance(ConstraintValidator)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C216",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#determineErrorCode(ConstraintDescriptor)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.SpringValidatorAdapter#determineErrorCode(ConstraintDescriptor)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C217",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#determineField(ConstraintViolation)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.SpringValidatorAdapter#determineField(ConstraintViolation)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C218",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#getArgumentsForConstraint(String,String,ConstraintDescriptor)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.SpringValidatorAdapter#getArgumentsForConstraint(String,String,ConstraintDescriptor)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C219",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#getRejectedValue(String,ConstraintViolation,BindingResult)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.SpringValidatorAdapter#getRejectedValue(String,ConstraintViolation,BindingResult)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C220",
+    "kind" : "method_added",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#requiresMessageFormat(ConstraintViolation)",
+    "newName" : null,
+    "description" : "method added: org.springframework.validation.beanvalidation.SpringValidatorAdapter#requiresMessageFormat(ConstraintViolation)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C221",
+    "kind" : "method_now_abstract",
+    "oldName" : "org.springframework.scheduling.TaskScheduler#schedule(Runnable,Instant)",
+    "newName" : null,
+    "description" : "compatibility change METHOD_NOW_ABSTRACT on org.springframework.scheduling.TaskScheduler#schedule(Runnable,Instant)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C222",
+    "kind" : "method_now_abstract",
+    "oldName" : "org.springframework.scheduling.TaskScheduler#scheduleAtFixedRate(Runnable,Duration)",
+    "newName" : null,
+    "description" : "compatibility change METHOD_NOW_ABSTRACT on org.springframework.scheduling.TaskScheduler#scheduleAtFixedRate(Runnable,Duration)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C223",
+    "kind" : "method_now_abstract",
+    "oldName" : "org.springframework.scheduling.TaskScheduler#scheduleAtFixedRate(Runnable,Instant,Duration)",
+    "newName" : null,
+    "description" : "compatibility change METHOD_NOW_ABSTRACT on org.springframework.scheduling.TaskScheduler#scheduleAtFixedRate(Runnable,Instant,Duration)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C224",
+    "kind" : "method_now_abstract",
+    "oldName" : "org.springframework.scheduling.TaskScheduler#scheduleWithFixedDelay(Runnable,Duration)",
+    "newName" : null,
+    "description" : "compatibility change METHOD_NOW_ABSTRACT on org.springframework.scheduling.TaskScheduler#scheduleWithFixedDelay(Runnable,Duration)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C225",
+    "kind" : "method_now_abstract",
+    "oldName" : "org.springframework.scheduling.TaskScheduler#scheduleWithFixedDelay(Runnable,Instant,Duration)",
+    "newName" : null,
+    "description" : "compatibility change METHOD_NOW_ABSTRACT on org.springframework.scheduling.TaskScheduler#scheduleWithFixedDelay(Runnable,Instant,Duration)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C226",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.cache.support.AbstractCacheManager#addCache(Cache)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.cache.support.AbstractCacheManager#addCache(Cache)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C227",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.context.annotation.Bean#autowire()",
+    "newName" : null,
+    "description" : "method removed: org.springframework.context.annotation.Bean#autowire()",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C228",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.context.annotation.CommonAnnotationBeanPostProcessor#postProcessPropertyValues(PropertyValues,PropertyDescriptor[],Object,String)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.context.annotation.CommonAnnotationBeanPostProcessor#postProcessPropertyValues(PropertyValues,PropertyDescriptor[],Object,String)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C229",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.context.support.AbstractApplicationContext#destroy()",
+    "newName" : null,
+    "description" : "method removed: org.springframework.context.support.AbstractApplicationContext#destroy()",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C230",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#schedule(Runnable,Date)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#schedule(Runnable,Date)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C231",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleAtFixedRate(Runnable,Date,long)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleAtFixedRate(Runnable,Date,long)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C232",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleAtFixedRate(Runnable,long)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleAtFixedRate(Runnable,long)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C233",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleWithFixedDelay(Runnable,Date,long)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleWithFixedDelay(Runnable,Date,long)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C234",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleWithFixedDelay(Runnable,long)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.concurrent.ConcurrentTaskScheduler#scheduleWithFixedDelay(Runnable,long)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C235",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#schedule(Runnable,Date)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#schedule(Runnable,Date)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C236",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleAtFixedRate(Runnable,Date,long)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleAtFixedRate(Runnable,Date,long)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C237",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleAtFixedRate(Runnable,long)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleAtFixedRate(Runnable,long)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C238",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleWithFixedDelay(Runnable,Date,long)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleWithFixedDelay(Runnable,Date,long)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C239",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleWithFixedDelay(Runnable,long)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler#scheduleWithFixedDelay(Runnable,long)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C240",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.config.ScheduledTaskRegistrar#scheduleFixedDelayTask(IntervalTask)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.config.ScheduledTaskRegistrar#scheduleFixedDelayTask(IntervalTask)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C241",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.config.ScheduledTaskRegistrar#scheduleFixedRateTask(IntervalTask)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.config.ScheduledTaskRegistrar#scheduleFixedRateTask(IntervalTask)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C242",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.support.CronTrigger#nextExecutionTime(TriggerContext)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.support.CronTrigger#nextExecutionTime(TriggerContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C243",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.support.PeriodicTrigger#nextExecutionTime(TriggerContext)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.support.PeriodicTrigger#nextExecutionTime(TriggerContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C244",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.support.SimpleTriggerContext#lastActualExecutionTime()",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.support.SimpleTriggerContext#lastActualExecutionTime()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C245",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.support.SimpleTriggerContext#lastCompletionTime()",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.support.SimpleTriggerContext#lastCompletionTime()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C246",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.scheduling.support.SimpleTriggerContext#lastScheduledExecutionTime()",
+    "newName" : null,
+    "description" : "method removed: org.springframework.scheduling.support.SimpleTriggerContext#lastScheduledExecutionTime()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C247",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.BeanValidationPostProcessor#setValidator(Validator)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.BeanValidationPostProcessor#setValidator(Validator)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C248",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.BeanValidationPostProcessor#setValidatorFactory(ValidatorFactory)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.BeanValidationPostProcessor#setValidatorFactory(ValidatorFactory)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C249",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.CustomValidatorBean#setMessageInterpolator(MessageInterpolator)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.CustomValidatorBean#setMessageInterpolator(MessageInterpolator)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C250",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.CustomValidatorBean#setTraversableResolver(TraversableResolver)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.CustomValidatorBean#setTraversableResolver(TraversableResolver)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C251",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.CustomValidatorBean#setValidatorFactory(ValidatorFactory)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.CustomValidatorBean#setValidatorFactory(ValidatorFactory)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C252",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#postProcessConfiguration(Configuration)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#postProcessConfiguration(Configuration)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C253",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setConstraintValidatorFactory(ConstraintValidatorFactory)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setConstraintValidatorFactory(ConstraintValidatorFactory)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C254",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setMessageInterpolator(MessageInterpolator)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setMessageInterpolator(MessageInterpolator)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C255",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setTraversableResolver(TraversableResolver)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setTraversableResolver(TraversableResolver)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C256",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setValidationProviderResolver(ValidationProviderResolver)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#setValidationProviderResolver(ValidationProviderResolver)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C257",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#interpolate(String,Context)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#interpolate(String,Context)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C258",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#interpolate(String,Context,Locale)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator#interpolate(String,Context,Locale)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C259",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationPostProcessor#createMethodValidationAdvice(Validator)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.MethodValidationPostProcessor#createMethodValidationAdvice(Validator)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C260",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationPostProcessor#setValidator(Validator)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.MethodValidationPostProcessor#setValidator(Validator)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C261",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.MethodValidationPostProcessor#setValidatorFactory(ValidatorFactory)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.MethodValidationPostProcessor#setValidatorFactory(ValidatorFactory)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C262",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringConstraintValidatorFactory#releaseInstance(ConstraintValidator)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.SpringConstraintValidatorFactory#releaseInstance(ConstraintValidator)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C263",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#determineErrorCode(ConstraintDescriptor)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.SpringValidatorAdapter#determineErrorCode(ConstraintDescriptor)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C264",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#determineField(ConstraintViolation)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.SpringValidatorAdapter#determineField(ConstraintViolation)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C265",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#getArgumentsForConstraint(String,String,ConstraintDescriptor)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.SpringValidatorAdapter#getArgumentsForConstraint(String,String,ConstraintDescriptor)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C266",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#getRejectedValue(String,ConstraintViolation,BindingResult)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.SpringValidatorAdapter#getRejectedValue(String,ConstraintViolation,BindingResult)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C267",
+    "kind" : "method_removed",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#requiresMessageFormat(ConstraintViolation)",
+    "newName" : null,
+    "description" : "method removed: org.springframework.validation.beanvalidation.SpringValidatorAdapter#requiresMessageFormat(ConstraintViolation)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C268",
+    "kind" : "return_type_changed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#getConstraintValidatorFactory()",
+    "newName" : "jakarta.validation.ConstraintValidatorFactory",
+    "description" : "return type changed: javax.validation.ConstraintValidatorFactory -> jakarta.validation.ConstraintValidatorFactory",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C269",
+    "kind" : "return_type_changed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#getMessageInterpolator()",
+    "newName" : "jakarta.validation.MessageInterpolator",
+    "description" : "return type changed: javax.validation.MessageInterpolator -> jakarta.validation.MessageInterpolator",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C270",
+    "kind" : "return_type_changed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#getParameterNameProvider()",
+    "newName" : "jakarta.validation.ParameterNameProvider",
+    "description" : "return type changed: javax.validation.ParameterNameProvider -> jakarta.validation.ParameterNameProvider",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C271",
+    "kind" : "return_type_changed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#getTraversableResolver()",
+    "newName" : "jakarta.validation.TraversableResolver",
+    "description" : "return type changed: javax.validation.TraversableResolver -> jakarta.validation.TraversableResolver",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C272",
+    "kind" : "return_type_changed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#getValidator()",
+    "newName" : "jakarta.validation.Validator",
+    "description" : "return type changed: javax.validation.Validator -> jakarta.validation.Validator",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C273",
+    "kind" : "return_type_changed",
+    "oldName" : "org.springframework.validation.beanvalidation.LocalValidatorFactoryBean#usingContext()",
+    "newName" : "jakarta.validation.ValidatorContext",
+    "description" : "return type changed: javax.validation.ValidatorContext -> jakarta.validation.ValidatorContext",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C274",
+    "kind" : "return_type_changed",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringConstraintValidatorFactory#getInstance(Class)",
+    "newName" : "jakarta.validation.ConstraintValidator",
+    "description" : "return type changed: javax.validation.ConstraintValidator -> jakarta.validation.ConstraintValidator",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C275",
+    "kind" : "return_type_changed",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#forExecutables()",
+    "newName" : "jakarta.validation.executable.ExecutableValidator",
+    "description" : "return type changed: javax.validation.executable.ExecutableValidator -> jakarta.validation.executable.ExecutableValidator",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C276",
+    "kind" : "return_type_changed",
+    "oldName" : "org.springframework.validation.beanvalidation.SpringValidatorAdapter#getConstraintsForClass(Class)",
+    "newName" : "jakarta.validation.metadata.BeanDescriptor",
+    "description" : "return type changed: javax.validation.metadata.BeanDescriptor -> jakarta.validation.metadata.BeanDescriptor",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C277",
+    "kind" : "class_file_version_too_new",
+    "oldName" : "org.springframework.context.ApplicationContext",
+    "newName" : "61",
+    "description" : "class file version 61 > target 55",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C278",
+    "kind" : "class_file_version_too_new",
+    "oldName" : "org.springframework.context.ConfigurableApplicationContext",
+    "newName" : "61",
+    "description" : "class file version 61 > target 55",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C279",
+    "kind" : "class_file_version_too_new",
+    "oldName" : "org.springframework.stereotype.Component",
+    "newName" : "61",
+    "description" : "class file version 61 > target 55",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C280",
+    "kind" : "class_file_version_too_new",
+    "oldName" : "org.springframework.stereotype.Service",
+    "newName" : "61",
+    "description" : "class file version 61 > target 55",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  } ],
+  "uses" : [ {
+    "id" : "U001",
+    "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+    "line" : 5,
+    "column" : 1,
+    "kind" : "import",
+    "code" : "import org.springframework.context.ApplicationContext;",
+    "symbol" : "org.springframework.context.ApplicationContext",
+    "declaringType" : "org.springframework.context.ApplicationContext",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C277" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U002",
+    "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+    "line" : 6,
+    "column" : 1,
+    "kind" : "import",
+    "code" : "import org.springframework.context.ConfigurableApplicationContext;",
+    "symbol" : "org.springframework.context.ConfigurableApplicationContext",
+    "declaringType" : "org.springframework.context.ConfigurableApplicationContext",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C278" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U003",
+    "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+    "line" : 33,
+    "column" : 11,
+    "kind" : "type_reference",
+    "code" : "final ApplicationContext applicationContext) {",
+    "symbol" : "org.springframework.context.ApplicationContext",
+    "declaringType" : "org.springframework.context.ApplicationContext",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C277" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U004",
+    "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+    "line" : 48,
+    "column" : 73,
+    "kind" : "type_reference",
+    "code" : "public CallActivityMockForSpringContext(final String processId, final ApplicationContext applicationContext) {",
+    "symbol" : "org.springframework.context.ApplicationContext",
+    "declaringType" : "org.springframework.context.ApplicationContext",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C277" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U005",
+    "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+    "line" : 52,
+    "column" : 65,
+    "kind" : "type_reference",
+    "code" : "private static SingletonBeanRegistry getSingletonBeanRegistry(ApplicationContext applicationContext) {",
+    "symbol" : "org.springframework.context.ApplicationContext",
+    "declaringType" : "org.springframework.context.ApplicationContext",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C277" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U006",
+    "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+    "line" : 53,
+    "column" : 41,
+    "kind" : "type_reference",
+    "code" : "if (!(applicationContext instanceof ConfigurableApplicationContext)) {",
+    "symbol" : "org.springframework.context.ConfigurableApplicationContext",
+    "declaringType" : "org.springframework.context.ConfigurableApplicationContext",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C278" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U007",
+    "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+    "line" : 56,
+    "column" : 12,
+    "kind" : "method_call",
+    "code" : "return ((ConfigurableApplicationContext) applicationContext).getBeanFactory();",
+    "symbol" : "org.springframework.context.ConfigurableApplicationContext#getBeanFactory()",
+    "declaringType" : "org.springframework.context.ConfigurableApplicationContext",
+    "receiverType" : "org.springframework.context.ConfigurableApplicationContext",
+    "returnType" : "org.springframework.beans.factory.config.ConfigurableListableBeanFactory",
+    "status" : "affected",
+    "changes" : [ "C278" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U008",
+    "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+    "line" : 56,
+    "column" : 14,
+    "kind" : "type_reference",
+    "code" : "return ((ConfigurableApplicationContext) applicationContext).getBeanFactory();",
+    "symbol" : "org.springframework.context.ConfigurableApplicationContext",
+    "declaringType" : "org.springframework.context.ConfigurableApplicationContext",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C278" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U009",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/NameForExpressionTypeTest.java",
+    "line" : 11,
+    "column" : 1,
+    "kind" : "import",
+    "code" : "import org.springframework.stereotype.Component;",
+    "symbol" : "org.springframework.stereotype.Component",
+    "declaringType" : "org.springframework.stereotype.Component",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C279" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U010",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/NameForExpressionTypeTest.java",
+    "line" : 12,
+    "column" : 1,
+    "kind" : "import",
+    "code" : "import org.springframework.stereotype.Service;",
+    "symbol" : "org.springframework.stereotype.Service",
+    "declaringType" : "org.springframework.stereotype.Service",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C280" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U011",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/NameForExpressionTypeTest.java",
+    "line" : 27,
+    "column" : 3,
+    "kind" : "annotation",
+    "code" : "@Component",
+    "symbol" : "org.springframework.stereotype.Component",
+    "declaringType" : "org.springframework.stereotype.Component",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C279" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U012",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/NameForExpressionTypeTest.java",
+    "line" : 31,
+    "column" : 3,
+    "kind" : "annotation",
+    "code" : "@Component(\"bar\")",
+    "symbol" : "org.springframework.stereotype.Component",
+    "declaringType" : "org.springframework.stereotype.Component",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C279" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U013",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/NameForExpressionTypeTest.java",
+    "line" : 35,
+    "column" : 3,
+    "kind" : "annotation",
+    "code" : "@Service",
+    "symbol" : "org.springframework.stereotype.Service",
+    "declaringType" : "org.springframework.stereotype.Service",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C280" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U014",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/NameForExpressionTypeTest.java",
+    "line" : 39,
+    "column" : 3,
+    "kind" : "annotation",
+    "code" : "@Service(\"bar\")",
+    "symbol" : "org.springframework.stereotype.Service",
+    "declaringType" : "org.springframework.stereotype.Service",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C280" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U015",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/NameForExpressionTypeTest.java",
+    "line" : 81,
+    "column" : 82,
+    "kind" : "type_reference",
+    "code" : "assertThat(NameForType.GET_VALUE.apply(BarComponentBean.class.getAnnotation(Component.class))).isEqualTo(\"bar\");",
+    "symbol" : "org.springframework.stereotype.Component",
+    "declaringType" : "org.springframework.stereotype.Component",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C279" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U016",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/NameForExpressionTypeTest.java",
+    "line" : 82,
+    "column" : 79,
+    "kind" : "type_reference",
+    "code" : "assertThat(NameForType.GET_VALUE.apply(ComponentBean.class.getAnnotation(Component.class))).isEqualTo(\"\");",
+    "symbol" : "org.springframework.stereotype.Component",
+    "declaringType" : "org.springframework.stereotype.Component",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C279" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U017",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/NameForExpressionTypeTest.java",
+    "line" : 87,
+    "column" : 80,
+    "kind" : "type_reference",
+    "code" : "assertThat(NameForType.GET_VALUE.apply(BarServiceBean.class.getAnnotation(Service.class))).isEqualTo(\"bar\");",
+    "symbol" : "org.springframework.stereotype.Service",
+    "declaringType" : "org.springframework.stereotype.Service",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C280" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U018",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/NameForExpressionTypeTest.java",
+    "line" : 88,
+    "column" : 77,
+    "kind" : "type_reference",
+    "code" : "assertThat(NameForType.GET_VALUE.apply(ServiceBean.class.getAnnotation(Service.class))).isEqualTo(\"\");",
+    "symbol" : "org.springframework.stereotype.Service",
+    "declaringType" : "org.springframework.stereotype.Service",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C280" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U019",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/spring/SpringListeners.java",
+    "line" : 7,
+    "column" : 1,
+    "kind" : "import",
+    "code" : "import org.springframework.stereotype.Component;",
+    "symbol" : "org.springframework.stereotype.Component",
+    "declaringType" : "org.springframework.stereotype.Component",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C279" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U020",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/spring/SpringListeners.java",
+    "line" : 8,
+    "column" : 1,
+    "kind" : "import",
+    "code" : "import org.springframework.stereotype.Service;",
+    "symbol" : "org.springframework.stereotype.Service",
+    "declaringType" : "org.springframework.stereotype.Service",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C280" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U021",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/spring/SpringListeners.java",
+    "line" : 17,
+    "column" : 3,
+    "kind" : "annotation",
+    "code" : "@Component",
+    "symbol" : "org.springframework.stereotype.Component",
+    "declaringType" : "org.springframework.stereotype.Component",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C279" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U022",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/spring/SpringListeners.java",
+    "line" : 20,
+    "column" : 3,
+    "kind" : "annotation",
+    "code" : "@Component(\"namedComponent\")",
+    "symbol" : "org.springframework.stereotype.Component",
+    "declaringType" : "org.springframework.stereotype.Component",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C279" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U023",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/spring/SpringListeners.java",
+    "line" : 23,
+    "column" : 3,
+    "kind" : "annotation",
+    "code" : "@Service",
+    "symbol" : "org.springframework.stereotype.Service",
+    "declaringType" : "org.springframework.stereotype.Service",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C280" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  }, {
+    "id" : "U024",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/spring/SpringListeners.java",
+    "line" : 26,
+    "column" : 3,
+    "kind" : "annotation",
+    "code" : "@Service(\"namedService\")",
+    "symbol" : "org.springframework.stereotype.Service",
+    "declaringType" : "org.springframework.stereotype.Service",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C280" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
+  } ],
+  "unresolved" : [ {
+    "id" : "X001",
+    "file" : "src/main/java/org/camunda/community/mockito/ProcessExpressions.java",
+    "line" : 54,
+    "column" : 12,
+    "kind" : "method_call",
+    "code" : "return mockMessageCorrelation(serviceMock, any());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : We are unable to find the method declaration corresponding to mockMessageCorrelation(serviceMock, any())",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X002",
+    "file" : "src/main/java/org/camunda/community/mockito/cases/CaseInstanceFake.java",
+    "line" : 229,
+    "column" : 41,
+    "kind" : "method_call",
+    "code" : "CaseInstanceFakeBuilder builder = builder().caseInstanceId(caseInstanceId)",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : We are unable to find the method declaration corresponding to builder().caseInstanceId(caseInstanceId).caseDefinitionId(invocation.getArgument(0) + \":1\").businessKey(invocation.getArgument(1))",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X003",
+    "file" : "src/main/java/org/camunda/community/mockito/cases/CaseInstanceFake.java",
+    "line" : 249,
+    "column" : 27,
+    "kind" : "method_call",
+    "code" : ".then(invocation -> Optional.ofNullable(caseInstanceFake.get())",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in Optional.ofNullable(caseInstanceFake.get()).map(i -> i.getVariable(invocation.getArgument(1))).orElse(null) : Optional.ofNullable(caseInstanceFake.get()).map(i -> i.getVariable(invocation.getArgument(1)))",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X004",
+    "file" : "src/main/java/org/camunda/community/mockito/cases/CaseInstanceFake.java",
+    "line" : 250,
+    "column" : 19,
+    "kind" : "method_call",
+    "code" : ".map(i -> i.getVariable(invocation.getArgument(1))).orElse(null));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : We are unable to find the method declaration corresponding to i.getVariable(invocation.getArgument(1))",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X005",
+    "file" : "src/main/java/org/camunda/community/mockito/cases/CaseInstanceFake.java",
+    "line" : 254,
+    "column" : 7,
+    "kind" : "method_call",
+    "code" : "caseInstanceFake.get().setVariable(invocation.getArgument(1), invocation.getArgument(2));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : We are unable to find the method declaration corresponding to caseInstanceFake.get().setVariable(invocation.getArgument(1), invocation.getArgument(2))",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X006",
+    "file" : "src/main/java/org/camunda/community/mockito/delegate/DelegateTaskFake.java",
+    "line" : 58,
+    "column" : 12,
+    "kind" : "method_call",
+    "code" : "return Optional.ofNullable(task.getCandidates()).orElseGet(HashSet::new)",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in Optional.ofNullable(task.getCandidates()).orElseGet(HashSet::new).stream().filter(link -> type == null || type.equals(link.getType())).map(extract).filter(Objects::nonNull).collect(Collectors.toSet()) : Optional.ofNullable(task.getCandidates()).orElseGe...",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X007",
+    "file" : "src/main/java/org/camunda/community/mockito/delegate/DelegateTaskFake.java",
+    "line" : 60,
+    "column" : 39,
+    "kind" : "method_call",
+    "code" : ".filter(link -> type == null || type.equals(link.getType()))",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in Optional.ofNullable(task.getCandidates()).orElseGet(HashSet::new).stream().filter(link -> type == null || type.equals(link.getType())) : Optional.ofNullable(task.getCandidates()).orElseGet(HashSet::new).stream()",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X008",
+    "file" : "src/main/java/org/camunda/community/mockito/delegate/DelegateTaskFake.java",
+    "line" : 60,
+    "column" : 51,
+    "kind" : "method_call",
+    "code" : ".filter(link -> type == null || type.equals(link.getType()))",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in link.getType() : link",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X009",
+    "file" : "src/main/java/org/camunda/community/mockito/delegate/DelegateTaskFake.java",
+    "line" : 525,
+    "column" : 12,
+    "kind" : "method_call",
+    "code" : "return Optional.ofNullable(delegateExecution)",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Method 'orElse' cannot be resolved in context Optional.ofNullable(delegateCaseExecution).map(fromCase).orElse(fromTask) (line: 527) MethodCallExprContext{wrapped=Optional.ofNullable(delegateCaseExecution).map(fromCase).orElse(fromTask)}. Parameter types:...",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X010",
+    "file" : "src/main/java/org/camunda/community/mockito/function/NodeToString.java",
+    "line" : 22,
+    "column" : 31,
+    "kind" : "type",
+    "code" : "class NodeToString implements Function<Node, String> {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Node",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X011",
+    "file" : "src/main/java/org/camunda/community/mockito/function/NodeToString.java",
+    "line" : 22,
+    "column" : 40,
+    "kind" : "type",
+    "code" : "class NodeToString implements Function<Node, String> {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Node",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X012",
+    "file" : "src/main/java/org/camunda/community/mockito/function/NodeToString.java",
+    "line" : 36,
+    "column" : 3,
+    "kind" : "override",
+    "code" : "@Override",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Node",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X013",
+    "file" : "src/main/java/org/camunda/community/mockito/function/NodeToString.java",
+    "line" : 37,
+    "column" : 29,
+    "kind" : "type",
+    "code" : "public String apply(final Node document) {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Node",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X014",
+    "file" : "src/main/java/org/camunda/community/mockito/function/NodeToString.java",
+    "line" : 40,
+    "column" : 29,
+    "kind" : "constructor_call",
+    "code" : "transformer.transform(new DOMSource(document), new StreamResult(writer));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Node",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X015",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 71,
+    "column" : 11,
+    "kind" : "type",
+    "code" : "final Element root = new ReadXmlDocumentFromResource().apply(bpmnResource).getDocumentElement();",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Element",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X016",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 71,
+    "column" : 26,
+    "kind" : "method_call",
+    "code" : "final Element root = new ReadXmlDocumentFromResource().apply(bpmnResource).getDocumentElement();",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in new ReadXmlDocumentFromResource().apply(bpmnResource).getDocumentElement() : new ReadXmlDocumentFromResource().apply(bpmnResource)",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X017",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 76,
+    "column" : 17,
+    "kind" : "type",
+    "code" : "final NodeList nodes = root.getElementsByTagNameNS(\"*\", type.element);",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : NodeList",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X018",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 76,
+    "column" : 34,
+    "kind" : "method_call",
+    "code" : "final NodeList nodes = root.getElementsByTagNameNS(\"*\", type.element);",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in root.getElementsByTagNameNS(\"*\", type.element) : root",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X019",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 78,
+    "column" : 31,
+    "kind" : "method_call",
+    "code" : "for (int i = 0; i < nodes.getLength(); i++) {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in nodes.getLength() : nodes",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X020",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 79,
+    "column" : 19,
+    "kind" : "type",
+    "code" : "final NamedNodeMap attributes = nodes.item(i).getAttributes();",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : NamedNodeMap",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X021",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 79,
+    "column" : 45,
+    "kind" : "method_call",
+    "code" : "final NamedNodeMap attributes = nodes.item(i).getAttributes();",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in nodes.item(i).getAttributes() : nodes.item(i)",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X022",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 82,
+    "column" : 13,
+    "kind" : "type",
+    "code" : "Node delegateExpression = Optional",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Node",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X023",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 82,
+    "column" : 39,
+    "kind" : "method_call",
+    "code" : "Node delegateExpression = Optional",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : NamedNodeMap",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X024",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 83,
+    "column" : 27,
+    "kind" : "method_call",
+    "code" : ".ofNullable(attributes.getNamedItem(CAMUNDA_ATTRIBUTE_DELEGATE_EXPRESSION))",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in attributes.getNamedItem(CAMUNDA_ATTRIBUTE_DELEGATE_EXPRESSION) : attributes",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X025",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 84,
+    "column" : 23,
+    "kind" : "method_call",
+    "code" : ".orElse(attributes.getNamedItem(\"camunda:\"+CAMUNDA_ATTRIBUTE_DELEGATE_EXPRESSION));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in attributes.getNamedItem(\"camunda:\" + CAMUNDA_ATTRIBUTE_DELEGATE_EXPRESSION) : attributes",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X026",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 87,
+    "column" : 15,
+    "kind" : "method_call",
+    "code" : "add(Pair.of(type, extractDelegateExpressionName(delegateExpression.getTextContent())));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Node",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X027",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 87,
+    "column" : 19,
+    "kind" : "method_call",
+    "code" : "add(Pair.of(type, extractDelegateExpressionName(delegateExpression.getTextContent())));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Node",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X028",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 87,
+    "column" : 33,
+    "kind" : "method_call",
+    "code" : "add(Pair.of(type, extractDelegateExpressionName(delegateExpression.getTextContent())));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Node",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X029",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ParseDelegateExpressions.java",
+    "line" : 87,
+    "column" : 63,
+    "kind" : "method_call",
+    "code" : "add(Pair.of(type, extractDelegateExpressionName(delegateExpression.getTextContent())));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in delegateExpression.getTextContent() : delegateExpression",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X030",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 27,
+    "column" : 53,
+    "kind" : "type",
+    "code" : "public class ReadXmlDocumentFromResource implements Function<URL, Document> {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X031",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 27,
+    "column" : 67,
+    "kind" : "type",
+    "code" : "public class ReadXmlDocumentFromResource implements Function<URL, Document> {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X032",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 29,
+    "column" : 17,
+    "kind" : "type",
+    "code" : "public static Function<Document, String> TO_STRING = new Function<Document, String>() {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X033",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 29,
+    "column" : 26,
+    "kind" : "type",
+    "code" : "public static Function<Document, String> TO_STRING = new Function<Document, String>() {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X034",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 29,
+    "column" : 60,
+    "kind" : "type",
+    "code" : "public static Function<Document, String> TO_STRING = new Function<Document, String>() {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X035",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 29,
+    "column" : 69,
+    "kind" : "type",
+    "code" : "public static Function<Document, String> TO_STRING = new Function<Document, String>() {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X036",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 30,
+    "column" : 5,
+    "kind" : "override",
+    "code" : "@Nonnull",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X037",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 32,
+    "column" : 31,
+    "kind" : "type",
+    "code" : "public String apply(final Document document) {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X038",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 37,
+    "column" : 31,
+    "kind" : "constructor_call",
+    "code" : "transformer.transform(new DOMSource(document), new StreamResult(writer));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X039",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 39,
+    "column" : 16,
+    "kind" : "type",
+    "code" : "} catch (javax.xml.transform.TransformerException e) {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : javax.xml.transform",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X040",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 53,
+    "column" : 3,
+    "kind" : "override",
+    "code" : "@Override",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X041",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 54,
+    "column" : 10,
+    "kind" : "type",
+    "code" : "public Document apply(final URL xmlResource) {",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X042",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 56,
+    "column" : 13,
+    "kind" : "type",
+    "code" : "final Document document = factory.newDocumentBuilder().parse(xmlResource.openStream());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X043",
+    "file" : "src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java",
+    "line" : 57,
+    "column" : 7,
+    "kind" : "method_call",
+    "code" : "document.getDocumentElement().normalize();",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in document.getDocumentElement().normalize() : document.getDocumentElement()",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X044",
+    "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMock.java",
+    "line" : 89,
+    "column" : 40,
+    "kind" : "type",
+    "code" : "(execution) -> variables.forEach(execution::setVariable)",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : execution",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X045",
+    "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMock.java",
+    "line" : 127,
+    "column" : 56,
+    "kind" : "type",
+    "code" : "registerJavaDelegateMock(serviceId, (JavaDelegate) consumer::accept);",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : consumer",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X046",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/AutoMockProcessTest.java",
+    "line" : 29,
+    "column" : 54,
+    "kind" : "constructor_call",
+    "code" : "public final ProcessEngineRule processEngineRule = new ProcessEngineRule(mostUsefulProcessEngineConfiguration().buildProcessEngine());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : org.camunda.community.mockito.MostUsefulProcessEngineConfiguration",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X047",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/AutoMockProcessTest.java",
+    "line" : 29,
+    "column" : 76,
+    "kind" : "method_call",
+    "code" : "public final ProcessEngineRule processEngineRule = new ProcessEngineRule(mostUsefulProcessEngineConfiguration().buildProcessEngine());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in mostUsefulProcessEngineConfiguration().buildProcessEngine() : mostUsefulProcessEngineConfiguration()",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X048",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/CallActivityMockBindingDeploymentTest.java",
+    "line" : 23,
+    "column" : 44,
+    "kind" : "constructor_call",
+    "code" : "public final ProcessEngineRule camunda = new ProcessEngineRule(mostUsefulProcessEngineConfiguration().buildProcessEngine());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : org.camunda.community.mockito.MostUsefulProcessEngineConfiguration",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X049",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/CallActivityMockBindingDeploymentTest.java",
+    "line" : 23,
+    "column" : 66,
+    "kind" : "method_call",
+    "code" : "public final ProcessEngineRule camunda = new ProcessEngineRule(mostUsefulProcessEngineConfiguration().buildProcessEngine());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in mostUsefulProcessEngineConfiguration().buildProcessEngine() : mostUsefulProcessEngineConfiguration()",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X050",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/CallActivityMockExampleTest.java",
+    "line" : 40,
+    "column" : 44,
+    "kind" : "constructor_call",
+    "code" : "public final ProcessEngineRule camunda = new ProcessEngineRule(mostUsefulProcessEngineConfiguration().buildProcessEngine());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : org.camunda.community.mockito.MostUsefulProcessEngineConfiguration",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X051",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/CallActivityMockExampleTest.java",
+    "line" : 40,
+    "column" : 66,
+    "kind" : "method_call",
+    "code" : "public final ProcessEngineRule camunda = new ProcessEngineRule(mostUsefulProcessEngineConfiguration().buildProcessEngine());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in mostUsefulProcessEngineConfiguration().buildProcessEngine() : mostUsefulProcessEngineConfiguration()",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X052",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/CallActivityMockExampleTest.java",
+    "line" : 311,
+    "column" : 5,
+    "kind" : "method_call",
+    "code" : "assertThat(hi).as(\"instance not ended\").isNotEmpty();",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : We are unable to find the method declaration corresponding to assertThat(hi).as(\"instance not ended\").isNotEmpty()",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X053",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/ManualMockProcessTest.java",
+    "line" : 30,
+    "column" : 60,
+    "kind" : "method_call",
+    "code" : "private final ProcessEngineConfiguration configuration = mostUsefulProcessEngineConfiguration();",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : org.camunda.community.mockito.MostUsefulProcessEngineConfiguration",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X054",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/ManualMockProcessTest.java",
+    "line" : 33,
+    "column" : 54,
+    "kind" : "constructor_call",
+    "code" : "public final ProcessEngineRule processEngineRule = new ProcessEngineRule(mostUsefulProcessEngineConfiguration().buildProcessEngine());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : org.camunda.community.mockito.MostUsefulProcessEngineConfiguration",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X055",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/ManualMockProcessTest.java",
+    "line" : 33,
+    "column" : 76,
+    "kind" : "method_call",
+    "code" : "public final ProcessEngineRule processEngineRule = new ProcessEngineRule(mostUsefulProcessEngineConfiguration().buildProcessEngine());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in mostUsefulProcessEngineConfiguration().buildProcessEngine() : mostUsefulProcessEngineConfiguration()",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X056",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/delegate/DelegateTaskFakeTest.java",
+    "line" : 168,
+    "column" : 5,
+    "kind" : "method_call",
+    "code" : "assertThat(delegate.toString())",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in assertThat(delegate.toString()).startsWith(\"DelegateTaskFake{\").contains(\"id='1'\").contains(\"assignee='kermit'\") : assertThat(delegate.toString()).startsWith(\"DelegateTaskFake{\").contains(\"id='1'\")",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X057",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/delegate/ProcessEngineServicesAwareFakeTest.java",
+    "line" : 38,
+    "column" : 5,
+    "kind" : "method_call",
+    "code" : "assertThat(fake.getProcessEngine()).isNotNull().isEqualTo(processEngine);",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : We are unable to find the method declaration corresponding to assertThat(fake.getProcessEngine()).isNotNull().isEqualTo(processEngine)",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X058",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/delegate/ProcessEngineServicesAwareFakeTest.java",
+    "line" : 39,
+    "column" : 5,
+    "kind" : "method_call",
+    "code" : "assertThat(fake.getProcessEngineServices()).isNotNull().isEqualTo(processEngine);",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : We are unable to find the method declaration corresponding to assertThat(fake.getProcessEngineServices()).isNotNull().isEqualTo(processEngine)",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X059",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 24,
+    "column" : 5,
+    "kind" : "type",
+    "code" : "Document document = fromResource.apply(getResource(\"/MockProcess.bpmn\"));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X060",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 25,
+    "column" : 5,
+    "kind" : "method_call",
+    "code" : "assertThat(document).isNotNull();",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in assertThat(document).isNotNull() : assertThat(document)",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X061",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 26,
+    "column" : 22,
+    "kind" : "method_call",
+    "code" : "String content = ReadXmlDocumentFromResource.TO_STRING.apply(document);",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X062",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 32,
+    "column" : 5,
+    "kind" : "type",
+    "code" : "Document document = fromResource.apply(getResource(\"/MockProcess.bpmn\"));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X063",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 34,
+    "column" : 5,
+    "kind" : "type",
+    "code" : "Element root = document.getDocumentElement();",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : Element",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X064",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 34,
+    "column" : 20,
+    "kind" : "method_call",
+    "code" : "Element root = document.getDocumentElement();",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in document.getDocumentElement() : document",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X065",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 35,
+    "column" : 11,
+    "kind" : "type",
+    "code" : "final NodeList tasks = root.getElementsByTagNameNS(\"*\", \"serviceTask\");",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : NodeList",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X066",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 35,
+    "column" : 28,
+    "kind" : "method_call",
+    "code" : "final NodeList tasks = root.getElementsByTagNameNS(\"*\", \"serviceTask\");",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in root.getElementsByTagNameNS(\"*\", \"serviceTask\") : root",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X067",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 37,
+    "column" : 5,
+    "kind" : "method_call",
+    "code" : "assertThat(tasks.getLength()).isEqualTo(2);",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in assertThat(tasks.getLength()).isEqualTo(2) : assertThat(tasks.getLength())",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X068",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 37,
+    "column" : 16,
+    "kind" : "method_call",
+    "code" : "assertThat(tasks.getLength()).isEqualTo(2);",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in tasks.getLength() : tasks",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X069",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 39,
+    "column" : 5,
+    "kind" : "method_call",
+    "code" : "logger.info(tasks.toString());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : NodeList",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X070",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 39,
+    "column" : 17,
+    "kind" : "method_call",
+    "code" : "logger.info(tasks.toString());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in tasks.toString() : tasks",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X071",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 40,
+    "column" : 5,
+    "kind" : "method_call",
+    "code" : "logger.info(tasks.item(1).toString());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : NodeList",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X072",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/function/ReadXmlDocumentFromResourceTest.java",
+    "line" : 40,
+    "column" : 17,
+    "kind" : "method_call",
+    "code" : "logger.info(tasks.item(1).toString());",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in tasks.item(1).toString() : tasks.item(1)",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X073",
+    "file" : "src/test/java/org/camunda/bpm/extension/mockito/mock/FluentJavaDelegateMockTest.java",
+    "line" : 26,
+    "column" : 5,
+    "kind" : "method_call",
+    "code" : "assertThatThrownBy(() -> delegate.execute(execution))",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : We are unable to find the method declaration corresponding to assertThatThrownBy(() -> delegate.execute(execution)).isInstanceOf(BpmnError.class).hasMessage(MESSAGE)",
+    "inLibraryScope" : false
+  } ],
+  "compilerCrosscheck" : {
+    "sourceLog" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\logs\\17778ff224c38fe03999cac8caa1814b68fd0ef2-breaking.log",
+    "uniqueErrors" : 8,
+    "covered" : 7,
+    "missed" : 1,
+    "errors" : [ {
+      "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+      "line" : 5,
+      "column" : 35,
+      "message" : "cannot access org.springframework.context.ApplicationContext",
+      "covered" : true,
+      "useIds" : [ "U001" ],
+      "reason" : null
+    }, {
+      "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+      "line" : 6,
+      "column" : 35,
+      "message" : "cannot access org.springframework.context.ConfigurableApplicationContext",
+      "covered" : true,
+      "useIds" : [ "U002" ],
+      "reason" : null
+    }, {
+      "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+      "line" : 33,
+      "column" : 11,
+      "message" : "cannot find symbol",
+      "covered" : true,
+      "useIds" : [ "U003" ],
+      "reason" : null
+    }, {
+      "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+      "line" : 48,
+      "column" : 73,
+      "message" : "cannot find symbol",
+      "covered" : true,
+      "useIds" : [ "U004" ],
+      "reason" : null
+    }, {
+      "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+      "line" : 52,
+      "column" : 65,
+      "message" : "cannot find symbol",
+      "covered" : true,
+      "useIds" : [ "U005" ],
+      "reason" : null
+    }, {
+      "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+      "line" : 41,
+      "column" : 5,
+      "message" : "reference to CallActivityMockForSpringContext is ambiguous",
+      "covered" : false,
+      "useIds" : [ ],
+      "reason" : "no library-resolved use was found at this line"
+    }, {
+      "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+      "line" : 53,
+      "column" : 41,
+      "message" : "cannot find symbol",
+      "covered" : true,
+      "useIds" : [ "U006" ],
+      "reason" : null
+    }, {
+      "file" : "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java",
+      "line" : 56,
+      "column" : 14,
+      "message" : "cannot find symbol",
+      "covered" : true,
+      "useIds" : [ "U007", "U008" ],
+      "reason" : null
+    } ]
+  },
+  "summary" : {
+    "usesTotal" : 24,
+    "affected" : 24,
+    "unaffected" : 0,
+    "unresolvedUses" : 0,
+    "unresolvedSymbolsTotal" : 73,
+    "byKind" : {
+      "annotation" : 8,
+      "import" : 6,
+      "method_call" : 1,
+      "type_reference" : 9
+    },
+    "byStatus" : {
+      "affected" : 24
+    },
+    "byFile" : {
+      "src/main/java/org/camunda/community/mockito/process/CallActivityMockForSpringContext.java" : 8,
+      "src/test/java/org/camunda/bpm/extension/mockito/function/NameForExpressionTypeTest.java" : 10,
+      "src/test/java/org/camunda/bpm/extension/mockito/spring/SpringListeners.java" : 6
+    }
+  },
+  "warnings" : [ "inherited-implementation scan failed for src/main/java/org/camunda/community/mockito/function/NodeToString.java: UnsolvedSymbolException{context='null', name='Node', cause='null'}", "inherited-implementation scan failed for src/main/java/org/camunda/community/mockito/function/ReadXmlDocumentFromResource.java: UnsolvedSymbolException{context='null', name='Document', cause='null'}", "inherited-implementation scan failed for src/test/java/org/camunda/bpm/extension/mockito/answer/FluentAnswerTest.java: UnsolvedSymbolException{context='null', name='org.camunda.community.mockito.answer.FluentAnswerTest.SomeAspect', cause='null'}" ],
+  "case" : {
+    "sha" : "17778ff224c38fe03999cac8caa1814b68fd0ef2",
+    "project" : "camunda-platform-7-mockito",
+    "library" : "org.springframework:spring-context",
+    "oldVersion" : "5.3.23",
+    "newVersion" : "6.0.7",
+    "javaVersion" : "11",
+    "expectedCategory" : "COMPILATION_FAILURE"
+  }
+}
