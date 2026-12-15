@@ -1,6 +1,6 @@
 {
   "schemaVersion" : "1.0.0",
-  "generatedAt" : "2026-12-14T15:15:24.239622900Z",
+  "generatedAt" : "2026-12-15T13:22:47.104369800Z",
   "inputs" : {
     "images" : {
       "pre" : {
@@ -23720,7 +23720,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U002",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraph.java",
@@ -23734,7 +23735,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U003",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphContext.java",
@@ -23748,7 +23750,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U004",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphContext.java",
@@ -23762,7 +23765,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U005",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23776,7 +23780,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U006",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23790,7 +23795,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C319" ],
-    "reason" : "type redis.clients.jedis.commands.BasicRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BasicRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U007",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23804,7 +23810,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C322" ],
-    "reason" : "type redis.clients.jedis.commands.BinaryRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BinaryRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U008",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23818,7 +23825,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C324" ],
-    "reason" : "type redis.clients.jedis.commands.BinaryScriptingCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BinaryScriptingCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U009",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23832,7 +23840,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C325" ],
-    "reason" : "type redis.clients.jedis.commands.ClusterPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.ClusterPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U010",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23846,7 +23855,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C332" ],
-    "reason" : "type redis.clients.jedis.commands.MultiKeyBinaryRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.MultiKeyBinaryRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U011",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23860,7 +23870,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C334" ],
-    "reason" : "type redis.clients.jedis.commands.MultiKeyCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.MultiKeyCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U012",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23874,7 +23885,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "type redis.clients.jedis.commands.RedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.RedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U013",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23888,7 +23900,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C338" ],
-    "reason" : "type redis.clients.jedis.commands.ScriptingCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.ScriptingCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U014",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23902,7 +23915,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C332" ],
-    "reason" : "type redis.clients.jedis.commands.MultiKeyBinaryRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.MultiKeyBinaryRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U015",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23916,7 +23930,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C334" ],
-    "reason" : "type redis.clients.jedis.commands.MultiKeyCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.MultiKeyCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U016",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23930,7 +23945,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C325" ],
-    "reason" : "type redis.clients.jedis.commands.ClusterPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.ClusterPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U017",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23944,7 +23960,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C324" ],
-    "reason" : "type redis.clients.jedis.commands.BinaryScriptingCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BinaryScriptingCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U018",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23958,7 +23975,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C338" ],
-    "reason" : "type redis.clients.jedis.commands.ScriptingCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.ScriptingCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U019",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23972,7 +23990,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C319" ],
-    "reason" : "type redis.clients.jedis.commands.BasicRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BasicRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U020",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -23986,7 +24005,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C322" ],
-    "reason" : "type redis.clients.jedis.commands.BinaryRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BinaryRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U021",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24000,7 +24020,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "type redis.clients.jedis.commands.RedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.RedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U022",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24014,7 +24035,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U023",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24028,7 +24050,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U024",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24042,7 +24065,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U025",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24056,7 +24080,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U026",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24070,7 +24095,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U027",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24084,7 +24110,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U028",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24098,7 +24125,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U029",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24112,7 +24140,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U030",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24126,7 +24155,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U031",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24140,7 +24170,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U032",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24154,7 +24185,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U033",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24168,7 +24200,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U034",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphPipeline.java",
@@ -24182,7 +24215,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U035",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24196,7 +24230,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U036",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24210,7 +24245,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C319" ],
-    "reason" : "type redis.clients.jedis.commands.BasicRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BasicRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U037",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24224,7 +24260,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C322" ],
-    "reason" : "type redis.clients.jedis.commands.BinaryRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BinaryRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U038",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24238,7 +24275,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C324" ],
-    "reason" : "type redis.clients.jedis.commands.BinaryScriptingCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BinaryScriptingCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U039",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24252,7 +24290,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C325" ],
-    "reason" : "type redis.clients.jedis.commands.ClusterPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.ClusterPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U040",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24266,7 +24305,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C332" ],
-    "reason" : "type redis.clients.jedis.commands.MultiKeyBinaryRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.MultiKeyBinaryRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U041",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24280,7 +24320,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C334" ],
-    "reason" : "type redis.clients.jedis.commands.MultiKeyCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.MultiKeyCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U042",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24294,7 +24335,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "type redis.clients.jedis.commands.RedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.RedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U043",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24308,7 +24350,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C338" ],
-    "reason" : "type redis.clients.jedis.commands.ScriptingCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.ScriptingCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U044",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24322,7 +24365,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C332" ],
-    "reason" : "type redis.clients.jedis.commands.MultiKeyBinaryRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.MultiKeyBinaryRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U045",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24336,7 +24380,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C334" ],
-    "reason" : "type redis.clients.jedis.commands.MultiKeyCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.MultiKeyCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U046",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24350,7 +24395,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C325" ],
-    "reason" : "type redis.clients.jedis.commands.ClusterPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.ClusterPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U047",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24364,7 +24410,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C324" ],
-    "reason" : "type redis.clients.jedis.commands.BinaryScriptingCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BinaryScriptingCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U048",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24378,7 +24425,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C338" ],
-    "reason" : "type redis.clients.jedis.commands.ScriptingCommandsPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.ScriptingCommandsPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U049",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24392,7 +24440,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C319" ],
-    "reason" : "type redis.clients.jedis.commands.BasicRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BasicRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U050",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24406,7 +24455,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C322" ],
-    "reason" : "type redis.clients.jedis.commands.BinaryRedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.BinaryRedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U051",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24420,7 +24470,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "type redis.clients.jedis.commands.RedisPipeline no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.commands.RedisPipeline no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U052",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24434,7 +24485,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U053",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24448,7 +24500,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U054",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24462,7 +24515,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U055",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24476,7 +24530,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U056",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24490,7 +24545,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U057",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24504,7 +24560,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U058",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24518,7 +24575,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U059",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24532,7 +24590,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U060",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24546,7 +24605,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U061",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24560,7 +24620,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U062",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24574,7 +24635,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U063",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24588,7 +24650,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U064",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24602,7 +24665,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U065",
     "file" : "src/main/java/com/redislabs/redisgraph/RedisGraphTransaction.java",
@@ -24616,7 +24680,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U066",
     "file" : "src/main/java/com/redislabs/redisgraph/exceptions/JRedisGraphException.java",
@@ -24630,7 +24695,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U067",
     "file" : "src/main/java/com/redislabs/redisgraph/exceptions/JRedisGraphException.java",
@@ -24644,7 +24710,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U068",
     "file" : "src/main/java/com/redislabs/redisgraph/exceptions/JRedisGraphException.java",
@@ -24658,7 +24725,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U069",
     "file" : "src/main/java/com/redislabs/redisgraph/exceptions/JRedisGraphException.java",
@@ -24672,7 +24740,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U070",
     "file" : "src/main/java/com/redislabs/redisgraph/exceptions/JRedisGraphException.java",
@@ -24686,7 +24755,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U071",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/AbstractRedisGraph.java",
@@ -24700,7 +24770,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U072",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/AbstractRedisGraph.java",
@@ -24714,7 +24785,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U073",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24728,7 +24800,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U074",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24742,7 +24815,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U075",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24756,7 +24830,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U076",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24770,7 +24845,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U077",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24784,7 +24860,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U078",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24798,7 +24875,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U079",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24812,7 +24890,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U080",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24826,7 +24905,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U081",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24840,7 +24920,8 @@
     "returnType" : "java.lang.Object",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U082",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24854,7 +24935,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U083",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24868,7 +24950,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U084",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24882,7 +24965,8 @@
     "returnType" : "java.lang.Object",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U085",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24896,7 +24980,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U086",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24910,7 +24995,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U087",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24924,7 +25010,8 @@
     "returnType" : "java.lang.Object",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U088",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24938,7 +25025,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U089",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24952,7 +25040,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U090",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24966,7 +25055,8 @@
     "returnType" : "java.lang.Object",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U091",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24980,7 +25070,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U092",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -24994,7 +25085,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U093",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25008,7 +25100,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U094",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25022,7 +25115,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U095",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25036,7 +25130,8 @@
     "returnType" : "redis.clients.jedis.Client",
     "status" : "affected",
     "changes" : [ "C279" ],
-    "reason" : "declaring type redis.clients.jedis.BinaryJedis was removed"
+    "reason" : "declaring type redis.clients.jedis.BinaryJedis was removed",
+    "classFileVersion" : "52"
   }, {
     "id" : "U096",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25050,7 +25145,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C278" ],
-    "reason" : "declaring type redis.clients.jedis.BinaryClient was removed"
+    "reason" : "declaring type redis.clients.jedis.BinaryClient was removed",
+    "classFileVersion" : null
   }, {
     "id" : "U097",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25064,7 +25160,8 @@
     "returnType" : "java.lang.Object",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U098",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25078,7 +25175,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U099",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25092,7 +25190,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U100",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25106,7 +25205,8 @@
     "returnType" : "redis.clients.jedis.Client",
     "status" : "affected",
     "changes" : [ "C279" ],
-    "reason" : "declaring type redis.clients.jedis.BinaryJedis was removed"
+    "reason" : "declaring type redis.clients.jedis.BinaryJedis was removed",
+    "classFileVersion" : "52"
   }, {
     "id" : "U101",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25120,7 +25220,8 @@
     "returnType" : "java.lang.String",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U102",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25134,7 +25235,8 @@
     "returnType" : "java.lang.String",
     "status" : "affected",
     "changes" : [ "C279" ],
-    "reason" : "declaring type redis.clients.jedis.BinaryJedis was removed"
+    "reason" : "declaring type redis.clients.jedis.BinaryJedis was removed",
+    "classFileVersion" : "52"
   }, {
     "id" : "U103",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25148,7 +25250,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U104",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25162,7 +25265,8 @@
     "returnType" : "java.lang.Object",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U105",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25176,7 +25280,8 @@
     "returnType" : "void",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U106",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25190,7 +25295,8 @@
     "returnType" : "java.lang.String",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U107",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/ContextedRedisGraph.java",
@@ -25204,7 +25310,8 @@
     "returnType" : "void",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U108",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25218,7 +25325,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U109",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25232,7 +25340,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U110",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25246,7 +25355,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U111",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25260,7 +25370,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U112",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25274,7 +25385,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U113",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25288,7 +25400,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U114",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25302,7 +25415,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U115",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25316,7 +25430,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U116",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25330,7 +25445,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U117",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25344,7 +25460,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U118",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25358,7 +25475,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U119",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25372,7 +25490,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U120",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25386,7 +25505,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U121",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25400,7 +25520,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U122",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25414,7 +25535,8 @@
     "returnType" : "void",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U123",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25428,7 +25550,8 @@
     "returnType" : "void",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U124",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25442,7 +25565,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U125",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25456,7 +25580,8 @@
     "returnType" : "java.lang.Object",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U126",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraph.java",
@@ -25470,7 +25595,8 @@
     "returnType" : "java.lang.String",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U127",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphCommand.java",
@@ -25484,7 +25610,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U128",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphCommand.java",
@@ -25498,7 +25625,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U129",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphCommand.java",
@@ -25512,7 +25640,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U130",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphCommand.java",
@@ -25526,7 +25655,8 @@
     "returnType" : "byte[]",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U131",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25540,7 +25670,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U132",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25554,7 +25685,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U133",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25568,7 +25700,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U134",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25582,7 +25715,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U135",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25596,7 +25730,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U136",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25610,7 +25745,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U137",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25624,7 +25760,8 @@
     "returnType" : "void",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "the inherited implementation redis.clients.jedis.Pipeline#sync() is unchanged"
+    "reason" : "the inherited implementation redis.clients.jedis.Pipeline#sync() is unchanged",
+    "classFileVersion" : "52"
   }, {
     "id" : "U138",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25638,7 +25775,8 @@
     "returnType" : "java.util.List<java.lang.Object>",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "the inherited implementation redis.clients.jedis.Pipeline#syncAndReturnAll() is unchanged"
+    "reason" : "the inherited implementation redis.clients.jedis.Pipeline#syncAndReturnAll() is unchanged",
+    "classFileVersion" : "52"
   }, {
     "id" : "U139",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25652,7 +25790,8 @@
     "returnType" : "redis.clients.jedis.Response<java.lang.Long>",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "the inherited implementation redis.clients.jedis.Pipeline#waitReplicas(int,long) is unchanged"
+    "reason" : "the inherited implementation redis.clients.jedis.Pipeline#waitReplicas(int,long) is unchanged",
+    "classFileVersion" : "52"
   }, {
     "id" : "U140",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25666,7 +25805,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C397" ],
-    "reason" : "constructor redis.clients.jedis.Pipeline#<init>() no longer exists on redis.clients.jedis.Pipeline"
+    "reason" : "constructor redis.clients.jedis.Pipeline#<init>() no longer exists on redis.clients.jedis.Pipeline",
+    "classFileVersion" : "52"
   }, {
     "id" : "U141",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25680,7 +25820,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U142",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25694,7 +25835,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C2560" ],
-    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U143",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25708,7 +25850,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U144",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25722,7 +25865,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U145",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25736,7 +25880,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2557" ],
-    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U146",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25750,7 +25895,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U147",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25764,7 +25910,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U148",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25778,7 +25925,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U149",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25792,7 +25940,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U150",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25806,7 +25955,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U151",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25820,7 +25970,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2557" ],
-    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U152",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25834,7 +25985,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U153",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25848,7 +26000,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U154",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25862,7 +26015,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U155",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25876,7 +26030,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U156",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25890,7 +26045,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U157",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25904,7 +26060,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2557" ],
-    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U158",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25918,7 +26075,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U159",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25932,7 +26090,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U160",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25946,7 +26105,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U161",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25960,7 +26120,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U162",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25974,7 +26135,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U163",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -25988,7 +26150,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2557" ],
-    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U164",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26002,7 +26165,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U165",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26016,7 +26180,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U166",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26030,7 +26195,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U167",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26044,7 +26210,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U168",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26058,7 +26225,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U169",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26072,7 +26240,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2557" ],
-    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U170",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26086,7 +26255,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U171",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26100,7 +26270,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U172",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26114,7 +26285,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U173",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26128,7 +26300,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U174",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26142,7 +26315,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U175",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26156,7 +26330,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2557" ],
-    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U176",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26170,7 +26345,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U177",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26184,7 +26360,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U178",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26198,7 +26375,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U179",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26212,7 +26390,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U180",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26226,7 +26405,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U181",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26240,7 +26420,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2557" ],
-    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U182",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26254,7 +26435,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U183",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26268,7 +26450,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U184",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26282,7 +26465,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U185",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26296,7 +26480,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U186",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26310,7 +26495,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U187",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26324,7 +26510,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2557" ],
-    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U188",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26338,7 +26525,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U189",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26352,7 +26540,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U190",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26366,7 +26555,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U191",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26380,7 +26570,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U192",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26394,7 +26585,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U193",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26408,7 +26600,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U194",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26422,7 +26615,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U195",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26436,7 +26630,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U196",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26450,7 +26645,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U197",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26464,7 +26660,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2557" ],
-    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Pipeline in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U198",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphPipeline.java",
@@ -26478,7 +26675,8 @@
     "returnType" : "redis.clients.jedis.Builder<java.lang.String>",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "field still exists in the new jar"
+    "reason" : "field still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U199",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26492,7 +26690,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U200",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26506,7 +26705,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U201",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26520,7 +26720,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U202",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26534,7 +26735,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U203",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26548,7 +26750,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U204",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26562,7 +26765,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U205",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26576,7 +26780,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C2564" ],
-    "reason" : "class relies on inherited redis.clients.jedis.Transaction#clear() to implement an interface method, but it was removed"
+    "reason" : "class relies on inherited redis.clients.jedis.Transaction#clear() to implement an interface method, but it was removed",
+    "classFileVersion" : "52"
   }, {
     "id" : "U206",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26590,7 +26795,8 @@
     "returnType" : "java.lang.String",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "the inherited implementation redis.clients.jedis.Transaction#discard() is unchanged"
+    "reason" : "the inherited implementation redis.clients.jedis.Transaction#discard() is unchanged",
+    "classFileVersion" : "52"
   }, {
     "id" : "U207",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26604,7 +26810,8 @@
     "returnType" : "java.util.List<java.lang.Object>",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "the inherited implementation redis.clients.jedis.Transaction#exec() is unchanged"
+    "reason" : "the inherited implementation redis.clients.jedis.Transaction#exec() is unchanged",
+    "classFileVersion" : "52"
   }, {
     "id" : "U208",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26618,7 +26825,8 @@
     "returnType" : "java.util.List<redis.clients.jedis.Response<?>>",
     "status" : "affected",
     "changes" : [ "C2566" ],
-    "reason" : "class relies on inherited redis.clients.jedis.Transaction#execGetResponse() to implement an interface method, but it was removed"
+    "reason" : "class relies on inherited redis.clients.jedis.Transaction#execGetResponse() to implement an interface method, but it was removed",
+    "classFileVersion" : "52"
   }, {
     "id" : "U209",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26632,7 +26840,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar"
+    "reason" : "type redis.clients.jedis.Client no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U210",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26646,7 +26855,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C399" ],
-    "reason" : "constructor redis.clients.jedis.Transaction#<init>(Client) no longer exists on redis.clients.jedis.Transaction"
+    "reason" : "constructor redis.clients.jedis.Transaction#<init>(Client) no longer exists on redis.clients.jedis.Transaction",
+    "classFileVersion" : "52"
   }, {
     "id" : "U211",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26660,7 +26870,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U212",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26674,7 +26885,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U213",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26688,7 +26900,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2562" ],
-    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U214",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26702,7 +26915,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U215",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26716,7 +26930,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U216",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26730,7 +26945,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U217",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26744,7 +26960,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U218",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26758,7 +26975,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U219",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26772,7 +26990,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2562" ],
-    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U220",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26786,7 +27005,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U221",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26800,7 +27020,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U222",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26814,7 +27035,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U223",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26828,7 +27050,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U224",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26842,7 +27065,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U225",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26856,7 +27080,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2562" ],
-    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U226",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26870,7 +27095,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U227",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26884,7 +27110,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U228",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26898,7 +27125,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U229",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26912,7 +27140,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U230",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26926,7 +27155,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U231",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26940,7 +27170,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2562" ],
-    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U232",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26954,7 +27185,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U233",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26968,7 +27200,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U234",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26982,7 +27215,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U235",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -26996,7 +27230,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U236",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27010,7 +27245,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U237",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27024,7 +27260,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2562" ],
-    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U238",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27038,7 +27275,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U239",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27052,7 +27290,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U240",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27066,7 +27305,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U241",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27080,7 +27320,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U242",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27094,7 +27335,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U243",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27108,7 +27350,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2562" ],
-    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U244",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27122,7 +27365,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U245",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27136,7 +27380,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U246",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27150,7 +27395,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U247",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27164,7 +27410,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U248",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27178,7 +27425,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U249",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27192,7 +27440,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2562" ],
-    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U250",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27206,7 +27455,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U251",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27220,7 +27470,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U252",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27234,7 +27485,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U253",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27248,7 +27500,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U254",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27262,7 +27515,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U255",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27276,7 +27530,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2562" ],
-    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U256",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27290,7 +27545,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U257",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27304,7 +27560,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U258",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27318,7 +27575,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U259",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27332,7 +27590,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U260",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27346,7 +27605,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U261",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27360,7 +27620,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2562" ],
-    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U262",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27374,7 +27635,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U263",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27388,7 +27650,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U264",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27402,7 +27665,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U265",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27416,7 +27680,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U266",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27430,7 +27695,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U267",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27444,7 +27710,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U268",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27458,7 +27725,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U269",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27472,7 +27740,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C285" ],
-    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled"
+    "reason" : "receiver type redis.clients.jedis.Client was removed; this expression cannot be compiled",
+    "classFileVersion" : "52"
   }, {
     "id" : "U270",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27486,7 +27755,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U271",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27500,7 +27770,8 @@
     "returnType" : "redis.clients.jedis.Response<T>",
     "status" : "affected",
     "changes" : [ "C2562" ],
-    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy"
+    "reason" : "not reachable from redis.clients.jedis.Queable in the new jar hierarchy",
+    "classFileVersion" : "52"
   }, {
     "id" : "U272",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/api/RedisGraphTransaction.java",
@@ -27514,7 +27785,8 @@
     "returnType" : "redis.clients.jedis.Builder<java.lang.String>",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "field still exists in the new jar"
+    "reason" : "field still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U273",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/HeaderImpl.java",
@@ -27528,7 +27800,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U274",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/HeaderImpl.java",
@@ -27542,7 +27815,8 @@
     "returnType" : "java.lang.String",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U275",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetImpl.java",
@@ -27556,7 +27830,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U276",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetImpl.java",
@@ -27570,7 +27845,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U277",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetImpl.java",
@@ -27584,7 +27860,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U278",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetImpl.java",
@@ -27598,7 +27875,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U279",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetImpl.java",
@@ -27612,7 +27890,8 @@
     "returnType" : "java.lang.String",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U280",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetImpl.java",
@@ -27626,7 +27905,8 @@
     "returnType" : "java.lang.String",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U281",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetImpl.java",
@@ -27640,7 +27920,8 @@
     "returnType" : "java.lang.String",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U282",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetImpl.java",
@@ -27654,7 +27935,8 @@
     "returnType" : "redis.clients.jedis.Builder<java.util.List<java.lang.Double>>",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "field still exists in the new jar"
+    "reason" : "field still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U283",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetImpl.java",
@@ -27668,7 +27950,8 @@
     "returnType" : "T",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U284",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetImpl.java",
@@ -27682,7 +27965,8 @@
     "returnType" : "java.lang.String",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U285",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetScalarTypes.java",
@@ -27696,7 +27980,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U286",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetScalarTypes.java",
@@ -27710,7 +27995,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U287",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/ResultSetScalarTypes.java",
@@ -27724,7 +28010,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U288",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/StatisticsImpl.java",
@@ -27738,7 +28025,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U289",
     "file" : "src/main/java/com/redislabs/redisgraph/impl/resultset/StatisticsImpl.java",
@@ -27752,7 +28040,8 @@
     "returnType" : "java.lang.String",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U290",
     "file" : "src/test/java/com/redislabs/redisgraph/InstantiationTest.java",
@@ -27766,7 +28055,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U291",
     "file" : "src/test/java/com/redislabs/redisgraph/InstantiationTest.java",
@@ -27780,7 +28070,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U292",
     "file" : "src/test/java/com/redislabs/redisgraph/InstantiationTest.java",
@@ -27794,7 +28085,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U293",
     "file" : "src/test/java/com/redislabs/redisgraph/InstantiationTest.java",
@@ -27808,7 +28100,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U294",
     "file" : "src/test/java/com/redislabs/redisgraph/InstantiationTest.java",
@@ -27822,7 +28115,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "52"
   }, {
     "id" : "U295",
     "file" : "src/test/java/com/redislabs/redisgraph/InstantiationTest.java",
@@ -27836,7 +28130,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "52"
   }, {
     "id" : "U296",
     "file" : "src/test/java/com/redislabs/redisgraph/PipelineTest.java",
@@ -27850,7 +28145,8 @@
     "returnType" : "redis.clients.jedis.Response<java.lang.String>",
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed"
+    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed",
+    "classFileVersion" : null
   }, {
     "id" : "U297",
     "file" : "src/test/java/com/redislabs/redisgraph/PipelineTest.java",
@@ -27864,7 +28160,8 @@
     "returnType" : "redis.clients.jedis.Response<java.lang.Long>",
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed"
+    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed",
+    "classFileVersion" : null
   }, {
     "id" : "U298",
     "file" : "src/test/java/com/redislabs/redisgraph/PipelineTest.java",
@@ -27878,7 +28175,8 @@
     "returnType" : "redis.clients.jedis.Response<java.lang.String>",
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed"
+    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed",
+    "classFileVersion" : null
   }, {
     "id" : "U299",
     "file" : "src/test/java/com/redislabs/redisgraph/PipelineTest.java",
@@ -27892,7 +28190,8 @@
     "returnType" : "redis.clients.jedis.Response<java.lang.String>",
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed"
+    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed",
+    "classFileVersion" : null
   }, {
     "id" : "U300",
     "file" : "src/test/java/com/redislabs/redisgraph/PipelineTest.java",
@@ -27906,7 +28205,8 @@
     "returnType" : "redis.clients.jedis.Response<java.lang.String>",
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed"
+    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed",
+    "classFileVersion" : null
   }, {
     "id" : "U301",
     "file" : "src/test/java/com/redislabs/redisgraph/TransactionTest.java",
@@ -27920,7 +28220,8 @@
     "returnType" : "redis.clients.jedis.Response<java.lang.String>",
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed"
+    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed",
+    "classFileVersion" : null
   }, {
     "id" : "U302",
     "file" : "src/test/java/com/redislabs/redisgraph/TransactionTest.java",
@@ -27934,7 +28235,8 @@
     "returnType" : "redis.clients.jedis.Response<java.lang.Long>",
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed"
+    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed",
+    "classFileVersion" : null
   }, {
     "id" : "U303",
     "file" : "src/test/java/com/redislabs/redisgraph/TransactionTest.java",
@@ -27948,7 +28250,8 @@
     "returnType" : "redis.clients.jedis.Response<java.lang.String>",
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed"
+    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed",
+    "classFileVersion" : null
   }, {
     "id" : "U304",
     "file" : "src/test/java/com/redislabs/redisgraph/TransactionTest.java",
@@ -27962,7 +28265,8 @@
     "returnType" : "redis.clients.jedis.Response<java.lang.String>",
     "status" : "affected",
     "changes" : [ "C336" ],
-    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed"
+    "reason" : "declaring type redis.clients.jedis.commands.RedisPipeline was removed",
+    "classFileVersion" : null
   } ],
   "unresolved" : [ {
     "id" : "X001",

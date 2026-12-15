@@ -1,6 +1,6 @@
 {
   "schemaVersion" : "1.0.0",
-  "generatedAt" : "2026-12-15T11:57:31.125590Z",
+  "generatedAt" : "2026-12-15T13:21:36.511549600Z",
   "inputs" : {
     "images" : {
       "pre" : {
@@ -1679,6 +1679,22 @@
     "description" : "method added: org.jooq.meta.xml.XMLDatabase#getXMLSchemaCollections0()",
     "binaryCompatible" : true,
     "sourceCompatible" : true
+  }, {
+    "id" : "C194",
+    "kind" : "class_file_version_too_new",
+    "oldName" : "org.jooq.meta.postgres.PostgresDatabase",
+    "newName" : "61",
+    "description" : "class file version 61 > target 55",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C195",
+    "kind" : "class_file_version_too_new",
+    "oldName" : "org.jooq.meta.AbstractDatabase",
+    "newName" : "61",
+    "description" : "class file version 61 > target 55",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
   } ],
   "uses" : [ {
     "id" : "U001",
@@ -1691,9 +1707,10 @@
     "declaringType" : "org.jooq.meta.postgres.PostgresDatabase",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "status" : "affected",
+    "changes" : [ "C194" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U002",
     "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
@@ -1705,9 +1722,10 @@
     "declaringType" : "org.jooq.meta.postgres.PostgresDatabase",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "status" : "affected",
+    "changes" : [ "C194" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U003",
     "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
@@ -1719,9 +1737,10 @@
     "declaringType" : "org.jooq.meta.postgres.PostgresDatabase",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "status" : "affected",
+    "changes" : [ "C194" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U004",
     "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
@@ -1733,9 +1752,10 @@
     "declaringType" : "org.jooq.meta.AbstractDatabase",
     "receiverType" : null,
     "returnType" : "java.util.Properties",
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "status" : "affected",
+    "changes" : [ "C195" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U005",
     "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
@@ -1747,9 +1767,10 @@
     "declaringType" : "org.jooq.meta.AbstractDatabase",
     "receiverType" : null,
     "returnType" : "java.util.Properties",
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "status" : "affected",
+    "changes" : [ "C195" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U006",
     "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
@@ -1761,9 +1782,10 @@
     "declaringType" : "org.jooq.meta.AbstractDatabase",
     "receiverType" : null,
     "returnType" : "java.lang.String",
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "status" : "affected",
+    "changes" : [ "C195" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U007",
     "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
@@ -1775,9 +1797,10 @@
     "declaringType" : "org.jooq.meta.AbstractDatabase",
     "receiverType" : null,
     "returnType" : "java.util.Properties",
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "status" : "affected",
+    "changes" : [ "C195" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U008",
     "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
@@ -1789,9 +1812,10 @@
     "declaringType" : "org.jooq.meta.AbstractDatabase",
     "receiverType" : null,
     "returnType" : "java.util.Properties",
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "status" : "affected",
+    "changes" : [ "C195" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U009",
     "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
@@ -1803,9 +1827,10 @@
     "declaringType" : "org.jooq.meta.AbstractDatabase",
     "receiverType" : null,
     "returnType" : "void",
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "status" : "affected",
+    "changes" : [ "C195" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U010",
     "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
@@ -1817,9 +1842,10 @@
     "declaringType" : "org.jooq.meta.AbstractDatabase",
     "receiverType" : "org.jooq.meta.postgres.PostgresDatabase",
     "returnType" : "void",
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "status" : "affected",
+    "changes" : [ "C195" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   } ],
   "unresolved" : [ {
     "id" : "X001",
@@ -1834,8 +1860,8 @@
   "compilerCrosscheck" : {
     "sourceLog" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\logs\\8e1f0f08eef839903067c7c11432117c4897d0cd-breaking.log",
     "uniqueErrors" : 30,
-    "covered" : 0,
-    "missed" : 30,
+    "covered" : 9,
+    "missed" : 21,
     "errors" : [ {
       "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
       "line" : 12,
@@ -1873,9 +1899,9 @@
       "line" : 16,
       "column" : 30,
       "message" : "cannot access org.jooq.meta.postgres.PostgresDatabase",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U001 import org.jooq.meta.postgres.PostgresDatabase (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U001" ],
+      "reason" : null
     }, {
       "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
       "line" : 17,
@@ -1913,9 +1939,9 @@
       "line" : 38,
       "column" : 42,
       "message" : "cannot find symbol",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U002 constructor_call org.jooq.meta.postgres.PostgresDatabase#<init>() (unaffected); U003 extends org.jooq.meta.postgres.PostgresDatabase (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U002", "U003" ],
+      "reason" : null
     }, {
       "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
       "line" : 40,
@@ -1969,9 +1995,9 @@
       "line" : 59,
       "column" : 54,
       "message" : "cannot find symbol",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U004 method_call org.jooq.meta.AbstractDatabase#getProperties() (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U004" ],
+      "reason" : null
     }, {
       "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
       "line" : 61,
@@ -1985,9 +2011,9 @@
       "line" : 78,
       "column" : 44,
       "message" : "cannot find symbol",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U005 method_call org.jooq.meta.AbstractDatabase#getProperties() (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U005" ],
+      "reason" : null
     }, {
       "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
       "line" : 79,
@@ -2001,17 +2027,17 @@
       "line" : 84,
       "column" : 60,
       "message" : "cannot find symbol",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U006 method_call org.jooq.meta.AbstractDatabase#getBasedir() (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U006" ],
+      "reason" : null
     }, {
       "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
       "line" : 88,
       "column" : 47,
       "message" : "cannot find symbol",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U007 method_call org.jooq.meta.AbstractDatabase#getProperties() (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U007" ],
+      "reason" : null
     }, {
       "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
       "line" : 89,
@@ -2025,9 +2051,9 @@
       "line" : 97,
       "column" : 40,
       "message" : "cannot find symbol",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U008 method_call org.jooq.meta.AbstractDatabase#getProperties() (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U008" ],
+      "reason" : null
     }, {
       "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
       "line" : 98,
@@ -2041,9 +2067,9 @@
       "line" : 109,
       "column" : 17,
       "message" : "cannot find symbol",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U009 method_call org.jooq.meta.AbstractDatabase#setConnection(Connection) (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U009" ],
+      "reason" : null
     }, {
       "file" : "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java",
       "line" : 112,
@@ -2073,15 +2099,15 @@
       "line" : 126,
       "column" : 9,
       "message" : "cannot find symbol",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U010 method_call org.jooq.meta.AbstractDatabase#close() (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U010" ],
+      "reason" : null
     } ]
   },
   "summary" : {
     "usesTotal" : 10,
-    "affected" : 0,
-    "unaffected" : 10,
+    "affected" : 10,
+    "unaffected" : 0,
     "unresolvedUses" : 0,
     "unresolvedSymbolsTotal" : 1,
     "byKind" : {
@@ -2091,7 +2117,7 @@
       "method_call" : 7
     },
     "byStatus" : {
-      "unaffected" : 10
+      "affected" : 10
     },
     "byFile" : {
       "src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java" : 10

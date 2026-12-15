@@ -24,6 +24,8 @@ public final class Use {
     public String status;
     public List<String> changes = new ArrayList<>();
     public String reason;
+    /** New-jar class-file major for the used class ("unknown" if unreadable), or null. */
+    public String classFileVersion;
 
     public Use() {
     }

@@ -56,6 +56,7 @@ One object per normalized change. `oldName`/`newName` depend on `kind`:
 | `return_type_changed` | `Owner#name(paramTypes)` | new return type |
 | `parameter_type_changed` | `Owner#name(paramTypes)` | `null` |
 | `field_removed`, `field_added` | `Owner#field` | `null` |
+| `class_file_version_too_new` | fully-qualified class name | class-file major as a string |
 | lowercase japicmp names (`method_now_final`, …) | member signature | `null` |
 
 Parameter types are erased to simple names (`java.lang.String` → `String`,
@@ -85,6 +86,14 @@ the analyzer's own classpath.
 - `receiverType`: static type of the call's scope when it could be resolved
   (`Jedis` for the example above). This is what inheritance checks use.
 - `returnType`: old declared return type of the member.
+- `classFileVersion`: class-file major version of the referenced library class
+  in the **new jar** as a decimal string (for example `"61"`), or `"unknown"`
+  when the entry exists but has no valid `CAFEBABE` header. It is `null` when
+  the target Java version is unknown or the class is absent from the new jar.
+  The check is per class, not just the jar-level `inputs.jars.*.classMajor`;
+  multi-release `META-INF/versions/N` entries are selected for the target Java
+  feature (so a Java 17 variant does not flag a Java 11 target whose base class
+  is compatible).
 - `status`:
   - `affected`: linked to at least one `apiChanges` id in `changes`. This means
     the referenced old type/signature was removed or changed under the rules
@@ -141,7 +150,18 @@ the analyzer's own classpath.
 6. A surviving method whose return type changed is marked affected, because any
    caller that consumes the result as the old type fails to compile.
 7. Parameter-type changes are affected.
-8. Everything else is `unaffected` with a reason.
+8. After API-link rules, a use whose referenced library class has a new-jar
+   class-file major higher than the project's target Java major is affected.
+   The target comes from `case.javaVersion` (benchmark metadata, e.g. `"11"`
+   -> `55`; `"1.8"`/`"8"` -> `52`). Its `reason` and synthetic
+   `class_file_version_too_new` change description are
+   `class file version 61 > target 55`; the synthetic change is appended after
+   existing jar-diff change ids. Compatible classes (same or lower major) keep
+   their existing status, reason and changes. A present entry without a valid
+   class-file header is recorded as `classFileVersion: "unknown"` with a
+   warning and no crash; a missing target version skips the check with a
+   warning.
+9. Everything else is `unaffected` with a reason.
 
 ## `unresolved`
 
