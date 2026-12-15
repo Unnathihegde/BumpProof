@@ -3,7 +3,9 @@
 The frozen analyzer (`5609f82`, `analyzer/src` tree
 `f9ec4b2d29cd8477baef689ad412ee67ff082bd5`) and the completed held-out run
 identified the gaps below. None of these changes was made during the frozen
-evaluation (`docs/heldout-evaluation.md` §§6–10).
+evaluation (`docs/heldout-evaluation.md` §§6–10). The v2 held-out run
+(`docs/heldout-v2-plan.md` §6) added three further gaps, marked **(v2)**; those
+were likewise left out of the v2 results.
 
 ## Class-file version check
 
@@ -31,6 +33,37 @@ entries came from LPVS, including calls to `@Slf4j` log fields and generated
 getters/setters. The scan needs a Lombok-aware path (for example, processing
 generated members or recognizing Lombok annotations and fields) so these sites
 can be resolved and checked rather than inflating the unresolved rate.
+
+**(v2)** The v2 run confirms this is not specific to `5b90`:
+Lombok-generated `log` receivers account for 328 of the 2,374 pooled unresolved
+entries (291 in case `f5a34301`, 37 in case `b1a94140`), the single largest
+cause group in case `f5a34301`. This remains open.
+
+## Diff transitive artifacts updated in the same bump **(v2)**
+
+The analyzer diffs only the artifact named by the benchmark, but one version
+bump can replace transitive artifacts too. In v2 case `f5a34301`
+(IDS-Messaging-Services, `spring-webmvc` 5.3.24 → 6.0.4) the same bump also
+upgraded `spring-context` to 6.0.4, whose classes are class-file major 61
+against the project's Java 11 target. The compiler failed on both artifacts,
+but `spring-context` is outside the diff, so 20 of that case's 25 unique
+compiler errors had no affected use at their line; those 20 account for 20 of
+the 22 pooled misses. Diff every artifact whose version changes in the bump
+(for example, from the resolved dependency tree) and attribute each use to the
+artifact that actually changed.
+
+## Multi-line call-chain line attribution **(v2)**
+
+Coverage is matched on `file:line`, and a break recorded at the start of a
+multi-line chain does not match `javac`'s line for the failing member. In v2
+case `d54b56b9` the compiler reported `setContext(...)` at
+`PublisherFactoryImpl.java:53`, while the affected use `U050` was recorded at
+line 50, the start of the
+`SinglePartitionPublisherBuilder.newBuilder()...setContext(...).build()`
+expression. The break was detected; only the line differed, which cost one of
+that case's seven unique errors. Record the line (and column) of each member
+select in a chain, or match coverage over the whole statement span, so one
+error maps to the use that caused it.
 
 ## Constructor overload applicability
 

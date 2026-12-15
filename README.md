@@ -24,8 +24,21 @@ The report is machine-readable JSON validated against
 v1 held-out coverage is **3/43 (7%)** on 4 evaluable cases. The post-freeze
 fixes (class-file version check and nested-class linking) raise coverage to
 **16/43** on those same cases; those are tuned development results, not
-held-out evidence. A fresh v2 held-out run is planned in
-[`docs/heldout-v2-plan.md`](docs/heldout-v2-plan.md).
+held-out evidence.
+
+The v2 held-out run on **5 fresh cases** reports **21/43 (48.8%)** compiler
+coverage, **2374/2849** pooled unresolved, and **63/63** manual verdicts
+correct. Under a strict signature-only reading the manual sample is **43/63**.
+The run produced **47 class-version flags with no false positives**. Results and
+every miss are in [`docs/heldout-v2-plan.md`](docs/heldout-v2-plan.md) §6.
+
+Caveats: the manual sample was adjudicated by an AI agent, not independent
+humans; 20 of the affected verdicts rely on the Java toolchain being unable to
+read the new class files rather than on a removed or changed signature; case 1
+accounts for 20 of the 22 compiler-coverage misses because the bump also
+upgrades transitive `spring-context`, which the analyzer does not diff; and v2
+is a different population from v1 (3/43), so the two coverage figures are not
+directly comparable.
 
 ## Worked example
 

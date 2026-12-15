@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "case": {
+    "sha": "5fcd0c3ad7727850c47602b17530dc355e5bd097",
+    "path": "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\data\\benchmark\\5fcd0c3ad7727850c47602b17530dc355e5bd097.json",
+    "project": "pitest-mutation-testing-elements-plugin",
+    "org": "Wmaarts",
+    "url": "https://github.com/Wmaarts/pitest-mutation-testing-elements-plugin/pull/146",
+    "library": "org.pitest:pitest-entry",
+    "group": "org.pitest",
+    "artifact": "pitest-entry",
+    "old_version": "1.9.11",
+    "new_version": "1.10.0",
+    "update_type": "minor",
+    "java": "11",
+    "expected_category": "COMPILATION_FAILURE",
+    "pre_command": "docker run ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-pre",
+    "breaking_command": "docker run ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-breaking"
+  },
+  "network_policy": {
+    "pre": "none",
+    "breaking": "none"
+  },
+  "images": {
+    "pre": {
+      "image": "ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-pre",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/pitest-mutation-testing-elements-plugin"
+      }
+    },
+    "breaking": {
+      "image": "ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-breaking",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/pitest-mutation-testing-elements-plugin"
+      }
+    }
+  },
+  "runs": {
+    "pre": {
+      "ran": true,
+      "kind": "pre",
+      "container": "bumpproof-5fcd0c3ad772-pre-e74760",
+      "image": "ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-pre",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-5fcd0c3ad772-pre-e74760",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-pre"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 7.7,
+      "log": "logs\\5fcd0c3ad7727850c47602b17530dc355e5bd097-pre.log",
+      "stderr_log": "logs\\5fcd0c3ad7727850c47602b17530dc355e5bd097-pre.stderr.log",
+      "build": "SUCCESS",
+      "compiler_error_count": 0,
+      "compiler_error_count_unique": 0,
+      "compiler_error_duplicates": 0,
+      "first_compiler_error": null,
+      "first_error_block": null,
+      "raw_window": null,
+      "reason": null,
+      "sandbox_network": false
+    },
+    "breaking": {
+      "ran": true,
+      "kind": "breaking",
+      "container": "bumpproof-5fcd0c3ad772-breaking-362d04",
+      "image": "ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-breaking",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-5fcd0c3ad772-breaking-362d04",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-breaking"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 5.3,
+      "log": "logs\\5fcd0c3ad7727850c47602b17530dc355e5bd097-breaking.log",
+      "stderr_log": "logs\\5fcd0c3ad7727850c47602b17530dc355e5bd097-breaking.stderr.log",
+      "build": "FAILURE",
+      "compiler_error_count": 2,
+      "compiler_error_count_unique": 1,
+      "compiler_error_duplicates": 1,
+      "first_compiler_error": "[ERROR] /pitest-mutation-testing-elements-plugin/src/main/java/org/pitest/elements/MutationReportListener.java:[105,38] cannot find symbol",
+      "first_error_block": "[ERROR] /pitest-mutation-testing-elements-plugin/src/main/java/org/pitest/elements/MutationReportListener.java:[105,38] cannot find symbol\n  symbol:   method getClassInfo(java.util.Set<org.pitest.classinfo.ClassName>)\n  location: variable coverage of type org.pitest.coverage.CoverageDatabase",
+      "raw_window": "[INFO] Copying 1 resource\n[INFO]\n[INFO] --- compiler:3.10.1:compile (default-compile) @ pitest-mutation-testing-elements-plugin ---\n[INFO] Changes detected - recompiling the module!\n[INFO] Compiling 16 source files to /pitest-mutation-testing-elements-plugin/target/classes\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /pitest-mutation-testing-elements-plugin/src/main/java/org/pitest/elements/MutationReportListener.java:[105,38] cannot find symbol\n  symbol:   method getClassInfo(java.util.Set<org.pitest.classinfo.ClassName>)\n  location: variable coverage of type org.pitest.coverage.CoverageDatabase\n[INFO] 1 error\n[INFO] -------------------------------------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  2.631 s\n[INFO] Finished at: 2026-12-15T18:16:39Z\n[INFO] ------------------------------------------------------------------------\n[WARNING]",
+      "reason": null,
+      "sandbox_network": false
+    }
+  },
+  "classification": "REPRODUCED_COMPILE_FAILURE",
+  "reason": null,
+  "contradicts_benchmark": false,
+  "breaking": {
+    "ran": true,
+    "kind": "breaking",
+    "container": "bumpproof-5fcd0c3ad772-breaking-362d04",
+    "image": "ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-breaking",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "bumpproof-5fcd0c3ad772-breaking-362d04",
+      "--network",
+      "none",
+      "--platform",
+      "linux/amd64",
+      "ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-breaking"
+    ],
+    "network": "none",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_s": 5.3,
+    "log": "logs\\5fcd0c3ad7727850c47602b17530dc355e5bd097-breaking.log",
+    "stderr_log": "logs\\5fcd0c3ad7727850c47602b17530dc355e5bd097-breaking.stderr.log",
+    "build": "FAILURE",
+    "compiler_error_count": 2,
+    "compiler_error_count_unique": 1,
+    "compiler_error_duplicates": 1,
+    "first_compiler_error": "[ERROR] /pitest-mutation-testing-elements-plugin/src/main/java/org/pitest/elements/MutationReportListener.java:[105,38] cannot find symbol",
+    "first_error_block": "[ERROR] /pitest-mutation-testing-elements-plugin/src/main/java/org/pitest/elements/MutationReportListener.java:[105,38] cannot find symbol\n  symbol:   method getClassInfo(java.util.Set<org.pitest.classinfo.ClassName>)\n  location: variable coverage of type org.pitest.coverage.CoverageDatabase",
+    "raw_window": "[INFO] Copying 1 resource\n[INFO]\n[INFO] --- compiler:3.10.1:compile (default-compile) @ pitest-mutation-testing-elements-plugin ---\n[INFO] Changes detected - recompiling the module!\n[INFO] Compiling 16 source files to /pitest-mutation-testing-elements-plugin/target/classes\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /pitest-mutation-testing-elements-plugin/src/main/java/org/pitest/elements/MutationReportListener.java:[105,38] cannot find symbol\n  symbol:   method getClassInfo(java.util.Set<org.pitest.classinfo.ClassName>)\n  location: variable coverage of type org.pitest.coverage.CoverageDatabase\n[INFO] 1 error\n[INFO] -------------------------------------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  2.631 s\n[INFO] Finished at: 2026-12-15T18:16:39Z\n[INFO] ------------------------------------------------------------------------\n[WARNING]",
+    "reason": null,
+    "sandbox_network": false
+  }
+}
