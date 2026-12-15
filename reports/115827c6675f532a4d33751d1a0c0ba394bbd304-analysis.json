@@ -1,6 +1,6 @@
 {
   "schemaVersion" : "1.0.0",
-  "generatedAt" : "2026-12-15T11:56:35.404418100Z",
+  "generatedAt" : "2026-12-15T13:01:48.324969300Z",
   "inputs" : {
     "images" : {
       "pre" : {
@@ -1761,9 +1761,9 @@
     "declaringType" : "javax.servlet.FilterRegistration.Dynamic",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "status" : "affected",
+    "changes" : [ "C089" ],
+    "reason" : "type javax.servlet.FilterRegistration.Dynamic no longer exists in the new jar"
   }, {
     "id" : "U005",
     "file" : "src/main/java/org/pac4j/dropwizard/J2EHelper.java",
@@ -1905,7 +1905,7 @@
       "column" : 33,
       "message" : "package FilterRegistration does not exist",
       "covered" : true,
-      "useIds" : [ "U003" ],
+      "useIds" : [ "U003", "U004" ],
       "reason" : null
     }, {
       "file" : "src/main/java/org/pac4j/dropwizard/J2EHelper.java",
@@ -1927,8 +1927,8 @@
   },
   "summary" : {
     "usesTotal" : 5,
-    "affected" : 4,
-    "unaffected" : 1,
+    "affected" : 5,
+    "unaffected" : 0,
     "unresolvedUses" : 0,
     "unresolvedSymbolsTotal" : 10,
     "byKind" : {
@@ -1937,8 +1937,7 @@
       "type_reference" : 2
     },
     "byStatus" : {
-      "affected" : 4,
-      "unaffected" : 1
+      "affected" : 5
     },
     "byFile" : {
       "src/main/java/org/pac4j/dropwizard/J2EHelper.java" : 5

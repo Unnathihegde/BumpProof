@@ -32,6 +32,42 @@ class LinkerTest {
     }
 
     @Test
+    void removedNestedClassMatchesDottedSourceName() {
+        Linker linker = linker(change("C014", "class_removed",
+                "javax.servlet.FilterRegistration$Dynamic", null));
+        Use u = use("type_reference",
+                "javax.servlet.FilterRegistration.Dynamic",
+                "javax.servlet.FilterRegistration.Dynamic", null, null);
+        linker.link(list(u));
+        assertEquals("affected", u.status);
+        assertEquals(List.of("C014"), u.changes);
+    }
+
+    @Test
+    void removedNestedClassDoesNotFlagEnclosingClass() {
+        Linker linker = linker(change("C015", "class_removed",
+                "javax.servlet.FilterRegistration$Dynamic", null));
+        Use u = use("type_reference",
+                "javax.servlet.FilterRegistration",
+                "javax.servlet.FilterRegistration", null, null);
+        linker.link(list(u));
+        assertEquals("unaffected", u.status);
+        assertTrue(u.changes.isEmpty());
+    }
+
+    @Test
+    void removedNestedClassDoesNotFlagSiblingNestedClass() {
+        Linker linker = linker(change("C016", "class_removed",
+                "javax.servlet.FilterRegistration$Dynamic", null));
+        Use u = use("type_reference",
+                "javax.servlet.FilterRegistration.Other",
+                "javax.servlet.FilterRegistration.Other", null, null);
+        linker.link(list(u));
+        assertEquals("unaffected", u.status);
+        assertTrue(u.changes.isEmpty());
+    }
+
+    @Test
     void removedMethodWithoutReplacementIsAffected() {
         Linker linker = linker(change("C002", "method_removed", JEDIS + "#execGetResponse()", null));
         Use u = use("method_call", JEDIS + "#execGetResponse()", JEDIS, JEDIS, "java.lang.Object");

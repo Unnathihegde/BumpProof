@@ -42,14 +42,22 @@ public final class Canon {
         return owner + "#" + name + "(" + String.join(",", parts) + ")";
     }
 
-    /** Canonicalizes the parameter part of an already-built signature. */
+    /**
+     * Canonical dotted class name: the binary nested-class separator {@code $}
+     * is written as the source separator {@code .}.
+     */
+    public static String className(String name) {
+        return name == null ? "" : name.replace('$', '.');
+    }
+
+    /** Canonicalizes the owner and parameter part of an already-built signature. */
     public static String signature(String signature) {
         int hash = signature.indexOf('#');
         int open = signature.indexOf('(', hash + 1);
         if (hash < 0 || open < 0 || !signature.endsWith(")")) {
             return signature;
         }
-        String owner = signature.substring(0, hash);
+        String owner = Canon.className(signature.substring(0, hash));
         String name = signature.substring(hash + 1, open);
         String inner = signature.substring(open + 1, signature.length() - 1);
         List<String> params = new ArrayList<>();

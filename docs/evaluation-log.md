@@ -221,7 +221,45 @@ The 34 misses in `8e1f` and `5b90` are Java 17 class-file version failures;
 `115827` are indirect/overload/enum-reference gaps. Details, every missed line,
 unresolved breakdown and Wilson intervals are in
 [`docs/heldout-evaluation.md`](heldout-evaluation.md). No analyzer changes were
-made in response to this run.
+made while the held-out run was in progress; the later post-freeze development
+fix below is not part of the held-out result.
+
+### Post-freeze development result: nested-class names (`v2/nested-class`)
+
+**Development results, not held-out evidence.** These reruns were made after
+seeing the held-out evaluation and after changing `Canon`/`Linker` name
+matching. The four held-out reports and `ea03`/`0e8625` were regenerated with
+`python scripts/analyze.py <sha> --rebuild` on the post-freeze branch.
+
+Fix: a source use reports nested classes with the dotted source name
+`Outer.Inner`, while japicmp reports the binary name `Outer$Inner`. `Canon`
+now maps `$` to `.` for class-name matching (exact top-level names are
+unchanged), and `Linker` normalizes removed-class/interface/field and member
+signature owners before matching. A regression test for
+`javax.servlet.FilterRegistration.Dynamic` vs removed
+`javax.servlet.FilterRegistration$Dynamic` failed before the fix and passes
+after; tests also pin that the enclosing top-level class and a different
+nested class are not flagged by a nested-class removal.
+
+| Case | Uses before → after | Affected before → after | Unaffected before → after | Unresolved | Compiler errors covered |
+|---|---:|---:|---:|---:|---:|
+| `115827c6` (dropwizard-pac4j) | 5 → 5 | 4 → 5 | 1 → 0 | 10 → 10 | 3/6 → 3/6 |
+| `c7c9590a` (scoverage-maven-plugin) | 4 → 4 | 1 → 1 | 3 → 3 | 5 → 5 | 0/3 → 0/3 |
+| `8e1f0f08` (jooq-meta-postgres-flyway) | 10 → 10 | 0 → 0 | 10 → 10 | 1 → 1 | 0/30 → 0/30 |
+| `5b90c67e` (LPVS) | 9 → 9 | 0 → 0 | 9 → 9 | 953 → 953 | 0/4 → 0/4 |
+| `ea03f648` (JRedisGraph) | 304 → 304 | 96 → 96 | 208 → 208 | 4 → 4 | 79/79 → 79/79 |
+| `0e8625f4` (jadler) | 21 → 21 | 7 → 7 | 14 → 14 | 19 → 19 | 6/8 → 6/8 |
+
+Every changed verdict (one across all six cases):
+
+- **`115827` `U004`** (`J2EHelper.java:76`,
+  `javax.servlet.FilterRegistration.Dynamic`): **unaffected → affected**,
+  now linked to `C089` (`class_removed
+  javax.servlet.FilterRegistration$Dynamic`). Reason changed from "type still
+  exists in the new jar" to "type javax.servlet.FilterRegistration.Dynamic no
+  longer exists in the new jar". No other use, status, unresolved entry,
+  API-change count, or compiler-crosscheck result changed on any of the six
+  cases. `apiChanges` and `unresolved` were byte-identical in all six reports.
 
 ## Caveats
 

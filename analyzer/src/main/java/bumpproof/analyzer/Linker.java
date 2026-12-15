@@ -27,10 +27,10 @@ public final class Linker {
         for (ApiChange c : changes) {
             switch (c.kind) {
                 case "class_removed":
-                    classRemoved.put(c.oldName, c);
+                    classRemoved.put(Canon.className(c.oldName), c);
                     break;
                 case "interface_removed":
-                    interfaceRemoved.put(c.oldName, c);
+                    interfaceRemoved.put(Canon.className(c.oldName), c);
                     break;
                 case "method_removed":
                 case "constructor_removed":
@@ -45,7 +45,7 @@ public final class Linker {
                     parameterChanged.put(Canon.signature(c.oldName), c);
                     break;
                 case "field_removed":
-                    fieldRemoved.put(c.oldName, c);
+                    fieldRemoved.put(canonicalMemberSymbol(c.oldName), c);
                     break;
                 default:
                     break;
@@ -82,13 +82,13 @@ public final class Linker {
         if (u.status != null) {
             return;
         }
-        ApiChange removed = classRemoved.get(u.symbol);
+        ApiChange removed = classRemoved.get(Canon.className(u.symbol));
         if (removed != null) {
             affected(u, removed, "type " + u.symbol + " no longer exists in the new jar");
             return;
         }
         if ("implements".equals(u.kind)) {
-            ApiChange iface = interfaceRemoved.get(u.symbol);
+            ApiChange iface = interfaceRemoved.get(Canon.className(u.symbol));
             if (iface != null) {
                 affected(u, iface, "interface " + u.symbol + " is no longer implemented by the new type");
                 return;
@@ -106,14 +106,15 @@ public final class Linker {
         List<String> params = paramsOf(sig);
         String probeType = u.receiverType != null ? u.receiverType : u.declaringType;
 
-        ApiChange classChange = classRemoved.get(u.declaringType);
+        ApiChange classChange = classRemoved.get(Canon.className(u.declaringType));
         if (classChange != null) {
             affected(u, classChange, "declaring type " + u.declaringType + " was removed");
             return;
         }
         // A call through a variable whose declared type disappeared cannot be compiled,
         // even when the member itself still exists on a surviving supertype.
-        ApiChange receiverChange = u.receiverType == null ? null : classRemoved.get(u.receiverType);
+        ApiChange receiverChange = u.receiverType == null ? null
+                : classRemoved.get(Canon.className(u.receiverType));
         if (receiverChange != null) {
             affected(u, receiverChange, "receiver type " + u.receiverType
                     + " was removed; this expression cannot be compiled");
@@ -124,7 +125,7 @@ public final class Linker {
             return;
         }
         if ("override".equals(u.kind)) {
-            ApiChange iface = interfaceRemoved.get(u.declaringType);
+            ApiChange iface = interfaceRemoved.get(Canon.className(u.declaringType));
             if (iface != null) {
                 affected(u, iface, "overridden interface " + u.declaringType + " was removed");
                 return;
@@ -227,13 +228,14 @@ public final class Linker {
         if (u.status != null) {
             return;
         }
-        ApiChange receiverChange = u.receiverType == null ? null : classRemoved.get(u.receiverType);
+        ApiChange receiverChange = u.receiverType == null ? null
+                : classRemoved.get(Canon.className(u.receiverType));
         if (receiverChange != null) {
             affected(u, receiverChange, "receiver type " + u.receiverType
                     + " was removed; this expression cannot be compiled");
             return;
         }
-        ApiChange removed = fieldRemoved.get(u.symbol);
+        ApiChange removed = fieldRemoved.get(canonicalMemberSymbol(u.symbol));
         if (removed != null) {
             affected(u, removed, "field no longer exists in the new jar");
             return;
@@ -254,7 +256,15 @@ public final class Linker {
 
     private static String ownerOf(String signature) {
         int hash = signature.indexOf('#');
-        return hash < 0 ? signature : signature.substring(0, hash);
+        return Canon.className(hash < 0 ? signature : signature.substring(0, hash));
+    }
+
+    private static String canonicalMemberSymbol(String symbol) {
+        int hash = symbol.indexOf('#');
+        if (hash < 0) {
+            return Canon.className(symbol);
+        }
+        return Canon.className(symbol.substring(0, hash)) + symbol.substring(hash);
     }
 
     private static String nameOf(String signature) {
