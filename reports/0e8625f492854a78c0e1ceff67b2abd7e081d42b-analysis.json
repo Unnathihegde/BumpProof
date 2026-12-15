@@ -1,6 +1,6 @@
 {
   "schemaVersion" : "1.0.0",
-  "generatedAt" : "2026-12-14T15:16:03.258441800Z",
+  "generatedAt" : "2026-12-15T13:23:20.744510600Z",
   "inputs" : {
     "images" : {
       "pre" : {
@@ -9303,7 +9303,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "55"
   }, {
     "id" : "U002",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java",
@@ -9317,7 +9318,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "55"
   }, {
     "id" : "U003",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java",
@@ -9331,7 +9333,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "55"
   }, {
     "id" : "U004",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java",
@@ -9345,7 +9348,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "55"
   }, {
     "id" : "U005",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java",
@@ -9359,7 +9363,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "55"
   }, {
     "id" : "U006",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JadlerHandler.java",
@@ -9373,7 +9378,8 @@
     "returnType" : "void",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "55"
   }, {
     "id" : "U007",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9387,7 +9393,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "55"
   }, {
     "id" : "U008",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9401,7 +9408,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "55"
   }, {
     "id" : "U009",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9415,7 +9423,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C206" ],
-    "reason" : "type org.eclipse.jetty.server.nio.SelectChannelConnector no longer exists in the new jar"
+    "reason" : "type org.eclipse.jetty.server.nio.SelectChannelConnector no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U010",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9429,7 +9438,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "55"
   }, {
     "id" : "U011",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9443,7 +9453,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "55"
   }, {
     "id" : "U012",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9457,7 +9468,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "55"
   }, {
     "id" : "U013",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9471,7 +9483,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "55"
   }, {
     "id" : "U014",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9485,7 +9498,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C990" ],
-    "reason" : "not reachable from org.eclipse.jetty.server.Server in the new jar hierarchy"
+    "reason" : "not reachable from org.eclipse.jetty.server.Server in the new jar hierarchy",
+    "classFileVersion" : "55"
   }, {
     "id" : "U015",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9499,7 +9513,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C989" ],
-    "reason" : "not reachable from org.eclipse.jetty.server.Server in the new jar hierarchy"
+    "reason" : "not reachable from org.eclipse.jetty.server.Server in the new jar hierarchy",
+    "classFileVersion" : "55"
   }, {
     "id" : "U016",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9513,7 +9528,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C206" ],
-    "reason" : "declaring type org.eclipse.jetty.server.nio.SelectChannelConnector was removed"
+    "reason" : "declaring type org.eclipse.jetty.server.nio.SelectChannelConnector was removed",
+    "classFileVersion" : null
   }, {
     "id" : "U017",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9527,7 +9543,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C206" ],
-    "reason" : "type org.eclipse.jetty.server.nio.SelectChannelConnector no longer exists in the new jar"
+    "reason" : "type org.eclipse.jetty.server.nio.SelectChannelConnector no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U018",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9541,7 +9558,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C909" ],
-    "reason" : "not reachable from org.eclipse.jetty.server.Connector in the new jar hierarchy"
+    "reason" : "not reachable from org.eclipse.jetty.server.Connector in the new jar hierarchy",
+    "classFileVersion" : "55"
   }, {
     "id" : "U019",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9555,7 +9573,8 @@
     "returnType" : "void",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "55"
   }, {
     "id" : "U020",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9569,7 +9588,8 @@
     "returnType" : "void",
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "reason" : "no API change affects this use",
+    "classFileVersion" : "55"
   }, {
     "id" : "U021",
     "file" : "jadler-jetty/src/main/java/net/jadler/stubbing/server/jetty/JettyStubHttpServer.java",
@@ -9583,7 +9603,8 @@
     "returnType" : "int",
     "status" : "affected",
     "changes" : [ "C887" ],
-    "reason" : "not reachable from org.eclipse.jetty.server.Connector in the new jar hierarchy"
+    "reason" : "not reachable from org.eclipse.jetty.server.Connector in the new jar hierarchy",
+    "classFileVersion" : "55"
   } ],
   "unresolved" : [ {
     "id" : "X001",

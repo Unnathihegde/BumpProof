@@ -183,7 +183,7 @@
         "id": {"type": "string", "pattern": "^C[0-9]{3,}$"},
         "kind": {
           "type": "string",
-          "description": "class_removed | class_added | interface_removed | interface_added | superclass_changed | method_removed | method_added | return_type_changed | parameter_type_changed | field_removed | field_added | constructor_removed | constructor_added | lowercase japicmp compatibility change names"
+          "description": "class_removed | class_added | interface_removed | interface_added | superclass_changed | method_removed | method_added | return_type_changed | parameter_type_changed | field_removed | field_added | constructor_removed | constructor_added | class_file_version_too_new | lowercase japicmp compatibility change names"
         },
         "oldName": {"type": ["string", "null"]},
         "newName": {"type": ["string", "null"]},
@@ -212,7 +212,11 @@
         "returnType": {"type": ["string", "null"]},
         "status": {"enum": ["affected", "unaffected", "unresolved"]},
         "changes": {"type": "array", "items": {"type": "string"}},
-        "reason": {"type": ["string", "null"]}
+        "reason": {"type": ["string", "null"]},
+        "classFileVersion": {
+          "type": ["string", "null"],
+          "description": "New-jar class-file major for the used class, or \"unknown\" when the entry has no valid class-file header"
+        }
       }
     },
     "unresolved": {

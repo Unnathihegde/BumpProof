@@ -1,6 +1,6 @@
 {
   "schemaVersion" : "1.0.0",
-  "generatedAt" : "2026-12-15T11:57:00.985205300Z",
+  "generatedAt" : "2026-12-15T13:21:17.631807100Z",
   "inputs" : {
     "images" : {
       "pre" : {
@@ -647,7 +647,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "51"
   }, {
     "id" : "U002",
     "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
@@ -661,7 +662,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "51"
   }, {
     "id" : "U003",
     "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
@@ -675,7 +677,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C007" ],
-    "reason" : "constructor org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#<init>(RenderingContext) no longer exists on org.apache.maven.doxia.siterenderer.sink.SiteRendererSink"
+    "reason" : "constructor org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#<init>(RenderingContext) no longer exists on org.apache.maven.doxia.siterenderer.sink.SiteRendererSink",
+    "classFileVersion" : "51"
   }, {
     "id" : "U004",
     "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
@@ -689,7 +692,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : "51"
   } ],
   "unresolved" : [ {
     "id" : "X001",

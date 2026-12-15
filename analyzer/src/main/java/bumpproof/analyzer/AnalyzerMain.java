@@ -101,6 +101,19 @@ public final class AnalyzerMain {
                 new JavaParserHierarchyProbe(oldSolver));
         linker.link(scan.uses);
 
+        int targetMajor = ClassFileVersions.targetMajor(m.caseInfo.javaVersion);
+        List<String> versionWarnings = new ArrayList<>();
+        ClassFileVersions versions = null;
+        if (targetMajor > 0) {
+            try {
+                versions = ClassFileVersions.read(newJar, targetMajor);
+            } catch (IOException e) {
+                versionWarnings.add("could not read class-file versions from new jar: " + e);
+            }
+        }
+        ClassVersionCheck.apply(scan.uses, diff.changes, versions, targetMajor,
+                versionWarnings);
+
         scan.uses.sort(Comparator
                 .comparing((Use u) -> u.file)
                 .thenComparingInt(u -> u.line)
@@ -171,6 +184,7 @@ public final class AnalyzerMain {
 
         report.warnings.addAll(diff.warnings);
         report.warnings.addAll(scan.warnings);
+        report.warnings.addAll(versionWarnings);
         for (String missing : m.classpath.missing) {
             report.warnings.add("classpath entry missing on host: " + missing);
         }

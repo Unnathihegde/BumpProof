@@ -1,6 +1,6 @@
 {
   "schemaVersion" : "1.0.0",
-  "generatedAt" : "2026-12-15T11:58:07.640880900Z",
+  "generatedAt" : "2026-12-15T13:21:57.358913600Z",
   "inputs" : {
     "images" : {
       "pre" : {
@@ -2625,6 +2625,30 @@
     "description" : "superclass changed: org.springframework.cglib.transform.ClassTransformer -> org.springframework.cglib.core.ClassTransformer",
     "binaryCompatible" : false,
     "sourceCompatible" : false
+  }, {
+    "id" : "C283",
+    "kind" : "class_file_version_too_new",
+    "oldName" : "org.springframework.core.task.TaskExecutor",
+    "newName" : "61",
+    "description" : "class file version 61 > target 55",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C284",
+    "kind" : "class_file_version_too_new",
+    "oldName" : "org.springframework.util.StringUtils",
+    "newName" : "61",
+    "description" : "class file version 61 > target 55",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C285",
+    "kind" : "class_file_version_too_new",
+    "oldName" : "org.springframework.util.FileSystemUtils",
+    "newName" : "61",
+    "description" : "class file version 61 > target 55",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
   } ],
   "uses" : [ {
     "id" : "U001",
@@ -2637,9 +2661,10 @@
     "declaringType" : "org.springframework.core.task.TaskExecutor",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "status" : "affected",
+    "changes" : [ "C283" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U002",
     "file" : "src/main/java/com/lpvs/LicensePreValidationSystem.java",
@@ -2651,9 +2676,10 @@
     "declaringType" : "org.springframework.core.task.TaskExecutor",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "status" : "affected",
+    "changes" : [ "C283" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U003",
     "file" : "src/main/java/com/lpvs/controller/GitHubWebhooksController.java",
@@ -2665,9 +2691,10 @@
     "declaringType" : "org.springframework.util.StringUtils",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "status" : "affected",
+    "changes" : [ "C284" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U004",
     "file" : "src/main/java/com/lpvs/controller/GitHubWebhooksController.java",
@@ -2679,9 +2706,10 @@
     "declaringType" : "org.springframework.util.StringUtils",
     "receiverType" : "org.springframework.util.StringUtils",
     "returnType" : "boolean",
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "status" : "affected",
+    "changes" : [ "C284" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U005",
     "file" : "src/main/java/com/lpvs/controller/GitHubWebhooksController.java",
@@ -2693,9 +2721,10 @@
     "declaringType" : "org.springframework.util.StringUtils",
     "receiverType" : "org.springframework.util.StringUtils",
     "returnType" : "boolean",
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "status" : "affected",
+    "changes" : [ "C284" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U006",
     "file" : "src/main/java/com/lpvs/util/LPVSFileUtil.java",
@@ -2707,9 +2736,10 @@
     "declaringType" : "org.springframework.util.FileSystemUtils",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "status" : "affected",
+    "changes" : [ "C285" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U007",
     "file" : "src/main/java/com/lpvs/util/LPVSFileUtil.java",
@@ -2721,9 +2751,10 @@
     "declaringType" : "org.springframework.util.FileSystemUtils",
     "receiverType" : "org.springframework.util.FileSystemUtils",
     "returnType" : "boolean",
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "no API change affects this use"
+    "status" : "affected",
+    "changes" : [ "C285" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U008",
     "file" : "src/test/java/com/lpvs/LicensePreValidationSystemTest.java",
@@ -2735,9 +2766,10 @@
     "declaringType" : "org.springframework.core.task.TaskExecutor",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "status" : "affected",
+    "changes" : [ "C283" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   }, {
     "id" : "U009",
     "file" : "src/test/java/com/lpvs/LicensePreValidationSystemTest.java",
@@ -2749,9 +2781,10 @@
     "declaringType" : "org.springframework.core.task.TaskExecutor",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "unaffected",
-    "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "status" : "affected",
+    "changes" : [ "C283" ],
+    "reason" : "class file version 61 > target 55",
+    "classFileVersion" : "61"
   } ],
   "unresolved" : [ {
     "id" : "X001",
@@ -11334,46 +11367,46 @@
   "compilerCrosscheck" : {
     "sourceLog" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\logs\\5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7-breaking.log",
     "uniqueErrors" : 4,
-    "covered" : 0,
-    "missed" : 4,
+    "covered" : 4,
+    "missed" : 0,
     "errors" : [ {
       "file" : "src/main/java/com/lpvs/util/LPVSFileUtil.java",
       "line" : 15,
       "column" : 32,
       "message" : "cannot access org.springframework.util.FileSystemUtils",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U006 import org.springframework.util.FileSystemUtils (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U006" ],
+      "reason" : null
     }, {
       "file" : "src/main/java/com/lpvs/LicensePreValidationSystem.java",
       "line" : 15,
       "column" : 37,
       "message" : "cannot access org.springframework.core.task.TaskExecutor",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U001 import org.springframework.core.task.TaskExecutor (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U001" ],
+      "reason" : null
     }, {
       "file" : "src/main/java/com/lpvs/controller/GitHubWebhooksController.java",
       "line" : 27,
       "column" : 32,
       "message" : "cannot access org.springframework.util.StringUtils",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U003 import org.springframework.util.StringUtils (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U003" ],
+      "reason" : null
     }, {
       "file" : "src/main/java/com/lpvs/LicensePreValidationSystem.java",
       "line" : 37,
       "column" : 12,
       "message" : "cannot find symbol",
-      "covered" : false,
-      "useIds" : [ ],
-      "reason" : "uses exist at this line but none is marked affected: U002 type_reference org.springframework.core.task.TaskExecutor (unaffected)"
+      "covered" : true,
+      "useIds" : [ "U002" ],
+      "reason" : null
     } ]
   },
   "summary" : {
     "usesTotal" : 9,
-    "affected" : 0,
-    "unaffected" : 9,
+    "affected" : 9,
+    "unaffected" : 0,
     "unresolvedUses" : 0,
     "unresolvedSymbolsTotal" : 953,
     "byKind" : {
@@ -11382,7 +11415,7 @@
       "type_reference" : 2
     },
     "byStatus" : {
-      "unaffected" : 9
+      "affected" : 9
     },
     "byFile" : {
       "src/main/java/com/lpvs/LicensePreValidationSystem.java" : 2,

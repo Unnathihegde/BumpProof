@@ -233,3 +233,91 @@ made in response to this run.
 - Unresolved symbols are never dropped. After the Group A fix, `0e8625` has 19:
   3 fully-qualified-name failures, 8 Hamcrest generic-equivalence failures, and
   8 fluent-chain failures. None can hide a Jetty use.
+
+## Post-freeze v2 changes; held-out cases are now development cases, not held-out evidence
+
+Branch `v2/classfile-version` adds an additive post-link check for uses of
+library classes whose class-file major in the **new** jar is higher than the
+project's target Java version. The target comes from `case.javaVersion`
+(`"11"` maps to major `55`). `ClassFileVersions` reads the 8-byte `CAFEBABE`
+header of each class entry in the new jar, resolves nested classes through
+their `Outer$Inner` binary name, and selects multi-release
+`META-INF/versions/N` entries for the target Java feature. `ClassVersionCheck`
+runs after the existing `Linker` rules: existing API-change verdicts win, a
+too-new class marks the use `affected` with reason
+`class file version 61 > target 55` and a synthetic
+`class_file_version_too_new` API change appended after existing diff ids, and
+compatible classes keep their status, reason and changes. Each use also gains
+the additive `classFileVersion` field (major as a string, `"unknown"` for an
+unreadable header with a warning, or `null` when absent/not checked). See
+[`docs/analysis-schema.md`](analysis-schema.md).
+
+The four previously held-out cases are now **development cases used to tune
+this change**. The before/after numbers below are tuned development results and
+are **not held-out evidence**. The original frozen run remains recorded above.
+
+### Reruns: tuned development cases and study cases
+
+| Case | Stage | Uses | Affected | Unaffected | Unresolved | Compiler errors covered |
+|---|---|---:|---:|---:|---:|---:|
+| `115827` | before | 5 | 4 | 1 | 10 | 3/6 |
+| `115827` | after | 5 | 4 | 1 | 10 | 3/6 |
+| `c7c959` | before | 4 | 1 | 3 | 5 | 0/3 |
+| `c7c959` | after | 4 | 1 | 3 | 5 | 0/3 |
+| `8e1f` | before | 10 | 0 | 10 | 1 | 0/30 |
+| `8e1f` | after | 10 | 10 | 0 | 1 | 9/30 |
+| `5b90` | before | 9 | 0 | 9 | 953 | 0/4 |
+| `5b90` | after | 9 | 9 | 0 | 953 | 4/4 |
+| **Pooled development cases** | **before** | **28** | **5** | **23** | **969** | **3/43 (7.0%)** |
+| **Pooled development cases** | **after** | **28** | **24** | **4** | **969** | **16/43 (37.2%)** |
+| `ea03` | before | 304 | 96 | 208 | 4 | 79/79 |
+| `ea03` | after | 304 | 96 | 208 | 4 | 79/79 |
+| `0e8625` | before | 21 | 7 | 14 | 19 | 6/8 |
+| `0e8625` | after | 21 | 7 | 14 | 19 | 6/8 |
+
+Resolved uses, unresolved counts, API-change ids, and compiler coverage were
+otherwise unchanged. `ea03` and `0e8625` had no verdict, reason, change-list,
+API-change, unresolved or compiler-crosscheck changes; their uses only gained
+`classFileVersion` values where the class was found in the new jar. `115827`
+and `c7c959` also had no verdict/reason/change changes (`c7c959` now records
+`classFileVersion: "51"` on all 4 uses, which is compatible with target 55;
+`115827`'s `javax.servlet` classes are absent from the new `jakarta.servlet`
+jar, so the existing API diff remains authoritative and the field is `null`).
+
+Every changed verdict in the two affected cases:
+
+- **`8e1f` (10 unaffected -> affected), new jar major 61 vs target 55:**
+  - `U001` import `org.jooq.meta.postgres.PostgresDatabase` at
+    `PostgresDDLDatabase.java:16`, `U002` constructor
+    `PostgresDatabase#<init>()` and `U003` `extends PostgresDatabase` at
+    line 38 -> `affected`, reason `class file version 61 > target 55`, linked to
+    synthetic change `C194` (`oldName=org.jooq.meta.postgres.PostgresDatabase`).
+  - `U004` and `U005` (`AbstractDatabase#getProperties()` at lines 59 and 78),
+    `U006` (`getBasedir()` line 84), `U007` (`getProperties()` line 88),
+    `U008` (`getProperties()` line 97), `U009`
+    (`setConnection(Connection)` line 109), `U010` (`close()` line 126) ->
+    `affected` with the same reason, linked to `C195`
+    (`oldName=org.jooq.meta.AbstractDatabase`).
+  - Coverage rose 0/30 -> 9/30 because the 10 uses are on 9 distinct compiler
+    error lines; the remaining 21 compiler errors are not uses of the flagged
+    library classes.
+- **`5b90` (9 unaffected -> affected), new jar major 61 vs target 55:**
+  - `U001` import `org.springframework.core.task.TaskExecutor`
+    (`LicensePreValidationSystem.java:15`), `U002` type reference at line 37,
+    `U008` import (`LicensePreValidationSystemTest.java:14`) and `U009` type
+    reference at line 32 -> `affected`, reason
+    `class file version 61 > target 55`, linked to `C283`.
+  - `U003` import `org.springframework.util.StringUtils`
+    (`GitHubWebhooksController.java:27`), `U004` and `U005`
+    `StringUtils#hasText(String)` at lines 95 and 104 -> `affected` with the
+    same reason, linked to `C284`.
+  - `U006` import `org.springframework.util.FileSystemUtils`
+    (`LPVSFileUtil.java:15`) and `U007`
+    `FileSystemUtils#deleteRecursively(File)` at line 119 -> `affected` with
+    the same reason, linked to `C285`.
+  - Coverage rose 0/4 -> 4/4; all 4 compiler errors now have affected uses.
+
+All 28 pooled uses in the four development cases now have final statuses
+(24 affected, 4 unaffected); unresolved symbols stay at 969 and were not
+dropped or reclassified. Tests run after the change: Java `mvn test` 37/37 and
+Python `unittest discover` 38/38, both passing.

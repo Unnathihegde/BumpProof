@@ -1,6 +1,6 @@
 {
   "schemaVersion" : "1.0.0",
-  "generatedAt" : "2026-12-15T11:56:35.404418100Z",
+  "generatedAt" : "2026-12-15T13:21:01.894892700Z",
   "inputs" : {
     "images" : {
       "pre" : {
@@ -1721,7 +1721,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C084" ],
-    "reason" : "type javax.servlet.DispatcherType no longer exists in the new jar"
+    "reason" : "type javax.servlet.DispatcherType no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U002",
     "file" : "src/main/java/org/pac4j/dropwizard/J2EHelper.java",
@@ -1735,7 +1736,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C088" ],
-    "reason" : "type javax.servlet.FilterRegistration no longer exists in the new jar"
+    "reason" : "type javax.servlet.FilterRegistration no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U003",
     "file" : "src/main/java/org/pac4j/dropwizard/J2EHelper.java",
@@ -1749,7 +1751,8 @@
     "returnType" : null,
     "status" : "affected",
     "changes" : [ "C088" ],
-    "reason" : "type javax.servlet.FilterRegistration no longer exists in the new jar"
+    "reason" : "type javax.servlet.FilterRegistration no longer exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U004",
     "file" : "src/main/java/org/pac4j/dropwizard/J2EHelper.java",
@@ -1763,7 +1766,8 @@
     "returnType" : null,
     "status" : "unaffected",
     "changes" : [ ],
-    "reason" : "type still exists in the new jar"
+    "reason" : "type still exists in the new jar",
+    "classFileVersion" : null
   }, {
     "id" : "U005",
     "file" : "src/main/java/org/pac4j/dropwizard/J2EHelper.java",
@@ -1777,7 +1781,8 @@
     "returnType" : "void",
     "status" : "affected",
     "changes" : [ "C088" ],
-    "reason" : "declaring type javax.servlet.FilterRegistration was removed"
+    "reason" : "declaring type javax.servlet.FilterRegistration was removed",
+    "classFileVersion" : null
   } ],
   "unresolved" : [ {
     "id" : "X001",
