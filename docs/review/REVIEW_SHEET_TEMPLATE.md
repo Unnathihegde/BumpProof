@@ -11,15 +11,15 @@ Protocol: [`PROTOCOL.md`](PROTOCOL.md)
 - Review date (UTC): `__________`
 - Pack file and SHA-256: `__________`
 - Protocol version/commit: `__________`
-- Sampler/blinded exporter: `scripts/heldout_metrics.py` at commit/version: `__________`
-- Seed reference (held by custodian): `__________`
+- Sampler/blinded exporter: `scripts/review_export.py` at commit/version: `__________`
+- Seed and sample sizes: `seed=20261215`; `affected=5`, `unaffected=15`, `unresolved=10` (verify against `manifest.json`): `__________`
 - Cost weights fixed before unblinding: `C_FN = ____`, `C_FP = ____` (`C_FN > C_FP` required)
 - Second/amendment reviewer (if any): `__________`
 
 ### Blinding and sampler checks (complete before starting)
 
-- [ ] The sample and blinded sheet were exported by `scripts/heldout_metrics.py`; I did not hand-pick items or build the sheet from an unblinded output file.
-- [ ] The script's sampler includes all three strata: `affected`, `unaffected`, and `unresolved`.
+- [ ] The sample and blinded sheet were exported by `scripts/review_export.py`; I did not hand-pick items or build the sheet from an unblinded output file.
+- [ ] The script's sampler includes all three strata: `affected`, `unaffected`, and `unresolved`, using fixed seed `20261215` and sizes 5 / 15 / 10.
 - [ ] Frame counts, sampled counts, and inclusion probabilities are recorded below before review.
 - [ ] Pack rows contain only `review_id`, code line, old signature, new signature, agreed context (if any), and the upgrade question.
 - [ ] No analyzer status (`affected` / `unaffected` / `unresolved`), rationale, score, exception reason, case ID, or results link is visible.

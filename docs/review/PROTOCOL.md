@@ -2,7 +2,7 @@
 
 This protocol checks a seeded sample of analyzer verdicts by hand while keeping the reviewer blind to the analyzer's answer until every judgement is locked. It is designed to make false negatives visible, because a missed breakage is costlier than an unnecessary warning.
 
-The analyzer, case list, sampling script, seed, and existing results are frozen inputs. This protocol never edits, redraws, or reruns them. A review round uses only the sampler and blinded export from `scripts/heldout_metrics.py`, a completed copy of `REVIEW_SHEET_TEMPLATE.md`, and (if needed) a separate unblinding key.
+The analyzer, case list, sampling script, seed, and existing results are frozen inputs. This protocol never edits, redraws, or reruns them. A review round uses only the sampler and blinded export from `scripts/review_export.py`, a completed copy of `REVIEW_SHEET_TEMPLATE.md`, and (if needed) a separate unblinding key.
 
 ## 1. Terms
 
@@ -23,39 +23,33 @@ Other terms:
 
 ## 2. Authoritative sampler and blinded export
 
-The sample and the exported blinded sheet must both come from `scripts/heldout_metrics.py`. Do not hand-pick items, redraw a stratum, use another sampler, or build an ad hoc blinded sheet from a different export. The script and seed are frozen inputs; do not modify them during a review round.
+The sample and the exported blinded sheet must both come from `scripts/review_export.py`, which reads the finished held-out analysis reports. Do not hand-pick items, redraw a stratum, use another sampler, or build an ad hoc blinded sheet from a different export. The script, its fixed seed, and its fixed sample sizes are recorded here; do not modify them during a review round. `scripts/heldout_metrics.py` remains the frozen evaluation-metrics script and is not changed or used to build the manual-review pack.
 
-### What the script currently does
+### What `scripts/review_export.py` does
 
-Checked against the current `scripts/heldout_metrics.py`:
+- It reads the four finished evaluable cases listed in its `CASES` tuple, in fixed order, from `reports/<sha>-analysis.json`.
+- It uses `SEED = 20261215` with one Python RNG, `random.Random(SEED)`.
+- It builds three strata: `affected` and `unaffected` from `report["uses"]`, and `unresolved` from `report["unresolved"]` plus any `uses` entry whose status is `unresolved`.
+- Fixed requested sample sizes are `affected: 5`, `unaffected: 15`, `unresolved: 10`. For each stratum in the order `affected`, `unaffected`, `unresolved`, it draws `k = min(requested, population)` with `rng.sample` (without replacement, sharing the same RNG stream). At the finished run the population sizes are `affected: 5`, `unaffected: 23`, `unresolved: 969`, so the actual sample is 5 / 15 / 10 = 30 items.
+- It shuffles the selected items with the same RNG before assigning opaque review IDs, so the sheet order does not group by stratum.
+- It writes `reports/review-export/blinded-review-sheet.csv` with only `review_id`, `code_line`, `old_api_signature`, `new_api_signature`, and the question. Analyzer status, reason, case identity, and change descriptions are omitted. Unresolved rows show `(not recorded)` in both signature fields because the frozen report has no linked signature for them.
+- It writes the verdict key separately to `reports/review-export/review-key.json` and logs the seed, sizes, population counts, input hashes, and output hashes in `reports/review-export/manifest.json`.
 
-- Its `sample` subcommand loads the fixed `CASES` list (currently four case SHAs, in script order) from `reports/<sha>-analysis.json`.
-- It uses one Python RNG, `random.Random(20261214)` (`SEED = 20261214`), and a per-stratum cap `PER_STRATUM = 10`.
-- For each case in `CASES` order, it splits `report["uses"]` by `u["status"]` into `affected` and `unaffected`. It processes those strata in that order and draws `k = min(10, len(population))` items with `rng.sample(population, k)` (uniformly, without replacement, sharing the same RNG stream across all cases and strata). If a stratum has fewer than 10 entries, it takes all of them and does not top up.
-- It does **not** currently draw an `unresolved` stratum. Unresolved entries are only counted in `summary` totals and `unresolvedRate`; no unresolved item is added to the sample.
-- Its output is not blinded. `reports/heldout-metrics.json` and `reports/heldout-sample.txt` contain case SHAs, item IDs, analyzer status, change descriptions, reasons, and automatic metrics. No blinded-sheet exporter exists in the current script.
-- It does **not** currently implement an unaffected-heavy allocation: it uses equal per-case caps of up to 10 `affected` and 10 `unaffected` items.
-- Its `score` subcommand reads an adjudicator verdicts JSON and reports `affected`, `unaffected`, and pooled rates with Wilson 95% intervals; it does not handle `unresolved`.
+### Case-list result
 
-### Required contract before a review round
+The frozen pre-registration (`docs/heldout-evaluation.md`) lists **5 primary cases plus 2 pre-registered backups** (7 listed in total; 5 are the primary plan). `scripts/heldout_metrics.py` has **4** cases in its `CASES` list, and `scripts/review_export.py` reads the same **4** finished evaluable cases. The difference is environmental/eligibility, not analyzer verdict: primary 1 (`8502`) failed symlink extraction, primary 2 (`249c`) had no offline Maven classpath, backup `5b90` filled the fourth evaluated slot, and backup 7 (`abe2`) was also not evaluable because its updated jar was empty. Primaries 3-5 remain evaluable; the result is 4 evaluable cases out of the 7 pre-registered.
 
-Because the current script lacks the `unresolved` stratum and the blinded export, output from the current version cannot satisfy this protocol. Do not patch the script inside a review round and do not hand-build a substitute. Before a round starts, the script must be updated in a separate change (with its own review and commit) so that `scripts/heldout_metrics.py`:
-
-1. samples all three strata (`affected`, `unaffected`, `unresolved`) with the recorded seed and deterministic procedure, including unresolved entries from the report's `unresolved` array (and any `uses` entry whose status is `unresolved`);
-2. exports the blinded review sheet itself, using only the allowed pack columns and keeping the `review_id -> item/status` key separate;
-3. produces the sampling metadata needed below: frame count, sampled count, and inclusion probability for each stratum, plus the script commit/version and seed reference.
-
-If the script has not been updated, stop: the round is blocked. Record this limitation rather than treating an older sample or an unblinded file as compliant. If the script changes later, update this section to describe its actual behavior.
+If `scripts/review_export.py` changes later, update this section to describe its actual behavior and sizes.
 
 ## 3. Sampling and weighting
 
 ### Three-stratum seeded draw
 
 1. The sampling frame is the frozen report population split into `affected`, `unaffected`, and `unresolved` entries. Do not add, remove, or replace cases or items after looking at them.
-2. Let the frame sizes be `N_A`, `N_U`, and `N_R` (for affected, unaffected, unresolved) and the sampled counts be `n_A`, `n_U`, and `n_R`. Draw with the frozen seed through `scripts/heldout_metrics.py`, without replacement, and record per case and pooled:
+2. Let the frame sizes be `N_A`, `N_U`, and `N_R` (for affected, unaffected, unresolved) and the sampled counts be `n_A`, `n_U`, and `n_R`. Draw with the frozen seed through `scripts/review_export.py`, without replacement, and record per case and pooled:
    - inclusion probabilities `pi_h = n_h / N_h`;
    - design weights `w_h = 1 / pi_h`.
-3. The intended allocation is unaffected-heavy: give `unaffected` the larger share of review capacity and, where feasible, a higher inclusion probability than `affected`. Sample `unresolved` as a mandatory miss-risk stratum with nonzero allocation, not as an optional afterthought. Record the actual allocation rather than assuming this was achieved; the current script's equal 10/10 caps do not meet this requirement.
+3. The allocation is unaffected-heavy: the current fixed sample is `affected: 5`, `unaffected: 15`, `unresolved: 10`, giving `unaffected` the largest review share. `unresolved` is sampled as the mandatory third miss-risk stratum rather than omitted. Record the actual allocation and frame sizes from `manifest.json`; do not assume a different split.
 4. Never redraw a sample, change the seed, or replace an item because it is hard or surprising.
 
 ### What "weight more heavily" means in analysis
@@ -69,7 +63,7 @@ Before unblinding, fix positive costs `C_FN > C_FP` and record them on the sheet
 
 ## 4. Preparing the blinded pack
 
-The blinded pack is exported by `scripts/heldout_metrics.py`. The reviewer must not open analyzer outputs, the sampling key, or the filled post-unblinding section while reviewing.
+The blinded pack is exported by `scripts/review_export.py`. The reviewer must not open analyzer outputs, the sampling key, or the filled post-unblinding section while reviewing.
 
 Each pack row contains only:
 
@@ -80,7 +74,7 @@ Each pack row contains only:
 - a short pre-agreed context field only if needed to interpret them (for example language and old/new package version),
 - the question: "Would this break on upgrade?"
 
-For an unresolved entry, use only the neutral fields available from the frozen inputs; if no old/new signature could be linked, show a neutral placeholder such as `not linked in supplied context`, not the analyzer's `unresolved` label, exception text, or other verdict-bearing metadata. The pack must not contain analyzer status, rationale, score or exception reason, stratum, original case ID, file path that reveals the result, or any link to the frozen results. Use opaque IDs and keep the `review_id -> case ID/analyzer status` key in a separate file held by the custodian. Shuffle pack order deterministically and record the procedure so position does not reveal stratum. Hash the final pack and record the hash on the review sheet before review begins.
+For an unresolved entry, use only the neutral fields available from the frozen inputs; if no old/new signature could be linked, show the neutral placeholder `(not recorded)`, not the analyzer's `unresolved` label, exception text, or other verdict-bearing metadata. The pack must not contain analyzer status, rationale, score or exception reason, stratum, original case ID, file path that reveals the result, or any link to the frozen results. Use opaque IDs and keep the `review_id -> case ID/analyzer status` key in a separate file held by the custodian. Shuffle pack order deterministically and record the procedure so position does not reveal stratum. Hash the final pack and record the hash on the review sheet before review begins.
 
 If the provided context is insufficient to answer the question, that is a finding for the item: judge `CANNOT_DETERMINE` and say what is missing. Do not look up the analyzer or original result to fill the gap.
 
@@ -148,8 +142,8 @@ Raw agreement on an enriched sample is not an estimate of deployment accuracy. A
 
 ## 8. Short guide for reviewing yourself
 
-1. **Use the script, not a hand-made sample.** Confirm `scripts/heldout_metrics.py` has the three-stratum, seeded sampler and blinded export required in section 2. If not, stop: do not use the old output as a blinded sheet.
-2. **Make the pack without looking at verdicts.** Run the script's blinded export and keep the key (`review_id` to case ID and analyzer status) in a separate file you do not open. Do not browse analyzer reports or results files first.
+1. **Use the script, not a hand-made sample.** Confirm `scripts/review_export.py` has the three-stratum, seeded sampler and blinded export required in section 2. If not, stop: do not use an older or unblinded output as a blinded sheet.
+2. **Make the pack without looking at verdicts.** Run `scripts/review_export.py` and keep the separate key (`reports/review-export/review-key.json`) closed until lock. Do not browse analyzer reports or results files first.
 3. **Start with a clean sheet.** Copy `REVIEW_SHEET_TEMPLATE.md`, fill the round metadata, and record the pack hash. Fix `C_FN > C_FP` before you see any item.
 4. **Go one item at a time, in order.** Read only the code line and old/new signatures, ask "Would this break on upgrade?", then write `BREAKS`, `DOES_NOT_BREAK`, or `CANNOT_DETERMINE`. Add visible-token evidence and confidence. Do not skip, replace, or reorder items, and do not peek at the key or analyzer output.
 5. **Lock before you look.** Check every row is complete, sign and timestamp the lock block, and record the sheet hash. Only then open the key and fill the post-unblinding section.
