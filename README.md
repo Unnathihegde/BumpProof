@@ -1,3 +1,5 @@
+![CI](https://github.com/Unnathihegde/BumpProof/actions/workflows/ci.yml/badge.svg)
+
 # BumpProof
 
 Evaluation results: see docs/heldout-evaluation.md
@@ -16,6 +18,14 @@ The report is machine-readable JSON validated against
 `analyzer/schema/analysis.schema.json` (`docs/analysis-schema.md:3-5`;
 `scripts/analyze.py:591-603`). See [Limitations](docs/limitations.md) for what
 `affected`, unresolved entries, and coverage misses do and do not mean.
+
+## Status
+
+v1 held-out coverage is **3/43 (7%)** on 4 evaluable cases. The post-freeze
+fixes (class-file version check and nested-class linking) raise coverage to
+**16/43** on those same cases; those are tuned development results, not
+held-out evidence. A fresh v2 held-out run is planned in
+[`docs/heldout-v2-plan.md`](docs/heldout-v2-plan.md).
 
 ## Worked example
 
