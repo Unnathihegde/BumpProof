@@ -1,35 +1,35 @@
 # Held-out evaluation v2 — pre-registration
 
-Status: **pre-registered, not run.** This document fixes the analyzer version
-rule, the cases, the eligibility screening, and the metrics *before* any v2
-case is analyzed. No analyzer was run on any selected v2 case while writing
-this plan; only case metadata, image pulls, and extraction checks were used.
+Status: **pre-registered and frozen, not run.** This document fixes the
+analyzer version rule, the cases, the eligibility screening, and the metrics
+*before* any v2 case is analyzed. No analyzer was run on any selected v2 case
+while writing this plan; only case metadata, image pulls, and extraction checks
+were used.
 
 ## 1. Frozen analyzer version
 
 The frozen analyzer is the commit on `main` after **Sessions 2 and 3 merge**
 (the `v2/nested-class` and `v2/classfile-version` changes are both merged). No
-v2 held-out run may start before that merge is complete.
+v2 held-out run may start before that merge is complete. The freeze is recorded
+before any v2 case is analyzed:
 
-At freeze time, before the first v2 case is analyzed, record and commit in
-this document:
-
-- the full freeze commit SHA (`git rev-parse HEAD`);
-- `git rev-parse <freeze>:analyzer` (tree hash);
-- `git rev-parse <freeze>:analyzer/src` (tree hash);
-- blob hashes of every file under `analyzer/src/main/java/` and
-  `analyzer/src/test/java/`.
+| Freeze record | Value |
+|---|---|
+| Tag | `v2-merged` |
+| Commit | `e84d6e69f01b8a486a70ed8f93470955156e163a` |
+| `analyzer/src` tree | `8610ef99e7f755c0e709846592d46f2e69217650` |
 
 That commit is the plan's freeze record and must precede the first v2 case run.
 It may contain only the recorded hashes and other documentation, never
 analyzer changes.
 
 Freeze rule: from the start of the v2 run, no file under `analyzer/` may
-change. Documentation, notes, reports and logs may still be committed. If the
-`analyzer/src` tree at run time differs from the recorded freeze tree hash, the
-run is invalid and must be restarted on the frozen tree. Fixes made after
-seeing held-out results — including the `v2/nested-class` and class-file
-version work — are development results, not v2 held-out evidence.
+change. Documentation, notes, reports and logs may still be committed. If
+`git rev-parse HEAD:analyzer/src` differs from
+`8610ef99e7f755c0e709846592d46f2e69217650`, the run is invalid and must be
+restarted on the frozen tree. Fixes made after seeing held-out results —
+including the `v2/nested-class` and class-file version work — are development
+results, not v2 held-out evidence.
 
 ## 2. Case selection rule
 
