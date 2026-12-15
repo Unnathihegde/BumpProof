@@ -275,29 +275,46 @@ The pre-registered metrics are defined in `docs/heldout-evaluation.md:81-140`:
    count, unresolved-by-cause, schema validation, and runtime per case. No
    pass/fail threshold is set in advance (`docs/heldout-evaluation.md:136-140`).
 
-### Results (TODO placeholders)
+### Results
 
-No result numbers are reported in this README while the frozen run is in
-progress. Fill these placeholders from the completed evaluation record and the
-generated reports (`docs/heldout-evaluation.md` section 4;
-`docs/evaluation-log.md`).
+Four of the seven pre-registered cases were evaluable; the two failing primary
+cases and backup 7 failed for environment/eligibility reasons, not analyzer
+verdicts, and the pre-registered backup `5b90` filled the fourth slot
+(`docs/heldout-evaluation.md` §6).
 
 | Case (see `docs/heldout-evaluation.md` §2) | Covered / unique errors | Unresolved / (uses + unresolved) | Manual affected correct | Manual unaffected correct |
 |---|---|---|---|---|
-| Primary 1 | TODO | TODO | TODO | TODO |
-| Primary 2 | TODO | TODO | TODO | TODO |
-| Primary 3 | TODO | TODO | TODO | TODO |
-| Primary 4 | TODO | TODO | TODO | TODO |
-| Primary 5 | TODO | TODO | TODO | TODO |
-| Pooled | TODO | TODO | TODO | TODO |
+| Primary 1 (`8502e85f…`, nem) | not evaluable | not evaluable | not evaluable | not evaluable |
+| Primary 2 (`249c3b39…`, polyglot-maven) | not evaluable | not evaluable | not evaluable | not evaluable |
+| Primary 3 (`115827c6…`, dropwizard-pac4j) | 3/6 | 10/15 (66.67%) | 4/4 | 0/1 |
+| Primary 4 (`c7c9590a…`, scoverage-maven-plugin) | 0/3 | 5/9 (55.56%) | 1/1 | 3/3 |
+| Primary 5 (`8e1f0f08…`, jooq-meta-postgres-flyway) | 0/30 | 1/11 (9.09%) | — | 10/10 |
+| Backup 6 (`5b90c67e…`, LPVS) | 0/4 | 953/962 (99.06%) | — | 9/9 |
+| Backup 7 (`abe29340…`, IDS-Messaging-Services) | not evaluable | not evaluable | not evaluable | not evaluable |
+| **Pooled (4 evaluable)** | **3/43 (6.98%)** | **969/997 (97.19%)** | **5/5** | **22/23** |
 
-Additional result placeholders:
-
-- Misses and their classifications: TODO
-- Unresolved entries grouped by cause: TODO
-- Wilson 95% confidence intervals and actual sample sizes: TODO
-- Secondary descriptive metrics (API changes, runtime, schema validation, warnings): TODO
-- Any cases marked not evaluable and backup substitutions: TODO
+- Compiler-error coverage is **3/43 (6.98%)**. **34 of 40 misses** are the
+  Java 17 vs Java 11 class-file version blind spot in `8e1f` and `5b90`; the
+  other six are out-of-scope transitive-package errors in `c7c959` (3) and
+  `115827` (3, including one linking gap at `J2EHelper.java:80`). Every missed
+  error and its classification is listed in `docs/heldout-evaluation.md` §7.
+- The pooled unresolved rate is **969/997 (97.19%)**, dominated by LPVS
+  (`5b90`, 953 unresolved, mostly Lombok-generated members). Unresolved entries
+  grouped by cause are in `docs/heldout-evaluation.md` §8.
+- The manual sample contained all 28 uses (seed `20261214`). Manual verdicts
+  were judged by an AI agent using `javap` on the extracted old and new jars
+  plus the source line. There is one false negative: `115827` `U004`, a
+  nested-class type reference `javax.servlet.FilterRegistration.Dynamic` that is
+  absent from the new jar but was not linked to
+  `javax.servlet.FilterRegistration$Dynamic`. Manual precision is **27/28**
+  (96.4%, Wilson 95% CI [82.3%, 99.4%]): affected 5/5 (100%, [56.6%, 100%]) and
+  unaffected 22/23 (95.7%, [79.0%, 99.2%]). This precision figure comes with the
+  caveat that the 19 unaffected verdicts in `8e1f` (10) and `5b90` (9) would be
+  incorrect if "source-compatible" meant "compiles under Java 11".
+- Secondary descriptive metrics: 694 API changes across the four evaluated
+  cases (162, 57, 193 and 282), analyzer runtimes 87 s, 59 s, 33 s and 93 s, and
+  schema validation `ok` for all four reports
+  (`docs/heldout-evaluation.md` §§7, 9–10).
 
 ## Limitations
 

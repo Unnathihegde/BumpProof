@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Held-out evaluation metrics for the pre-registered five cases.
+"""Held-out evaluation metrics for the four evaluable cases.
 
 Subcommands
 -----------
-sample   read the five reports, print automatic metrics, and draw the
-         stratified manual sample with seed 20261214. Writes
+sample   read the four evaluable reports, print automatic metrics, and draw
+         the stratified manual sample with seed 20261214. Writes
          reports/heldout-metrics.json and reports/heldout-sample.txt.
 score    read a verdicts JSON (written by the adjudicator) and print pooled
          precision with Wilson 95% confidence intervals.
@@ -28,7 +28,7 @@ PER_STRATUM = 10
 # Evaluable set in pre-registered order. 8502 (spec 1) failed symlink
 # extraction, 249c (spec 2) had no offline Maven classpath, abe2 (backup 7)
 # has an empty spring-boot-starter jar, so the registered backup 5b90 (spec 6)
-# fills the fourth slot. See docs/heldout-results.md.
+# fills the fourth slot. See docs/heldout-evaluation.md section 6.
 CASES = [
     "115827c6675f532a4d33751d1a0c0ba394bbd304",
     "c7c9590a206d4fb77dd05b9df391d888e6181667",
