@@ -22,7 +22,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Reads old and new jedis jars and normalizes their differences. */
+/** Reads the old and new jars of the updated library and normalizes their differences. */
 public final class JarDiff {
     private JarDiff() {
     }
@@ -33,16 +33,17 @@ public final class JarDiff {
     }
 
     public static Result compare(Path oldJar, String oldVersion, Path newJar, String newVersion,
-                                 List<Path> classpath) {
+                                 List<Path> classpath, String libraryArtifact) {
         Result result = new Result();
         JarArchiveComparatorOptions options = new JarArchiveComparatorOptions();
         options.getIgnoreMissingClasses().setIgnoreAllMissingClasses(true);
 
+        String libraryPrefix = libraryArtifact + "-";
         List<String> cp = new ArrayList<>();
         for (Path p : classpath) {
             String name = p.getFileName().toString();
-            // Never let the old jedis jar satisfy references while the new side is analysed.
-            if (name.startsWith("jedis-")) {
+            // Never let the old library jar satisfy references while the new side is analysed.
+            if (name.startsWith(libraryPrefix)) {
                 continue;
             }
             cp.add(p.toAbsolutePath().toString());

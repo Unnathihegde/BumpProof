@@ -10,12 +10,14 @@ import com.github.javaparser.ast.ImportDeclaration;
 import com.github.javaparser.ast.Modifier;
 import com.github.javaparser.ast.Node;
 import com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;
+import com.github.javaparser.ast.body.ConstructorDeclaration;
 import com.github.javaparser.ast.body.MethodDeclaration;
 import com.github.javaparser.ast.expr.AnnotationExpr;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.expr.FieldAccessExpr;
 import com.github.javaparser.ast.expr.MethodCallExpr;
 import com.github.javaparser.ast.expr.ObjectCreationExpr;
+import com.github.javaparser.ast.stmt.ExplicitConstructorInvocationStmt;
 import com.github.javaparser.ast.type.ClassOrInterfaceType;
 import com.github.javaparser.resolution.MethodUsage;
 import com.github.javaparser.resolution.TypeSolver;
@@ -32,6 +34,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -39,8 +42,6 @@ import java.util.Set;
 
 /** JavaParser + symbol solver pass over the -pre main and test sources. */
 public final class SourceScan {
-    public static final String LIB_PREFIX = "redis.clients.jedis";
-
     public static final class Result {
         public final List<Use> uses = new ArrayList<>();
         public final List<Unresolved> unresolved = new ArrayList<>();
@@ -49,14 +50,17 @@ public final class SourceScan {
 
     private final TypeSolver solver;
     private final Path projectRoot;
+    private final List<String> libraryPrefixes;
     private final JavaParser parser;
     private final Set<String> useKeys = new LinkedHashSet<>();
     private final Set<String> unresolvedKeys = new LinkedHashSet<>();
     private final Result result = new Result();
 
-    public SourceScan(TypeSolver solver, Path projectRoot) {
+    public SourceScan(TypeSolver solver, Path projectRoot,
+                      Collection<String> libraryPrefixes) {
         this.solver = solver;
         this.projectRoot = projectRoot;
+        this.libraryPrefixes = new ArrayList<>(libraryPrefixes);
         ParserConfiguration config = new ParserConfiguration()
                 .setSymbolResolver(new JavaSymbolSolver(solver));
         this.parser = new JavaParser(config);
@@ -79,8 +83,7 @@ public final class SourceScan {
             return;
         }
         String[] lines = source.split("\n", -1);
-        boolean importsLibrary = source.contains("import redis.clients.jedis")
-                || source.contains("import static redis.clients.jedis");
+        boolean importsLibrary = importsLibrary(source);
 
         ParseResult<CompilationUnit> parsed;
         try {
@@ -97,7 +100,7 @@ public final class SourceScan {
 
         for (ImportDeclaration imp : cu.findAll(ImportDeclaration.class)) {
             String name = imp.getNameAsString();
-            if (name.startsWith(LIB_PREFIX)) {
+            if (inLibrary(name)) {
                 addUse(rel, imp, "import", name, name, null, null, lineText(lines, imp));
             }
         }
@@ -152,6 +155,8 @@ public final class SourceScan {
             }
         }
 
+        addSuperConstructorUses(rel, cu, lines, importsLibrary);
+
         for (FieldAccessExpr access : cu.findAll(FieldAccessExpr.class)) {
             try {
                 ResolvedValueDeclaration v = access.resolve();
@@ -183,6 +188,123 @@ public final class SourceScan {
 
         addOverrideUses(rel, cu, lines, importsLibrary);
         addInheritedImplementations(rel, cu, lines);
+    }
+
+    /**
+     * An explicit or implicit {@code super(...)} call is a constructor call on the
+     * direct parent, not on the caller's class. Constructors are not inherited.
+     */
+    private void addSuperConstructorUses(String rel, CompilationUnit cu, String[] lines,
+                                         boolean importsLibrary) {
+        for (ExplicitConstructorInvocationStmt inv
+                : cu.findAll(ExplicitConstructorInvocationStmt.class)) {
+            if (inv.isThis()) {
+                continue;
+            }
+            try {
+                ResolvedConstructorDeclaration ctor = inv.resolve();
+                String owner = ctor.declaringType().getQualifiedName();
+                if (!inLibrary(owner)) {
+                    continue;
+                }
+                String symbol = Canon.signature(owner, "<init>", paramTypes(ctor));
+                addUse(rel, inv, "constructor_call", symbol, owner, null, null,
+                        lineText(lines, inv));
+            } catch (Throwable e) {
+                addUnresolved(rel, inv, "constructor_call", lineText(lines, inv), e,
+                        importsLibrary);
+            }
+        }
+
+        for (ClassOrInterfaceDeclaration decl : cu.findAll(ClassOrInterfaceDeclaration.class)) {
+            if (decl.isInterface() || decl.getExtendedTypes().isEmpty()) {
+                continue;
+            }
+            ClassOrInterfaceType parentType = decl.getExtendedTypes().get(0);
+            String parent;
+            try {
+                ResolvedType rt = parentType.resolve();
+                if (!rt.isReferenceType()) {
+                    continue;
+                }
+                parent = rt.asReferenceType().getQualifiedName();
+                if (!inLibrary(parent)) {
+                    continue;
+                }
+            } catch (Throwable e) {
+                addUnresolved(rel, parentType, "constructor_call",
+                        lineText(lines, parentType), e, importsLibrary);
+                continue;
+            }
+            for (ConstructorDeclaration ctor : decl.getConstructors()) {
+                if (startsWithConstructorInvocation(ctor)) {
+                    continue;
+                }
+                addImplicitSuperUse(rel, ctor, parent, lines, importsLibrary);
+            }
+            // No declared constructor means the compiler inserts a default one,
+            // whose first action is an implicit super().
+            if (decl.getConstructors().isEmpty()) {
+                addImplicitSuperUse(rel, decl, parent, lines, importsLibrary);
+            }
+        }
+    }
+
+    /**
+     * Resolve the constructor that an implicit super() selects. A zero-argument
+     * constructor wins; otherwise a single variadic parameter is applicable to
+     * zero arguments. Constructors live under their erased/array signature.
+     * More than one applicable variadic constructor is ambiguous: do not pick
+     * the first one, record the call as unresolved instead.
+     */
+    private void addImplicitSuperUse(String rel, Node anchor, String parent, String[] lines,
+                                     boolean importsLibrary) {
+        String code = lineText(lines, anchor);
+        try {
+            ResolvedReferenceTypeDeclaration decl = solver.solveType(parent);
+            ResolvedConstructorDeclaration ctor = implicitSuperConstructor(decl);
+            if (ctor == null) {
+                throw new IllegalStateException(
+                        "no zero-argument or variadic constructor on " + parent);
+            }
+            String symbol = Canon.signature(parent, "<init>", paramTypes(ctor));
+            addUse(rel, anchor, "constructor_call", symbol, parent, null, null, code);
+        } catch (Throwable e) {
+            addUnresolved(rel, anchor, "constructor_call", code, e, importsLibrary);
+        }
+    }
+
+    private static ResolvedConstructorDeclaration implicitSuperConstructor(
+            ResolvedReferenceTypeDeclaration decl) {
+        for (ResolvedConstructorDeclaration ctor : decl.getConstructors()) {
+            if (ctor.getNumberOfParams() == 0) {
+                return ctor;
+            }
+        }
+        List<ResolvedConstructorDeclaration> varargs = new ArrayList<>();
+        for (ResolvedConstructorDeclaration ctor : decl.getConstructors()) {
+            if (ctor.getNumberOfParams() == 1 && ctor.getParam(0).isVariadic()) {
+                varargs.add(ctor);
+            }
+        }
+        if (varargs.size() == 1) {
+            return varargs.get(0);
+        }
+        if (varargs.size() > 1) {
+            List<String> signatures = new ArrayList<>();
+            for (ResolvedConstructorDeclaration ctor : varargs) {
+                signatures.add(Canon.type(ctor.getParam(0).getType().describe()));
+            }
+            throw new IllegalStateException("ambiguous implicit super(): "
+                    + varargs.size() + " applicable varargs constructors on "
+                    + decl.getQualifiedName() + " (" + String.join(", ", signatures) + ")");
+        }
+        return null;
+    }
+
+    private static boolean startsWithConstructorInvocation(ConstructorDeclaration ctor) {
+        return !ctor.getBody().getStatements().isEmpty()
+                && ctor.getBody().getStatement(0) instanceof ExplicitConstructorInvocationStmt;
     }
 
     /** A method annotated @Override whose matching declaration lives in the old library. */
@@ -386,13 +508,26 @@ public final class SourceScan {
         result.unresolved.add(u);
     }
 
-    private static boolean mentionsLibrary(String code) {
+    private boolean importsLibrary(String source) {
+        for (String prefix : libraryPrefixes) {
+            if (source.contains("import " + prefix + ".")
+                    || source.contains("import static " + prefix + ".")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean mentionsLibrary(String code) {
         if (code == null) {
             return false;
         }
-        String lower = code.toLowerCase();
-        return lower.contains("jedis") || code.contains("Client") || code.contains("Pipeline")
-                || code.contains("Transaction");
+        for (String prefix : libraryPrefixes) {
+            if (code.contains(prefix)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean insideImport(Node node) {
@@ -455,7 +590,20 @@ public final class SourceScan {
         return out;
     }
 
-    public static boolean inLibrary(String fqn) {
-        return fqn != null && fqn.startsWith(LIB_PREFIX);
+    /** True when the FQN belongs to one of the packages found in the library jars. */
+    private boolean inLibrary(String fqn) {
+        if (fqn == null) {
+            return false;
+        }
+        for (String prefix : libraryPrefixes) {
+            if (fqn.equals(prefix)) {
+                return true;
+            }
+            if (fqn.startsWith(prefix) && fqn.length() > prefix.length()
+                    && fqn.charAt(prefix.length()) == '.') {
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -104,7 +104,7 @@ public final class CompilerCrosscheck {
             }
             return "uses exist at this line but none is marked affected: " + String.join("; ", ids);
         }
-        return "no jedis-resolved use was found at this line";
+        return "no library-resolved use was found at this line";
     }
 
     private static String relativize(String path, String containerRoot) {

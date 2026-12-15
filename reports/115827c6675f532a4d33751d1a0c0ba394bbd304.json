@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "case": {
+    "sha": "115827c6675f532a4d33751d1a0c0ba394bbd304",
+    "path": "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\data\\benchmark\\115827c6675f532a4d33751d1a0c0ba394bbd304.json",
+    "project": "dropwizard-pac4j",
+    "org": "pac4j",
+    "url": "https://github.com/pac4j/dropwizard-pac4j/pull/292",
+    "library": "jakarta.servlet:jakarta.servlet-api",
+    "group": "jakarta.servlet",
+    "artifact": "jakarta.servlet-api",
+    "old_version": "4.0.4",
+    "new_version": "6.0.0",
+    "update_type": "major",
+    "java": "11",
+    "expected_category": "COMPILATION_FAILURE",
+    "pre_command": "docker run ghcr.io/chains-project/breaking-updates:115827c6675f532a4d33751d1a0c0ba394bbd304-pre",
+    "breaking_command": "docker run ghcr.io/chains-project/breaking-updates:115827c6675f532a4d33751d1a0c0ba394bbd304-breaking"
+  },
+  "network_policy": {
+    "pre": "none",
+    "breaking": "none"
+  },
+  "images": {
+    "pre": {
+      "image": "ghcr.io/chains-project/breaking-updates:115827c6675f532a4d33751d1a0c0ba394bbd304-pre",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/dropwizard-pac4j"
+      }
+    },
+    "breaking": {
+      "image": "ghcr.io/chains-project/breaking-updates:115827c6675f532a4d33751d1a0c0ba394bbd304-breaking",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/dropwizard-pac4j"
+      }
+    }
+  },
+  "runs": {
+    "pre": {
+      "ran": true,
+      "kind": "pre",
+      "container": "bumpproof-115827c6675f-pre-b89ec2",
+      "image": "ghcr.io/chains-project/breaking-updates:115827c6675f532a4d33751d1a0c0ba394bbd304-pre",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-115827c6675f-pre-b89ec2",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:115827c6675f532a4d33751d1a0c0ba394bbd304-pre"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 32.9,
+      "log": "logs\\115827c6675f532a4d33751d1a0c0ba394bbd304-pre.log",
+      "stderr_log": "logs\\115827c6675f532a4d33751d1a0c0ba394bbd304-pre.stderr.log",
+      "build": "SUCCESS",
+      "compiler_error_count": 0,
+      "compiler_error_count_unique": 0,
+      "compiler_error_duplicates": 0,
+      "first_compiler_error": null,
+      "first_error_block": null,
+      "raw_window": null,
+      "reason": "enforcer",
+      "sandbox_network": false
+    },
+    "breaking": {
+      "ran": true,
+      "kind": "breaking",
+      "container": "bumpproof-115827c6675f-breaking-440ca2",
+      "image": "ghcr.io/chains-project/breaking-updates:115827c6675f532a4d33751d1a0c0ba394bbd304-breaking",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-115827c6675f-breaking-440ca2",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:115827c6675f532a4d33751d1a0c0ba394bbd304-breaking"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 13.0,
+      "log": "logs\\115827c6675f532a4d33751d1a0c0ba394bbd304-breaking.log",
+      "stderr_log": "logs\\115827c6675f532a4d33751d1a0c0ba394bbd304-breaking.stderr.log",
+      "build": "FAILURE",
+      "compiler_error_count": 12,
+      "compiler_error_count_unique": 6,
+      "compiler_error_duplicates": 6,
+      "first_compiler_error": "[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[5,21] package javax.servlet does not exist",
+      "first_error_block": "[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[5,21] package javax.servlet does not exist",
+      "raw_window": "[INFO] skip non existing resourceDirectory /dropwizard-pac4j/src/main/resources\n[INFO]\n[INFO] --- compiler:3.10.1:compile (default-compile) @ dropwizard-pac4j ---\n[INFO] Changes detected - recompiling the module!\n[INFO] Compiling 7 source files to /dropwizard-pac4j/target/classes\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[5,21] package javax.servlet does not exist\n[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[6,21] package javax.servlet does not exist\n[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[37,15] cannot access javax.servlet.Filter\n  class file for javax.servlet.Filter not found\n[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[76,33] package FilterRegistration does not exist\n[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[77,28] no suitable method found for addFilter(java.lang.String,org.pac4j.jee.filter.AbstractConfigFilter)\n    method io.dropwizard.jetty.setup.ServletEnvironment.addFilter(java.lang.String,javax.servlet.Filter) is not applicable\n      (argument mismatch; org.pac4j.jee.filter.AbstractConfigFilter cannot be converted to javax.servlet.Filter)\n    method io.dropwizard.jetty.setup.ServletEnvironment.addFilter(java.lang.String,java.lang.Class<? extends javax.servlet.Filter>) is not applicable\n      (argument mismatch; org.pac4j.jee.filter.AbstractConfigFilter cannot be converted to java.lang.Class<? extends javax.servlet.Filter>)\n    method io.dropwizard.jetty.setup.ServletEnvironment.addFilter(java.lang.String,org.eclipse.jetty.servlet.FilterHolder) is not applicable\n      (argument mismatch; org.pac4j.jee.filter.AbstractConfigFilter cannot be converted to org.eclipse.jetty.servlet.FilterHolder)",
+      "reason": null,
+      "sandbox_network": false
+    }
+  },
+  "classification": "REPRODUCED_COMPILE_FAILURE",
+  "reason": null,
+  "contradicts_benchmark": false,
+  "breaking": {
+    "ran": true,
+    "kind": "breaking",
+    "container": "bumpproof-115827c6675f-breaking-440ca2",
+    "image": "ghcr.io/chains-project/breaking-updates:115827c6675f532a4d33751d1a0c0ba394bbd304-breaking",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "bumpproof-115827c6675f-breaking-440ca2",
+      "--network",
+      "none",
+      "--platform",
+      "linux/amd64",
+      "ghcr.io/chains-project/breaking-updates:115827c6675f532a4d33751d1a0c0ba394bbd304-breaking"
+    ],
+    "network": "none",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_s": 13.0,
+    "log": "logs\\115827c6675f532a4d33751d1a0c0ba394bbd304-breaking.log",
+    "stderr_log": "logs\\115827c6675f532a4d33751d1a0c0ba394bbd304-breaking.stderr.log",
+    "build": "FAILURE",
+    "compiler_error_count": 12,
+    "compiler_error_count_unique": 6,
+    "compiler_error_duplicates": 6,
+    "first_compiler_error": "[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[5,21] package javax.servlet does not exist",
+    "first_error_block": "[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[5,21] package javax.servlet does not exist",
+    "raw_window": "[INFO] skip non existing resourceDirectory /dropwizard-pac4j/src/main/resources\n[INFO]\n[INFO] --- compiler:3.10.1:compile (default-compile) @ dropwizard-pac4j ---\n[INFO] Changes detected - recompiling the module!\n[INFO] Compiling 7 source files to /dropwizard-pac4j/target/classes\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[5,21] package javax.servlet does not exist\n[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[6,21] package javax.servlet does not exist\n[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[37,15] cannot access javax.servlet.Filter\n  class file for javax.servlet.Filter not found\n[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[76,33] package FilterRegistration does not exist\n[ERROR] /dropwizard-pac4j/src/main/java/org/pac4j/dropwizard/J2EHelper.java:[77,28] no suitable method found for addFilter(java.lang.String,org.pac4j.jee.filter.AbstractConfigFilter)\n    method io.dropwizard.jetty.setup.ServletEnvironment.addFilter(java.lang.String,javax.servlet.Filter) is not applicable\n      (argument mismatch; org.pac4j.jee.filter.AbstractConfigFilter cannot be converted to javax.servlet.Filter)\n    method io.dropwizard.jetty.setup.ServletEnvironment.addFilter(java.lang.String,java.lang.Class<? extends javax.servlet.Filter>) is not applicable\n      (argument mismatch; org.pac4j.jee.filter.AbstractConfigFilter cannot be converted to java.lang.Class<? extends javax.servlet.Filter>)\n    method io.dropwizard.jetty.setup.ServletEnvironment.addFilter(java.lang.String,org.eclipse.jetty.servlet.FilterHolder) is not applicable\n      (argument mismatch; org.pac4j.jee.filter.AbstractConfigFilter cannot be converted to org.eclipse.jetty.servlet.FilterHolder)",
+    "reason": null,
+    "sandbox_network": false
+  }
+}

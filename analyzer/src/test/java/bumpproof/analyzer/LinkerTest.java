@@ -19,6 +19,8 @@ class LinkerTest {
     private static final String CLIENT = "redis.clients.jedis.Client";
     private static final String JEDIS = "redis.clients.jedis.Jedis";
     private static final String BINARY = "redis.clients.jedis.BinaryJedis";
+    private static final String JEDIS_POOL = "redis.clients.jedis.JedisPool";
+    private static final String POOL = "redis.clients.jedis.util.Pool";
 
     @Test
     void removedClassMarksTypeUseAffected() {
@@ -149,6 +151,29 @@ class LinkerTest {
                 "com.example.ProjectTransaction", "java.util.List");
         linker.link(list(u));
         assertEquals("unaffected", u.status);
+    }
+
+    @Test
+    void constructorCallIsNotJudgedAgainstSuperclassConstructor() {
+        Probe probe = new Probe();
+        probe.subtypes.add(JEDIS_POOL + "|" + POOL);
+        Linker linker = new Linker(
+                List.of(change("C012", "constructor_removed", POOL + "#<init>()", null)),
+                probe, probe);
+        Use u = use("constructor_call", JEDIS_POOL + "#<init>()", JEDIS_POOL, null, null);
+        linker.link(list(u));
+        assertEquals("unaffected", u.status);
+        assertTrue(u.changes.isEmpty());
+    }
+
+    @Test
+    void removedConstructorOnConstructedClassIsAffected() {
+        Linker linker = linker(change("C013", "constructor_removed",
+                JEDIS_POOL + "#<init>()", null));
+        Use u = use("constructor_call", JEDIS_POOL + "#<init>()", JEDIS_POOL, null, null);
+        linker.link(list(u));
+        assertEquals("affected", u.status);
+        assertEquals(List.of("C013"), u.changes);
     }
 
     @Test

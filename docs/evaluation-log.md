@@ -1,0 +1,235 @@
+# Evaluation log
+
+This log records what the analyzer actually scored on each case, and whether that
+case was seen while the linking rules were being developed. The distinction
+matters: a case used to tune the rules cannot later be cited as independent
+evidence that the rules generalize.
+
+The linking rules in `analyzer/src/main/java/bumpproof/analyzer/Linker.java`
+were frozen after the `ea03` work. They were not changed for the `0e8625` run.
+One later, post-result correction to constructor linking is recorded under
+"Fixes made after seeing results" below.
+
+## First runs
+
+| Case | Project / library | Compiler errors | Covered | Misses | Independent? |
+|---|---|---:|---:|---:|---|
+| `0e8625f492854a78c0e1ceff67b2abd7e081d42b` | jadler / `org.eclipse.jetty:jetty-server` 8.1.11.v20130520 → 11.0.10 | 8 | 6 | 2 | **Yes** — first analyzer run on this case, no rule tuning |
+| `ea03f6488449fcfe8cd0a678b4c64891e1427a32` | JRedisGraph / `redis.clients:jedis` 3.9.0 → 4.3.2 | 79 | 79 | 0 | **No** — rules and expectations were tuned against this case |
+
+### `0e8625` — unseen case
+
+Command: `python scripts/analyze.py 0e8625f49285 --rebuild`
+
+Report: `reports/0e8625f492854a78c0e1ceff67b2abd7e081d42b-analysis.json`
+
+- 1,142 API changes.
+- 20 uses: 7 affected, 13 unaffected.
+- 95 unresolved symbols, all retained in the report.
+- 8 unique compiler errors from `logs/0e8625f492854a78c0e1ceff67b2abd7e081d42b-breaking.log`.
+- 6 covered; 2 errors had no affected use on their line:
+  - `JadlerHandler.java:25` — `AbstractHandler` survives, but its `handle` method
+    became abstract with a changed servlet type. No frozen rule links a new
+    abstract method on a surviving superclass to the subclass declaration.
+  - `JadlerHandler.java:39` — the `@Override` resolves to the project's own
+    method only, so no library-declared super-method is emitted as an `override`
+    use.
+
+**6/8 is the only independent error-coverage result recorded so far.**
+
+### `ea03` — tuned case
+
+Report: `reports/ea03f6488449fcfe8cd0a678b4c64891e1427a32-analysis.json`
+
+- 2,949 API changes.
+- 299 uses: 95 affected, 204 unaffected.
+- 4 unresolved symbols.
+- 79 unique compiler errors, 79 covered, 0 missed.
+
+`79/79` is **not** independent: the rules (including receiver-type-removed and
+inherited-implementation handling) and the expectation file were developed
+against this case's compiler errors. It shows the rules fit the tuning set; it
+does not show they generalize.
+
+A rerun on the generalized extraction/scope code produced the same analysis:
+same 2,949 changes, 299 uses, 95 affected, 204 unaffected, 4 unresolved, and
+79/79 errors covered, with every use record identical. Only provenance changed
+(`pre/source` project root, `mainDirs`/`testDirs`, and `jedisJar` →
+`libraryJar`).
+
+## Fixes made after seeing results
+
+### `ea03`: `new JedisPool()` was a constructor false positive
+
+The first `ea03` report marked `InstantiationTest.java:33` (`new JedisPool()`)
+affected. `javap` shows `JedisPool()` still exists in jedis 4.3.2. The linker
+only matched it to the removed `redis.clients.jedis.util.Pool#<init>()` through
+the old subtype relation. Constructors are not inherited, so that match was
+invalid.
+
+Fix: a `constructor_call` is now matched only against a removed constructor
+declared on the class being constructed. The scanner also emits explicit and
+implicit `super(...)` calls as `constructor_call` uses against the direct
+parent, so a removed parent constructor is still reported while a removed
+grandparent constructor is not attributed to the child.
+
+This was found and fixed **after** the first `ea03` and `0e8625` results, so
+`ea03` remains a tuned case, not independent evidence.
+
+| Case | Uses | Affected | Unaffected | Compiler errors covered |
+|---|---:|---:|---:|---:|
+| `ea03` before | 299 | 95 | 204 | 79/79 |
+| `ea03` after | 304 | 96 | 208 | 79/79 |
+| `0e8625` before | 20 | 7 | 13 | 6/8 |
+| `0e8625` after | 21 | 7 | 14 | 6/8 |
+
+Concrete changes:
+
+- `ea03`, `InstantiationTest.java:33` (`new JedisPool()`): affected ->
+  unaffected; the removed `Pool#<init>()` no longer matches.
+- `ea03`, five new `constructor_call` uses from super calls:
+  - `RedisGraphPipeline.java:26` (implicit `Pipeline()`) -> affected,
+    `Pipeline#<init>()`.
+  - `RedisGraphTransaction.java:28` (`super(client)`) -> affected,
+    `Transaction#<init>(Client)`.
+  - `JRedisGraphException.java:13`, `:17`, `:21` -> unaffected, the
+    `JedisDataException` constructors still exist.
+- `0e8625`, one new `constructor_call` use:
+  `JadlerHandler.java:33` (implicit `AbstractHandler()`) -> unaffected.
+  Affected and covered counts did not change.
+
+### Follow-up: varargs implicit super and unresolved parents
+
+Two further issues were raised after reviewing that fix, both fixed after seeing
+the results:
+
+- An implicit `super()` on a parent whose only applicable constructor is
+  variadic is now recorded with the constructor the compiler actually selects,
+  e.g. `Parent(String...)` -> `Parent#<init>(String[])`, not `Parent#<init>()`.
+- If the direct parent type of an implicit `super()` cannot be resolved, the
+  scanner now records an unresolved `constructor_call` instead of silently
+  skipping the class. A parent that resolves successfully but is outside the
+  library is still skipped as before.
+
+Rerunning both cases produced no analysis changes:
+
+| Case | Uses | Affected | Unaffected | Unresolved symbols | Compiler errors covered |
+|---|---:|---:|---:|---:|---:|
+| `ea03` | 304 | 96 | 208 | 4 | 79/79 |
+| `0e8625` | 21 | 7 | 14 | 95 | 6/8 |
+
+The reports were regenerated, but every use, status, unresolved symbol and
+compiler-crosscheck result is identical to the previous run.
+
+A removed constructor is still treated as a signature-level match: the analyzer
+does not simulate overload resolution to decide whether a different constructor
+could accept the same call. That is the same limitation as method calls, so
+"affected" means the exact old signature is gone or unreachable, not that javac
+will certainly reject the line.
+
+### Follow-up: ambiguous varargs implicit super
+
+An implicit `super()` with no zero-argument constructor and more than one
+applicable variadic parent constructor used to take the first match (whichever
+constructor the solver returned first). It now records an unresolved
+`constructor_call` with an `ambiguous implicit super()` reason instead of
+choosing one.
+
+Regression test: `Parent(Object...)` and `Parent(String...)`, with
+`class Child extends Parent {}`. Before the fix the scan produced a
+`Parent#<init>(Object[])` use; now it produces no constructor use and one
+unresolved entry.
+
+Rerunning both cases produced no analysis changes:
+
+| Case | Uses | Affected | Unaffected | Unresolved symbols | Compiler errors covered |
+|---|---:|---:|---:|---:|---:|
+| `ea03` | 304 | 96 | 208 | 4 | 79/79 |
+| `0e8625` | 21 | 7 | 14 | 95 | 6/8 |
+
+The regenerated reports contain the same uses, statuses, unresolved symbols and
+compiler-crosscheck results as the run before this fix.
+
+### Follow-up: resolve JDK `com.sun.net.httpserver` in the scan (Group A)
+
+The 76 `jadler-jdk` unresolved entries were caused by the default
+`ReflectionTypeSolver`, which is JRE-only and accepts only `java.` / `javax.`
+names. The fix adds a package-narrow solver for the JDK's
+`com.sun.net.httpserver` package. It deliberately does **not** use
+`ReflectionTypeSolver(false)`: a non-JDK class that exists only on the
+analyzer's own classpath must stay unresolved. That is guarded by
+`analyzerClasspathTypesStayUnresolved`; `jdkHttpServerTypesResolve` failed
+before the fix and passes after it.
+
+Reruns:
+
+| Case | Uses | Affected | Unaffected | Unresolved | Compiler errors covered |
+|---|---:|---:|---:|---:|---:|
+| `ea03` | 304 | 96 | 208 | 4 | 79/79 |
+| `0e8625` before | 21 | 7 | 14 | 95 | 6/8 |
+| `0e8625` after | 21 | 7 | 14 | 19 | 6/8 |
+
+`ea03` did not change at all. In `0e8625`:
+
+- 76 Group A unresolved entries disappeared.
+- No use was added or removed, and no verdict changed. Affected stays 7 and
+  unaffected stays 14.
+- The remaining 19 unresolved entries are exactly the three other groups:
+  3 fully-qualified-name failures, 8 Hamcrest generic-equivalence failures,
+  and 8 fluent-chain failures. None mentions Jetty.
+- The 8 generic-equivalence entries remain at the same lines and kinds, but
+  their exception text changed from an `Iterable`-first list to an
+  `Object`-first list. This is a message/order change in the same JavaParser
+  failure, not a new unresolved node.
+- Coverage is unchanged at 6/8. The two misses are the Jetty
+  override/class-level gaps, not resolver gaps.
+
+Known limitations, deliberately not fixed: Groups B, C and D above, and the
+two coverage misses at `JadlerHandler.java:25` and `:39`.
+
+## Frozen version for held-out evaluation
+
+The analyzer is frozen at commit
+**`5609f820ff12e32b07eecd98cf58dcc104e71a95`** (`5609f82`). The
+`analyzer/src` tree at that commit is
+`f9ec4b2d29cd8477baef689ad412ee67ff082bd5`. The case list, selection rule and
+metrics were fixed before any held-out run in
+[`docs/heldout-evaluation.md`](heldout-evaluation.md); nothing under
+`analyzer/` changes once that run starts.
+
+### Held-out run result (2026-12-15)
+
+Four of the seven pre-registered cases were evaluable; three failed for
+environment/eligibility reasons (symlink privilege, offline Maven classpath,
+empty `spring-boot-starter` jar), and the pre-registered backup `5b90` filled
+the fourth slot. Frozen tree unchanged before/after.
+
+| Case | Project | Uses | Affected | Unaffected | Unresolved | Errors covered |
+|---|---|---:|---:|---:|---:|---:|
+| `115827c6` | dropwizard-pac4j | 5 | 4 | 1 | 10 | 3/6 |
+| `c7c9590a` | scoverage-maven-plugin | 4 | 1 | 3 | 5 | 0/3 |
+| `8e1f0f08` | jooq-meta-postgres-flyway | 10 | 0 | 10 | 1 | 0/30 |
+| `5b90c67e` | LPVS | 9 | 0 | 9 | 953 | 0/4 |
+| **Pooled** | | **28** | **5** | **23** | **969** | **3/43 (7.0%)** |
+
+Manual verdict sample (seed `20261214`; all 28 uses fell in the strata):
+affected 5/5 correct, unaffected 22/23 correct (one confirmed false negative:
+`115827` `U004`, `javax.servlet.FilterRegistration.Dynamic` marked unaffected
+although the new jar has only `jakarta.servlet.FilterRegistration$Dynamic`).
+The 34 misses in `8e1f` and `5b90` are Java 17 class-file version failures;
+3 misses in `c7c959` are an out-of-scope transitive doxia package; 3 misses in
+`115827` are indirect/overload/enum-reference gaps. Details, every missed line,
+unresolved breakdown and Wilson intervals are in
+[`docs/heldout-evaluation.md`](heldout-evaluation.md). No analyzer changes were
+made in response to this run.
+
+## Caveats
+
+- Error coverage measures recall against the compiler, not precision. The 14
+  `ea03` affected uses with no compiler error on their line were audited
+  separately: 11 have a surviving member or constructor in the new hierarchy
+  and look like false positives, while 3 (`U093`, `U094`, `U138`) are genuinely
+  broken by removed types/members.
+- Unresolved symbols are never dropped. After the Group A fix, `0e8625` has 19:
+  3 fully-qualified-name failures, 8 Hamcrest generic-equivalence failures, and
+  8 fluent-chain failures. None can hide a Jetty use.

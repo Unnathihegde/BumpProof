@@ -28,6 +28,41 @@ class TestClasspathParsing(unittest.TestCase):
              "/root/.m2/repository/b/b/2/b-2.jar"],
         )
 
+    def test_debug_path_lists_are_parsed_across_modules(self):
+        log = (
+            "[DEBUG]   (f) compilePath = [/proj/a/target/classes, "
+            "/root/.m2/repository/a/a/1/a-1.jar]\n"
+            "[DEBUG]   (f) testPath = [/proj/a/target/test-classes, "
+            "/root/.m2/repository/a/a/1/a-1.jar, "
+            "/root/.m2/repository/b/b/2/b-2.jar]\n"
+        )
+        self.assertEqual(
+            analyze.parse_debug_classpath(log),
+            ["/root/.m2/repository/a/a/1/a-1.jar",
+             "/root/.m2/repository/b/b/2/b-2.jar"],
+        )
+
+    def test_source_roots_finds_each_module_and_skips_target(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for rel in ("a/src/main/java", "b/src/main/java",
+                        "b/target/generated/src/main/java"):
+                (root / rel).mkdir(parents=True)
+            self.assertEqual(
+                [p.relative_to(root).as_posix() for p in analyze.source_roots(root, "main")],
+                ["a/src/main/java", "b/src/main/java"],
+            )
+
+    def test_jar_packages_are_derived_from_class_entries(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "lib.jar"
+            with zipfile.ZipFile(p, "w") as jar:
+                jar.writestr("module-info.class", b"")
+                jar.writestr("META-INF/versions/9/a/b/C.class", b"")
+                jar.writestr("a/b/C.class", b"")
+                jar.writestr("a/b/c/D.class", b"")
+            self.assertEqual(analyze.jar_packages(p), ["a.b", "a.b.c"])
+
     def test_cp_file_is_split_on_colon(self):
         self.assertEqual(
             analyze.parse_cp_file("/x/a.jar:/y/b.jar:/x/a.jar"),

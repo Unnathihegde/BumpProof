@@ -15,6 +15,7 @@ public final class Manifest {
     public CaseInfo caseInfo;
 
     public String projectRootContainer;
+    public List<String> libraryPackages = new ArrayList<>();
     public Source source = new Source();
     public Jars jars = new Jars();
     public Classpath classpath = new Classpath();
@@ -37,6 +38,8 @@ public final class Manifest {
         public String root;
         public String mainDir;
         public String testDir;
+        public List<String> mainDirs = new ArrayList<>();
+        public List<String> testDirs = new ArrayList<>();
         public int mainFiles;
         public int testFiles;
         public List<String> pruned = new ArrayList<>();
@@ -66,7 +69,7 @@ public final class Manifest {
     public static final class Classpath {
         public String method;
         public String log;
-        public String jedisJar;
+        public String libraryJar;
         public int exitCode;
         public List<String> jars = new ArrayList<>();
         public List<String> containerJars = new ArrayList<>();

@@ -1,0 +1,800 @@
+{
+  "schemaVersion" : "1.0.0",
+  "generatedAt" : "2026-12-15T11:57:00.985205300Z",
+  "inputs" : {
+    "images" : {
+      "pre" : {
+        "ref" : "ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-pre",
+        "digest" : "ghcr.io/chains-project/breaking-updates@sha256:b00319943fc69684209a4edc5096491c47ee793a4bc35c1cfb06b87d21d60da9",
+        "id" : "sha256:b00319943fc69684209a4edc5096491c47ee793a4bc35c1cfb06b87d21d60da9",
+        "container" : "bp-extract-c7c9590a206d-pre-630886"
+      },
+      "breaking" : {
+        "ref" : "ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-breaking",
+        "digest" : "ghcr.io/chains-project/breaking-updates@sha256:86e404f8e615a96d48b623dd719cf4e3f35752bc2f746f858162c52153b0c30f",
+        "id" : "sha256:86e404f8e615a96d48b623dd719cf4e3f35752bc2f746f858162c52153b0c30f",
+        "container" : "bp-extract-c7c9590a206d-brk-7697e0"
+      }
+    },
+    "source" : {
+      "root" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\pre\\source",
+      "mainDir" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\pre\\source\\src\\main\\java",
+      "testDir" : "",
+      "mainDirs" : [ "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\pre\\source\\src\\main\\java" ],
+      "testDirs" : [ ],
+      "mainFiles" : 12,
+      "testFiles" : 0,
+      "pruned" : [ "target/" ],
+      "prePomSha256" : "ffc829c87d002a3e279f8edaadd8f87f3e31e75dcaf5f4b5306b2b1b6d6b9602",
+      "breakingPomSha256" : "63b8fbd1987f299ec4aab9147d9141b22df0947cefc231503c50c8bccdc4929c",
+      "pomChanged" : true
+    },
+    "jars" : {
+      "old" : {
+        "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-site-renderer\\1.0\\doxia-site-renderer-1.0.jar",
+        "sha256" : "590288e8f5bd89ec0500a299879f004c200f9296b21cfaebb770c387429cabde",
+        "version" : "1.0",
+        "bytes" : 46517,
+        "classMajor" : 48
+      },
+      "new" : {
+        "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\libs\\new.jar",
+        "sha256" : "f279a087910d3e0728daad9114da8f3211cfb49b5e8457d05ee9ee5f04284527",
+        "version" : "1.11.1",
+        "bytes" : 65181,
+        "classMajor" : 51
+      }
+    },
+    "tools" : {
+      "analyzerVersion" : "0.1.0",
+      "javaVersion" : "25.0.2",
+      "japicmp" : "0.23.1",
+      "javaparser" : "3.26.4",
+      "japicmpMode" : "library"
+    },
+    "classpath" : {
+      "method" : "mvn -o -B -X test-compile",
+      "log" : "work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\classpath.log",
+      "libraryJar" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-site-renderer\\1.0\\doxia-site-renderer-1.0.jar",
+      "exitCode" : 0,
+      "jars" : [ "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\scoverage\\scalac-scoverage-reporter_2.13\\2.0.7\\scalac-scoverage-reporter_2.13-2.0.7.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\scala-lang\\scala-library\\2.13.10\\scala-library-2.13.10.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\scoverage\\scalac-scoverage-domain_2.13\\2.0.7\\scalac-scoverage-domain_2.13-2.0.7.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\scoverage\\scalac-scoverage-serializer_2.13\\2.0.7\\scalac-scoverage-serializer_2.13-2.0.7.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\scala-lang\\modules\\scala-xml_2.13\\2.1.0\\scala-xml_2.13-2.1.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\codehaus\\plexus\\plexus-utils\\3.5.0\\plexus-utils-3.5.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-artifact\\2.2.1\\maven-artifact-2.2.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-plugin-api\\2.2.1\\maven-plugin-api-2.2.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\plugin-tools\\maven-plugin-annotations\\3.6.0\\maven-plugin-annotations-3.6.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-project\\2.2.1\\maven-project-2.2.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-settings\\2.2.1\\maven-settings-2.2.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-profile\\2.2.1\\maven-profile-2.2.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-model\\2.2.1\\maven-model-2.2.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-artifact-manager\\2.2.1\\maven-artifact-manager-2.2.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-repository-metadata\\2.2.1\\maven-repository-metadata-2.2.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\wagon\\wagon-provider-api\\1.0-beta-6\\wagon-provider-api-1.0-beta-6.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\backport-util-concurrent\\backport-util-concurrent\\3.1\\backport-util-concurrent-3.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-plugin-registry\\2.2.1\\maven-plugin-registry-2.2.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\codehaus\\plexus\\plexus-interpolation\\1.11\\plexus-interpolation-1.11.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\codehaus\\plexus\\plexus-container-default\\1.0-alpha-9-stable-1\\plexus-container-default-1.0-alpha-9-stable-1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\junit\\junit\\3.8.1\\junit-3.8.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\classworlds\\classworlds\\1.1-alpha-2\\classworlds-1.1-alpha-2.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\reporting\\maven-reporting-api\\3.1.0\\maven-reporting-api-3.1.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-sink-api\\1.11.1\\doxia-sink-api-1.11.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-logging-api\\1.11.1\\doxia-logging-api-1.11.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-site-renderer\\1.0\\doxia-site-renderer-1.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-core\\1.0\\doxia-core-1.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\codehaus\\plexus\\plexus-i18n\\1.0-beta-7\\plexus-i18n-1.0-beta-7.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\codehaus\\plexus\\plexus-velocity\\1.1.7\\plexus-velocity-1.1.7.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\velocity\\velocity\\1.5\\velocity-1.5.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\commons-lang\\commons-lang\\2.1\\commons-lang-2.1.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\oro\\oro\\2.0.8\\oro-2.0.8.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-decoration-model\\1.0\\doxia-decoration-model-1.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\commons-collections\\commons-collections\\3.2\\commons-collections-3.2.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-module-apt\\1.0\\doxia-module-apt-1.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-module-fml\\1.0\\doxia-module-fml-1.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-module-xdoc\\1.0\\doxia-module-xdoc-1.0.jar", "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-module-xhtml\\1.0\\doxia-module-xhtml-1.0.jar" ],
+      "containerJars" : [ "/root/.m2/repository/org/scoverage/scalac-scoverage-reporter_2.13/2.0.7/scalac-scoverage-reporter_2.13-2.0.7.jar", "/root/.m2/repository/org/scala-lang/scala-library/2.13.10/scala-library-2.13.10.jar", "/root/.m2/repository/org/scoverage/scalac-scoverage-domain_2.13/2.0.7/scalac-scoverage-domain_2.13-2.0.7.jar", "/root/.m2/repository/org/scoverage/scalac-scoverage-serializer_2.13/2.0.7/scalac-scoverage-serializer_2.13-2.0.7.jar", "/root/.m2/repository/org/scala-lang/modules/scala-xml_2.13/2.1.0/scala-xml_2.13-2.1.0.jar", "/root/.m2/repository/org/codehaus/plexus/plexus-utils/3.5.0/plexus-utils-3.5.0.jar", "/root/.m2/repository/org/apache/maven/maven-artifact/2.2.1/maven-artifact-2.2.1.jar", "/root/.m2/repository/org/apache/maven/maven-plugin-api/2.2.1/maven-plugin-api-2.2.1.jar", "/root/.m2/repository/org/apache/maven/plugin-tools/maven-plugin-annotations/3.6.0/maven-plugin-annotations-3.6.0.jar", "/root/.m2/repository/org/apache/maven/maven-project/2.2.1/maven-project-2.2.1.jar", "/root/.m2/repository/org/apache/maven/maven-settings/2.2.1/maven-settings-2.2.1.jar", "/root/.m2/repository/org/apache/maven/maven-profile/2.2.1/maven-profile-2.2.1.jar", "/root/.m2/repository/org/apache/maven/maven-model/2.2.1/maven-model-2.2.1.jar", "/root/.m2/repository/org/apache/maven/maven-artifact-manager/2.2.1/maven-artifact-manager-2.2.1.jar", "/root/.m2/repository/org/apache/maven/maven-repository-metadata/2.2.1/maven-repository-metadata-2.2.1.jar", "/root/.m2/repository/org/apache/maven/wagon/wagon-provider-api/1.0-beta-6/wagon-provider-api-1.0-beta-6.jar", "/root/.m2/repository/backport-util-concurrent/backport-util-concurrent/3.1/backport-util-concurrent-3.1.jar", "/root/.m2/repository/org/apache/maven/maven-plugin-registry/2.2.1/maven-plugin-registry-2.2.1.jar", "/root/.m2/repository/org/codehaus/plexus/plexus-interpolation/1.11/plexus-interpolation-1.11.jar", "/root/.m2/repository/org/codehaus/plexus/plexus-container-default/1.0-alpha-9-stable-1/plexus-container-default-1.0-alpha-9-stable-1.jar", "/root/.m2/repository/junit/junit/3.8.1/junit-3.8.1.jar", "/root/.m2/repository/classworlds/classworlds/1.1-alpha-2/classworlds-1.1-alpha-2.jar", "/root/.m2/repository/org/apache/maven/reporting/maven-reporting-api/3.1.0/maven-reporting-api-3.1.0.jar", "/root/.m2/repository/org/apache/maven/doxia/doxia-sink-api/1.11.1/doxia-sink-api-1.11.1.jar", "/root/.m2/repository/org/apache/maven/doxia/doxia-logging-api/1.11.1/doxia-logging-api-1.11.1.jar", "/root/.m2/repository/org/apache/maven/doxia/doxia-site-renderer/1.0/doxia-site-renderer-1.0.jar", "/root/.m2/repository/org/apache/maven/doxia/doxia-core/1.0/doxia-core-1.0.jar", "/root/.m2/repository/org/codehaus/plexus/plexus-i18n/1.0-beta-7/plexus-i18n-1.0-beta-7.jar", "/root/.m2/repository/org/codehaus/plexus/plexus-velocity/1.1.7/plexus-velocity-1.1.7.jar", "/root/.m2/repository/org/apache/velocity/velocity/1.5/velocity-1.5.jar", "/root/.m2/repository/commons-lang/commons-lang/2.1/commons-lang-2.1.jar", "/root/.m2/repository/oro/oro/2.0.8/oro-2.0.8.jar", "/root/.m2/repository/org/apache/maven/doxia/doxia-decoration-model/1.0/doxia-decoration-model-1.0.jar", "/root/.m2/repository/commons-collections/commons-collections/3.2/commons-collections-3.2.jar", "/root/.m2/repository/org/apache/maven/doxia/doxia-module-apt/1.0/doxia-module-apt-1.0.jar", "/root/.m2/repository/org/apache/maven/doxia/doxia-module-fml/1.0/doxia-module-fml-1.0.jar", "/root/.m2/repository/org/apache/maven/doxia/doxia-module-xdoc/1.0/doxia-module-xdoc-1.0.jar", "/root/.m2/repository/org/apache/maven/doxia/doxia-module-xhtml/1.0/doxia-module-xhtml-1.0.jar" ],
+      "missing" : [ ]
+    },
+    "typeSolverJars" : [ {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\scoverage\\scalac-scoverage-reporter_2.13\\2.0.7\\scalac-scoverage-reporter_2.13-2.0.7.jar",
+      "sha256" : "e72351d7d511b5198f75c2dfab7192a3cd9141963f213077929b3bd8772e5405"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\scala-lang\\scala-library\\2.13.10\\scala-library-2.13.10.jar",
+      "sha256" : "e6ca607c3fce03e8fa38af3374ce1f8bb098e316e8bf6f6d27331360feddb1c1"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\scoverage\\scalac-scoverage-domain_2.13\\2.0.7\\scalac-scoverage-domain_2.13-2.0.7.jar",
+      "sha256" : "dd082306e7ace6bd50b07837fa73caa0d70e2959087564924c325a6c0ce3e219"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\scoverage\\scalac-scoverage-serializer_2.13\\2.0.7\\scalac-scoverage-serializer_2.13-2.0.7.jar",
+      "sha256" : "7f1ec19d9e1a2c18350ef540132b370e83f1df074c69854f2fc2e6a981ba7701"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\scala-lang\\modules\\scala-xml_2.13\\2.1.0\\scala-xml_2.13-2.1.0.jar",
+      "sha256" : "d122cbf93115ee714570de6a9c18e53001fedb474911d4cb5091758ee51f053a"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\codehaus\\plexus\\plexus-utils\\3.5.0\\plexus-utils-3.5.0.jar",
+      "sha256" : "e5182eb3e5e73cf89d6426ca7f5cbae2e72819b9bed68d872f80f3b535269cb8"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-artifact\\2.2.1\\maven-artifact-2.2.1.jar",
+      "sha256" : "d53062ffe8677a4f5e1ad3a1d1fa37ed600fab39166d39be7ed204635c5f839b"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-plugin-api\\2.2.1\\maven-plugin-api-2.2.1.jar",
+      "sha256" : "72a47a963563009c5e8b851491ced3f63e2d276b862bde1f9d10d53abac5b22f"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\plugin-tools\\maven-plugin-annotations\\3.6.0\\maven-plugin-annotations-3.6.0.jar",
+      "sha256" : "9e2434820dd2ba44ad70a66e5b2a9993a2a8b047ceabc3e850e4858cbf3f91c3"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-project\\2.2.1\\maven-project-2.2.1.jar",
+      "sha256" : "24ddb65b7a6c3befb6267ce5f739f237c84eba99389265c30df67c3dd8396a40"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-settings\\2.2.1\\maven-settings-2.2.1.jar",
+      "sha256" : "9a9f556713a404e770c9dbdaed7eb086078014c989291960c76fdde6db4192f7"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-profile\\2.2.1\\maven-profile-2.2.1.jar",
+      "sha256" : "ecaffef655fea6b138f0855a12f7dbb59fc0d6bffb5c1bfd31803cccb49ea08c"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-model\\2.2.1\\maven-model-2.2.1.jar",
+      "sha256" : "153b32f474fd676ec36ad807c508885005139140fc92168bb76bf6be31f8efb8"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-artifact-manager\\2.2.1\\maven-artifact-manager-2.2.1.jar",
+      "sha256" : "d1e247c4ed3952385fd704ac9db2a222247cfe7d20508b4f3c76b90f857952ed"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-repository-metadata\\2.2.1\\maven-repository-metadata-2.2.1.jar",
+      "sha256" : "5fe283f47b0e7f7d95a4252af3fa7a0db4d8f080cd9df308608c0472b8f168a1"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\wagon\\wagon-provider-api\\1.0-beta-6\\wagon-provider-api-1.0-beta-6.jar",
+      "sha256" : "e116f32edcb77067289a3148143f2c0c97b27cf9a1342f8108ee37dec4868861"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\backport-util-concurrent\\backport-util-concurrent\\3.1\\backport-util-concurrent-3.1.jar",
+      "sha256" : "f5759b7fcdfc83a525a036deedcbd32e5b536b625ebc282426f16ca137eb5902"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\maven-plugin-registry\\2.2.1\\maven-plugin-registry-2.2.1.jar",
+      "sha256" : "4ad0673155d7e0e5cf6d13689802d8d507f38e5ea00a6d2fb92aef206108213d"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\codehaus\\plexus\\plexus-interpolation\\1.11\\plexus-interpolation-1.11.jar",
+      "sha256" : "fd9507feb858fa620d1b4aa4b7039fdea1a77e09d3fd28cfbddfff468d9d8c28"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\codehaus\\plexus\\plexus-container-default\\1.0-alpha-9-stable-1\\plexus-container-default-1.0-alpha-9-stable-1.jar",
+      "sha256" : "7c758612888782ccfe376823aee7cdcc7e0cdafb097f7ef50295a0b0c3a16edf"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\junit\\junit\\3.8.1\\junit-3.8.1.jar",
+      "sha256" : "b58e459509e190bed737f3592bc1950485322846cf10e78ded1d065153012d70"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\classworlds\\classworlds\\1.1-alpha-2\\classworlds-1.1-alpha-2.jar",
+      "sha256" : "2bf4e59f3acd106fea6145a9a88fe8956509f8b9c0fdd11eb96fee757269e3f3"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\reporting\\maven-reporting-api\\3.1.0\\maven-reporting-api-3.1.0.jar",
+      "sha256" : "cccda88e45f5360713f0005384c1fa786bca8335310c818a8e94be4ea19cf00d"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-sink-api\\1.11.1\\doxia-sink-api-1.11.1.jar",
+      "sha256" : "39ac38bb7d752ea003be17a0065522e4e1b076a4f7e374bea55259f3e133f28f"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-logging-api\\1.11.1\\doxia-logging-api-1.11.1.jar",
+      "sha256" : "243c66f842cd2b3ded7c6d2c36b177a65c3f5d94800cef988ba3e29ec8cf60c9"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-site-renderer\\1.0\\doxia-site-renderer-1.0.jar",
+      "sha256" : "590288e8f5bd89ec0500a299879f004c200f9296b21cfaebb770c387429cabde"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-core\\1.0\\doxia-core-1.0.jar",
+      "sha256" : "26a90faef53a1346795d9e3a3ab24111e149b59e80408263747c9441ed966154"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\codehaus\\plexus\\plexus-i18n\\1.0-beta-7\\plexus-i18n-1.0-beta-7.jar",
+      "sha256" : "fff07392dc6b29ef90c435ab004671a715f0aa36653e53b44c358eb842ce67d9"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\codehaus\\plexus\\plexus-velocity\\1.1.7\\plexus-velocity-1.1.7.jar",
+      "sha256" : "1c9c994fbcd31526d451797072d7afb19f9b1962e710f3088f54fd1267b45fae"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\velocity\\velocity\\1.5\\velocity-1.5.jar",
+      "sha256" : "e06403f9cd69033e523bec43195a2a1b6106e28c5d7d053b569ae771e9e49a62"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\commons-lang\\commons-lang\\2.1\\commons-lang-2.1.jar",
+      "sha256" : "2ded7343dc8e57decd5e6302337139be020fdd885a2935925e8d575975e480b9"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\oro\\oro\\2.0.8\\oro-2.0.8.jar",
+      "sha256" : "e00ccdad5df7eb43fdee44232ef64602bf63807c2d133a7be83ba09fd49af26e"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-decoration-model\\1.0\\doxia-decoration-model-1.0.jar",
+      "sha256" : "ec95e400c9b272b87254327ec408ef50f0252a5a8edf331f00902371c733fc00"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\commons-collections\\commons-collections\\3.2\\commons-collections-3.2.jar",
+      "sha256" : "093fea360752de55afcb80cf713403eb1a66cb7dc0d529955b6f4a96f975df5c"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-module-apt\\1.0\\doxia-module-apt-1.0.jar",
+      "sha256" : "8180ea21cc240abac7a0422f394ec01860306f7964b8148614cceea0dd3302f2"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-module-fml\\1.0\\doxia-module-fml-1.0.jar",
+      "sha256" : "50fa72ddfdd176d02736e8f435e244882c7351d9397a27816b140f52a5d091ef"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-module-xdoc\\1.0\\doxia-module-xdoc-1.0.jar",
+      "sha256" : "a29daf6fc6a29db301b2df5b0c8715c86ff5c08fe00bbef2a14e3bdbb15d31f8"
+    }, {
+      "path" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\work\\c7c9590a206d4fb77dd05b9df391d888e6181667\\m2\\org\\apache\\maven\\doxia\\doxia-module-xhtml\\1.0\\doxia-module-xhtml-1.0.jar",
+      "sha256" : "bbd4aecfdbb825c256c0a2901197f853cde368ca167681aff84675f85c677d8c"
+    } ]
+  },
+  "apiChanges" : [ {
+    "id" : "C001",
+    "kind" : "class_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DocumentContent",
+    "newName" : null,
+    "description" : "class added: org.apache.maven.doxia.siterenderer.DocumentContent",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C002",
+    "kind" : "class_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.RenderingContext",
+    "newName" : null,
+    "description" : "class added: org.apache.maven.doxia.siterenderer.RenderingContext",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C003",
+    "kind" : "class_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SkinResourceLoader",
+    "newName" : null,
+    "description" : "class added: org.apache.maven.doxia.siterenderer.SkinResourceLoader",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C004",
+    "kind" : "constructor_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DoxiaDocumentRenderer#<init>(RenderingContext)",
+    "newName" : null,
+    "description" : "constructor added: org.apache.maven.doxia.siterenderer.DoxiaDocumentRenderer#<init>(RenderingContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C005",
+    "kind" : "constructor_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#<init>(RenderingContext)",
+    "newName" : null,
+    "description" : "constructor added: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#<init>(RenderingContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C006",
+    "kind" : "constructor_removed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DoxiaDocumentRenderer#<init>(RenderingContext)",
+    "newName" : null,
+    "description" : "constructor removed: org.apache.maven.doxia.siterenderer.DoxiaDocumentRenderer#<init>(RenderingContext)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C007",
+    "kind" : "constructor_removed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#<init>(RenderingContext)",
+    "newName" : null,
+    "description" : "constructor removed: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#<init>(RenderingContext)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C008",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#copyResources(SiteRenderingContext,File)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#copyResources(SiteRenderingContext,File)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C009",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createContextForSkin(Artifact,Map,DecorationModel,String,Locale)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createContextForSkin(Artifact,Map,DecorationModel,String,Locale)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C010",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createContextForTemplate(File,Map,DecorationModel,String,Locale)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createContextForTemplate(File,Map,DecorationModel,String,Locale)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C011",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createDocumentVelocityContext(RenderingContext,SiteRenderingContext)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createDocumentVelocityContext(RenderingContext,SiteRenderingContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C012",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createSiteTemplateVelocityContext(DocumentContent,SiteRenderingContext)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createSiteTemplateVelocityContext(DocumentContent,SiteRenderingContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C013",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createToolManagedVelocityContext(SiteRenderingContext)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createToolManagedVelocityContext(SiteRenderingContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C014",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#locateDocumentFiles(SiteRenderingContext,boolean)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#locateDocumentFiles(SiteRenderingContext,boolean)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C015",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#mergeDocumentIntoSite(Writer,DocumentContent,SiteRenderingContext)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#mergeDocumentIntoSite(Writer,DocumentContent,SiteRenderingContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C016",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#renderDocument(Writer,RenderingContext,SiteRenderingContext)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#renderDocument(Writer,RenderingContext,SiteRenderingContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C017",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DocumentRenderer#isExternalReport()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.DocumentRenderer#isExternalReport()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C018",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DoxiaDocumentRenderer#isExternalReport()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.DoxiaDocumentRenderer#isExternalReport()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C019",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.Renderer#copyResources(SiteRenderingContext,File)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.Renderer#copyResources(SiteRenderingContext,File)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C020",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.Renderer#createContextForSkin(Artifact,Map,DecorationModel,String,Locale)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.Renderer#createContextForSkin(Artifact,Map,DecorationModel,String,Locale)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C021",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.Renderer#createContextForTemplate(File,Map,DecorationModel,String,Locale)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.Renderer#createContextForTemplate(File,Map,DecorationModel,String,Locale)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C022",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.Renderer#locateDocumentFiles(SiteRenderingContext,boolean)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.Renderer#locateDocumentFiles(SiteRenderingContext,boolean)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C023",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.Renderer#mergeDocumentIntoSite(Writer,DocumentContent,SiteRenderingContext)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.Renderer#mergeDocumentIntoSite(Writer,DocumentContent,SiteRenderingContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C024",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.Renderer#renderDocument(Writer,RenderingContext,SiteRenderingContext)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.Renderer#renderDocument(Writer,RenderingContext,SiteRenderingContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C025",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#addSiteLocales(List)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#addSiteLocales(List)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C026",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#getProcessedContentOutput()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#getProcessedContentOutput()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C027",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#getPublishDate()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#getPublishDate()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C028",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#getRootDirectory()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#getRootDirectory()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C029",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#getSiteLocales()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#getSiteLocales()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C030",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#getSkin()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#getSkin()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C031",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#getSkinModel()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#getSkinModel()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C032",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#isValidate()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#isValidate()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C033",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#setProcessedContentOutput(File)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#setProcessedContentOutput(File)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C034",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#setPublishDate(Date)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#setPublishDate(Date)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C035",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#setRootDirectory(File)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#setRootDirectory(File)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C036",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#setSkin(Artifact)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#setSkin(Artifact)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C037",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#setSkinModel(SkinModel)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#setSkinModel(SkinModel)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C038",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#setValidate(boolean)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.SiteRenderingContext#setValidate(boolean)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C039",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#anchor(String,SinkEventAttributes)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#anchor(String,SinkEventAttributes)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C040",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#author()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#author()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C041",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#date()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#date()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C042",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#getHead()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#getHead()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C043",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#getRenderingContext()",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#getRenderingContext()",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C044",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#onSectionTitle(int,SinkEventAttributes)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#onSectionTitle(int,SinkEventAttributes)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C045",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#onSectionTitle_(int)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#onSectionTitle_(int)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C046",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#text(String)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#text(String)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C047",
+    "kind" : "method_added",
+    "oldName" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#write(String)",
+    "newName" : null,
+    "description" : "method added: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#write(String)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C048",
+    "kind" : "method_removed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createContextForSkin(File,Map,DecorationModel,String,Locale)",
+    "newName" : null,
+    "description" : "method removed: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createContextForSkin(File,Map,DecorationModel,String,Locale)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C049",
+    "kind" : "method_removed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createContextForTemplate(File,File,Map,DecorationModel,String,Locale)",
+    "newName" : null,
+    "description" : "method removed: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#createContextForTemplate(File,File,Map,DecorationModel,String,Locale)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C050",
+    "kind" : "method_removed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#renderDocument(Writer,RenderingContext,SiteRenderingContext)",
+    "newName" : null,
+    "description" : "method removed: org.apache.maven.doxia.siterenderer.DefaultSiteRenderer#renderDocument(Writer,RenderingContext,SiteRenderingContext)",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C051",
+    "kind" : "method_removed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.Renderer#createContextForSkin(File,Map,DecorationModel,String,Locale)",
+    "newName" : null,
+    "description" : "method removed: org.apache.maven.doxia.siterenderer.Renderer#createContextForSkin(File,Map,DecorationModel,String,Locale)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C052",
+    "kind" : "method_removed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.Renderer#createContextForTemplate(File,File,Map,DecorationModel,String,Locale)",
+    "newName" : null,
+    "description" : "method removed: org.apache.maven.doxia.siterenderer.Renderer#createContextForTemplate(File,File,Map,DecorationModel,String,Locale)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C053",
+    "kind" : "method_removed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.Renderer#renderDocument(Writer,RenderingContext,SiteRenderingContext)",
+    "newName" : null,
+    "description" : "method removed: org.apache.maven.doxia.siterenderer.Renderer#renderDocument(Writer,RenderingContext,SiteRenderingContext)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C054",
+    "kind" : "method_removed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#getSkinJarFile()",
+    "newName" : null,
+    "description" : "method removed: org.apache.maven.doxia.siterenderer.SiteRenderingContext#getSkinJarFile()",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C055",
+    "kind" : "method_removed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.SiteRenderingContext#setSkinJarFile(File)",
+    "newName" : null,
+    "description" : "method removed: org.apache.maven.doxia.siterenderer.SiteRenderingContext#setSkinJarFile(File)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C056",
+    "kind" : "return_type_changed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DocumentRenderer#getRenderingContext()",
+    "newName" : "org.apache.maven.doxia.siterenderer.RenderingContext",
+    "description" : "return type changed: org.apache.maven.doxia.module.xhtml.decoration.render.RenderingContext -> org.apache.maven.doxia.siterenderer.RenderingContext",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  }, {
+    "id" : "C057",
+    "kind" : "return_type_changed",
+    "oldName" : "org.apache.maven.doxia.siterenderer.DoxiaDocumentRenderer#getRenderingContext()",
+    "newName" : "org.apache.maven.doxia.siterenderer.RenderingContext",
+    "description" : "return type changed: org.apache.maven.doxia.module.xhtml.decoration.render.RenderingContext -> org.apache.maven.doxia.siterenderer.RenderingContext",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
+  } ],
+  "uses" : [ {
+    "id" : "U001",
+    "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
+    "line" : 34,
+    "column" : 1,
+    "kind" : "import",
+    "code" : "import org.apache.maven.doxia.siterenderer.sink.SiteRendererSink;",
+    "symbol" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink",
+    "declaringType" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "type still exists in the new jar"
+  }, {
+    "id" : "U002",
+    "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
+    "line" : 386,
+    "column" : 13,
+    "kind" : "type_reference",
+    "code" : "SiteRendererSink sink = new SiteRendererSink( context );",
+    "symbol" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink",
+    "declaringType" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "type still exists in the new jar"
+  }, {
+    "id" : "U003",
+    "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
+    "line" : 386,
+    "column" : 37,
+    "kind" : "constructor_call",
+    "code" : "SiteRendererSink sink = new SiteRendererSink( context );",
+    "symbol" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#<init>(RenderingContext)",
+    "declaringType" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "affected",
+    "changes" : [ "C007" ],
+    "reason" : "constructor org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#<init>(RenderingContext) no longer exists on org.apache.maven.doxia.siterenderer.sink.SiteRendererSink"
+  }, {
+    "id" : "U004",
+    "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
+    "line" : 386,
+    "column" : 41,
+    "kind" : "type_reference",
+    "code" : "SiteRendererSink sink = new SiteRendererSink( context );",
+    "symbol" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink",
+    "declaringType" : "org.apache.maven.doxia.siterenderer.sink.SiteRendererSink",
+    "receiverType" : null,
+    "returnType" : null,
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "type still exists in the new jar"
+  } ],
+  "unresolved" : [ {
+    "id" : "X001",
+    "file" : "src/main/java/org/scoverage/plugin/SCoverageCheckMojo.java",
+    "line" : 162,
+    "column" : 9,
+    "kind" : "type",
+    "code" : "scala.collection.Set<Tuple2<Object, String>> measurements =",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : scala.collection",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X002",
+    "file" : "src/main/java/org/scoverage/plugin/SCoverageCheckMojo.java",
+    "line" : 177,
+    "column" : 47,
+    "kind" : "field_access",
+    "code" : "String minimumCoverageFormatted = scoverage.domain.DoubleFormat.twoFractionDigits( minimumCoverage );",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in scoverage.domain.DoubleFormat : scoverage.domain",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X003",
+    "file" : "src/main/java/org/scoverage/plugin/SCoveragePreCompileMojo.java",
+    "line" : 325,
+    "column" : 142,
+    "kind" : "field_access",
+    "code" : "arg = PLUGIN_OPTION + pluginArtifacts.stream().map(x -> x.getFile().getAbsolutePath()).collect(Collectors.joining(String.valueOf(java.io.File.pathSeparatorChar)));",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol in java.io.File : java.io",
+    "inLibraryScope" : false
+  }, {
+    "id" : "X004",
+    "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
+    "line" : 429,
+    "column" : 9,
+    "kind" : "type",
+    "code" : "scala.collection.Set<Tuple2<Object, String>> measurements =",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : scala.collection",
+    "inLibraryScope" : true
+  }, {
+    "id" : "X005",
+    "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
+    "line" : 462,
+    "column" : 25,
+    "kind" : "type",
+    "code" : "scala.collection.Set<Tuple2<Object, String>> measurements =",
+    "reason" : "UnsolvedSymbolException: Unsolved symbol : scala.collection",
+    "inLibraryScope" : true
+  } ],
+  "compilerCrosscheck" : {
+    "sourceLog" : "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\logs\\c7c9590a206d4fb77dd05b9df391d888e6181667-breaking.log",
+    "uniqueErrors" : 3,
+    "covered" : 0,
+    "missed" : 3,
+    "errors" : [ {
+      "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
+      "line" : 32,
+      "column" : 61,
+      "message" : "package org.apache.maven.doxia.module.xhtml.decoration.render does not exist",
+      "covered" : false,
+      "useIds" : [ ],
+      "reason" : "no library-resolved use was found at this line"
+    }, {
+      "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
+      "line" : 385,
+      "column" : 13,
+      "message" : "cannot find symbol",
+      "covered" : false,
+      "useIds" : [ ],
+      "reason" : "no library-resolved use was found at this line"
+    }, {
+      "file" : "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java",
+      "line" : 385,
+      "column" : 44,
+      "message" : "cannot find symbol",
+      "covered" : false,
+      "useIds" : [ ],
+      "reason" : "no library-resolved use was found at this line"
+    } ]
+  },
+  "summary" : {
+    "usesTotal" : 4,
+    "affected" : 1,
+    "unaffected" : 3,
+    "unresolvedUses" : 0,
+    "unresolvedSymbolsTotal" : 5,
+    "byKind" : {
+      "constructor_call" : 1,
+      "import" : 1,
+      "type_reference" : 2
+    },
+    "byStatus" : {
+      "affected" : 1,
+      "unaffected" : 3
+    },
+    "byFile" : {
+      "src/main/java/org/scoverage/plugin/SCoverageReportMojo.java" : 4
+    }
+  },
+  "warnings" : [ ],
+  "case" : {
+    "sha" : "c7c9590a206d4fb77dd05b9df391d888e6181667",
+    "project" : "scoverage-maven-plugin",
+    "library" : "org.apache.maven.doxia:doxia-site-renderer",
+    "oldVersion" : "1.0",
+    "newVersion" : "1.11.1",
+    "javaVersion" : "11",
+    "expectedCategory" : "COMPILATION_FAILURE"
+  }
+}

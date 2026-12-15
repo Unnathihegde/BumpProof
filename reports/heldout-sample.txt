@@ -1,0 +1,169 @@
+Held-out manual verdict sample
+seed=20261214 strata=affected/unaffected per case, up to 10 each
+Adjudicate with javap on the extracted old/new jars plus the source line.
+affected correct  = member/type absent from new jar, or old signature not source-compatible
+unaffected correct = member/type present and source-compatible in new jar
+ambiguous = incorrect (conservative)
+
+== 115827c6675f532a4d33751d1a0c0ba394bbd304  dropwizard-pac4j // jakarta.servlet:jakarta.servlet-api
+uses=5 affected=4 unaffected=1 unresolved=10 unresolvedRate=0.6667 coverage=3/6
+-- affected: population=4 sampled=4
+  U001 import src/main/java/org/pac4j/dropwizard/J2EHelper.java:5:1
+    code: import javax.servlet.DispatcherType;
+    symbol: javax.servlet.DispatcherType  declaring: javax.servlet.DispatcherType
+    changes: C084: class removed: javax.servlet.DispatcherType
+    reason: type javax.servlet.DispatcherType no longer exists in the new jar
+  U002 import src/main/java/org/pac4j/dropwizard/J2EHelper.java:6:1
+    code: import javax.servlet.FilterRegistration;
+    symbol: javax.servlet.FilterRegistration  declaring: javax.servlet.FilterRegistration
+    changes: C088: class removed: javax.servlet.FilterRegistration
+    reason: type javax.servlet.FilterRegistration no longer exists in the new jar
+  U003 type_reference src/main/java/org/pac4j/dropwizard/J2EHelper.java:76:15
+    code: final FilterRegistration.Dynamic filterRegistration = environment
+    symbol: javax.servlet.FilterRegistration  declaring: javax.servlet.FilterRegistration
+    changes: C088: class removed: javax.servlet.FilterRegistration
+    reason: type javax.servlet.FilterRegistration no longer exists in the new jar
+  U005 method_call src/main/java/org/pac4j/dropwizard/J2EHelper.java:79:9
+    code: filterRegistration.addMappingForUrlPatterns(
+    symbol: javax.servlet.FilterRegistration#addMappingForUrlPatterns(EnumSet,boolean,String[])  declaring: javax.servlet.FilterRegistration
+    changes: C088: class removed: javax.servlet.FilterRegistration
+    reason: declaring type javax.servlet.FilterRegistration was removed
+-- unaffected: population=1 sampled=1
+  U004 type_reference src/main/java/org/pac4j/dropwizard/J2EHelper.java:76:15
+    code: final FilterRegistration.Dynamic filterRegistration = environment
+    symbol: javax.servlet.FilterRegistration.Dynamic  declaring: javax.servlet.FilterRegistration.Dynamic
+    changes: (none)
+    reason: type still exists in the new jar
+
+== c7c9590a206d4fb77dd05b9df391d888e6181667  scoverage-maven-plugin // org.apache.maven.doxia:doxia-site-renderer
+uses=4 affected=1 unaffected=3 unresolved=5 unresolvedRate=0.5556 coverage=0/3
+-- affected: population=1 sampled=1
+  U003 constructor_call src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:386:37
+    code: SiteRendererSink sink = new SiteRendererSink( context );
+    symbol: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#<init>(RenderingContext)  declaring: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink
+    changes: C007: constructor removed: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#<init>(RenderingContext)
+    reason: constructor org.apache.maven.doxia.siterenderer.sink.SiteRendererSink#<init>(RenderingContext) no longer exists on org.apache.maven.doxia.siterenderer.sink.SiteRendererSink
+-- unaffected: population=3 sampled=3
+  U001 import src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:34:1
+    code: import org.apache.maven.doxia.siterenderer.sink.SiteRendererSink;
+    symbol: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink  declaring: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink
+    changes: (none)
+    reason: type still exists in the new jar
+  U004 type_reference src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:386:41
+    code: SiteRendererSink sink = new SiteRendererSink( context );
+    symbol: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink  declaring: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink
+    changes: (none)
+    reason: type still exists in the new jar
+  U002 type_reference src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:386:13
+    code: SiteRendererSink sink = new SiteRendererSink( context );
+    symbol: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink  declaring: org.apache.maven.doxia.siterenderer.sink.SiteRendererSink
+    changes: (none)
+    reason: type still exists in the new jar
+
+== 8e1f0f08eef839903067c7c11432117c4897d0cd  jooq-meta-postgres-flyway // org.jooq:jooq-meta
+uses=10 affected=0 unaffected=10 unresolved=1 unresolvedRate=0.0909 coverage=0/30
+-- affected: population=0 sampled=0
+-- unaffected: population=10 sampled=10
+  U009 method_call src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java:109:17
+    code: setConnection(connection);
+    symbol: org.jooq.meta.AbstractDatabase#setConnection(Connection)  declaring: org.jooq.meta.AbstractDatabase
+    changes: (none)
+    reason: no API change affects this use
+  U001 import src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java:16:1
+    code: import org.jooq.meta.postgres.PostgresDatabase;
+    symbol: org.jooq.meta.postgres.PostgresDatabase  declaring: org.jooq.meta.postgres.PostgresDatabase
+    changes: (none)
+    reason: type still exists in the new jar
+  U010 method_call src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java:126:9
+    code: super.close();
+    symbol: org.jooq.meta.AbstractDatabase#close()  declaring: org.jooq.meta.AbstractDatabase
+    changes: (none)
+    reason: no API change affects this use
+  U008 method_call src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java:97:40
+    code: String defaultSchema = getProperties().getProperty("defaultSchema");
+    symbol: org.jooq.meta.AbstractDatabase#getProperties()  declaring: org.jooq.meta.AbstractDatabase
+    changes: (none)
+    reason: no API change affects this use
+  U007 method_call src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java:88:47
+    code: String placeholdersProperty = getProperties().getProperty("placeholders");
+    symbol: org.jooq.meta.AbstractDatabase#getProperties()  declaring: org.jooq.meta.AbstractDatabase
+    changes: (none)
+    reason: no API change affects this use
+  U005 method_call src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java:78:44
+    code: String locationsProperty = getProperties().getProperty("locations");
+    symbol: org.jooq.meta.AbstractDatabase#getProperties()  declaring: org.jooq.meta.AbstractDatabase
+    changes: (none)
+    reason: no API change affects this use
+  U006 method_call src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java:84:60
+    code: .map(l -> Location.FILESYSTEM_PREFIX + getBasedir() + "/" + l)
+    symbol: org.jooq.meta.AbstractDatabase#getBasedir()  declaring: org.jooq.meta.AbstractDatabase
+    changes: (none)
+    reason: no API change affects this use
+  U003 extends src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java:38:42
+    code: public class PostgresDDLDatabase extends PostgresDatabase {
+    symbol: org.jooq.meta.postgres.PostgresDatabase  declaring: org.jooq.meta.postgres.PostgresDatabase
+    changes: (none)
+    reason: type still exists in the new jar
+  U002 constructor_call src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java:38:1
+    code: public class PostgresDDLDatabase extends PostgresDatabase {
+    symbol: org.jooq.meta.postgres.PostgresDatabase#<init>()  declaring: org.jooq.meta.postgres.PostgresDatabase
+    changes: (none)
+    reason: no API change affects this use
+  U004 method_call src/main/java/com/github/sabomichal/jooq/PostgresDDLDatabase.java:59:54
+    code: final String customDockerImageName = getProperties().getProperty("dockerImage");
+    symbol: org.jooq.meta.AbstractDatabase#getProperties()  declaring: org.jooq.meta.AbstractDatabase
+    changes: (none)
+    reason: no API change affects this use
+
+== 5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7  LPVS // org.springframework:spring-core
+uses=9 affected=0 unaffected=9 unresolved=953 unresolvedRate=0.9906 coverage=0/4
+-- affected: population=0 sampled=0
+-- unaffected: population=9 sampled=9
+  U002 type_reference src/main/java/com/lpvs/LicensePreValidationSystem.java:37:12
+    code: public TaskExecutor getAsyncExecutor(){
+    symbol: org.springframework.core.task.TaskExecutor  declaring: org.springframework.core.task.TaskExecutor
+    changes: (none)
+    reason: type still exists in the new jar
+  U003 import src/main/java/com/lpvs/controller/GitHubWebhooksController.java:27:1
+    code: import org.springframework.util.StringUtils;
+    symbol: org.springframework.util.StringUtils  declaring: org.springframework.util.StringUtils
+    changes: (none)
+    reason: type still exists in the new jar
+  U001 import src/main/java/com/lpvs/LicensePreValidationSystem.java:15:1
+    code: import org.springframework.core.task.TaskExecutor;
+    symbol: org.springframework.core.task.TaskExecutor  declaring: org.springframework.core.task.TaskExecutor
+    changes: (none)
+    reason: type still exists in the new jar
+  U009 type_reference src/test/java/com/lpvs/LicensePreValidationSystemTest.java:32:13
+    code: TaskExecutor executor = licensePreValidationSystem.getAsyncExecutor();
+    symbol: org.springframework.core.task.TaskExecutor  declaring: org.springframework.core.task.TaskExecutor
+    changes: (none)
+    reason: type still exists in the new jar
+  U007 method_call src/main/java/com/lpvs/util/LPVSFileUtil.java:119:13
+    code: FileSystemUtils.deleteRecursively(dir);
+    symbol: org.springframework.util.FileSystemUtils#deleteRecursively(File)  declaring: org.springframework.util.FileSystemUtils
+    changes: (none)
+    reason: no API change affects this use
+  U005 method_call src/main/java/com/lpvs/controller/GitHubWebhooksController.java:104:14
+    code: if (!StringUtils.hasText(payload)) {
+    symbol: org.springframework.util.StringUtils#hasText(String)  declaring: org.springframework.util.StringUtils
+    changes: (none)
+    reason: no API change affects this use
+  U004 method_call src/main/java/com/lpvs/controller/GitHubWebhooksController.java:95:14
+    code: if (!StringUtils.hasText(signature)) {
+    symbol: org.springframework.util.StringUtils#hasText(String)  declaring: org.springframework.util.StringUtils
+    changes: (none)
+    reason: no API change affects this use
+  U008 import src/test/java/com/lpvs/LicensePreValidationSystemTest.java:14:1
+    code: import org.springframework.core.task.TaskExecutor;
+    symbol: org.springframework.core.task.TaskExecutor  declaring: org.springframework.core.task.TaskExecutor
+    changes: (none)
+    reason: type still exists in the new jar
+  U006 import src/main/java/com/lpvs/util/LPVSFileUtil.java:15:1
+    code: import org.springframework.util.FileSystemUtils;
+    symbol: org.springframework.util.FileSystemUtils  declaring: org.springframework.util.FileSystemUtils
+    changes: (none)
+    reason: type still exists in the new jar
+
+POOLED coverage=3/43 (0.0698) uses=28 affected=5 unaffected=23 unresolved=969 unresolvedRate=0.9719
+sample rows=28

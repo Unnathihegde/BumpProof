@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "case": {
+    "sha": "c7c9590a206d4fb77dd05b9df391d888e6181667",
+    "path": "C:\\Users\\unnat\\OneDrive\\Documents\\Default Project\\BumpProof\\data\\benchmark\\c7c9590a206d4fb77dd05b9df391d888e6181667.json",
+    "project": "scoverage-maven-plugin",
+    "org": "scoverage",
+    "url": "https://github.com/scoverage/scoverage-maven-plugin/pull/117",
+    "library": "org.apache.maven.doxia:doxia-site-renderer",
+    "group": "org.apache.maven.doxia",
+    "artifact": "doxia-site-renderer",
+    "old_version": "1.0",
+    "new_version": "1.11.1",
+    "update_type": "minor",
+    "java": "11",
+    "expected_category": "COMPILATION_FAILURE",
+    "pre_command": "docker run ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-pre",
+    "breaking_command": "docker run ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-breaking"
+  },
+  "network_policy": {
+    "pre": "none",
+    "breaking": "none"
+  },
+  "images": {
+    "pre": {
+      "image": "ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-pre",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/scoverage-maven-plugin"
+      }
+    },
+    "breaking": {
+      "image": "ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-breaking",
+      "present": true,
+      "effective_cmd": {
+        "raw": "null|[\"sh\",\"-c\",\"mvn clean test -B | tee %s.log\"]|/scoverage-maven-plugin"
+      }
+    }
+  },
+  "runs": {
+    "pre": {
+      "ran": true,
+      "kind": "pre",
+      "container": "bumpproof-c7c9590a206d-pre-63b68c",
+      "image": "ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-pre",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-c7c9590a206d-pre-63b68c",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-pre"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 16.0,
+      "log": "logs\\c7c9590a206d4fb77dd05b9df391d888e6181667-pre.log",
+      "stderr_log": "logs\\c7c9590a206d4fb77dd05b9df391d888e6181667-pre.stderr.log",
+      "build": "SUCCESS",
+      "compiler_error_count": 0,
+      "compiler_error_count_unique": 0,
+      "compiler_error_duplicates": 0,
+      "first_compiler_error": null,
+      "first_error_block": null,
+      "raw_window": null,
+      "reason": "enforcer",
+      "sandbox_network": false
+    },
+    "breaking": {
+      "ran": true,
+      "kind": "breaking",
+      "container": "bumpproof-c7c9590a206d-breaking-ba6b58",
+      "image": "ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-breaking",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "bumpproof-c7c9590a206d-breaking-ba6b58",
+        "--network",
+        "none",
+        "--platform",
+        "linux/amd64",
+        "ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-breaking"
+      ],
+      "network": "none",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_s": 14.0,
+      "log": "logs\\c7c9590a206d4fb77dd05b9df391d888e6181667-breaking.log",
+      "stderr_log": "logs\\c7c9590a206d4fb77dd05b9df391d888e6181667-breaking.stderr.log",
+      "build": "FAILURE",
+      "compiler_error_count": 6,
+      "compiler_error_count_unique": 3,
+      "compiler_error_duplicates": 3,
+      "first_compiler_error": "[ERROR] /scoverage-maven-plugin/src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:[32,61] package org.apache.maven.doxia.module.xhtml.decoration.render does not exist",
+      "first_error_block": "[ERROR] /scoverage-maven-plugin/src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:[32,61] package org.apache.maven.doxia.module.xhtml.decoration.render does not exist",
+      "raw_window": "[WARNING] COMPILATION WARNING :\n[INFO] -------------------------------------------------------------\n[WARNING] bootstrap class path not set in conjunction with -source 8\n[INFO] 1 warning\n[INFO] -------------------------------------------------------------\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /scoverage-maven-plugin/src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:[32,61] package org.apache.maven.doxia.module.xhtml.decoration.render does not exist\n[ERROR] /scoverage-maven-plugin/src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:[385,13] cannot find symbol\n  symbol:   class RenderingContext\n  location: class org.scoverage.plugin.SCoverageReportMojo\n[ERROR] /scoverage-maven-plugin/src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:[385,44] cannot find symbol\n  symbol:   class RenderingContext\n  location: class org.scoverage.plugin.SCoverageReportMojo\n[INFO] 3 errors\n[INFO] -------------------------------------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------",
+      "reason": null,
+      "sandbox_network": false
+    }
+  },
+  "classification": "REPRODUCED_COMPILE_FAILURE",
+  "reason": null,
+  "contradicts_benchmark": false,
+  "breaking": {
+    "ran": true,
+    "kind": "breaking",
+    "container": "bumpproof-c7c9590a206d-breaking-ba6b58",
+    "image": "ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-breaking",
+    "command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "bumpproof-c7c9590a206d-breaking-ba6b58",
+      "--network",
+      "none",
+      "--platform",
+      "linux/amd64",
+      "ghcr.io/chains-project/breaking-updates:c7c9590a206d4fb77dd05b9df391d888e6181667-breaking"
+    ],
+    "network": "none",
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_s": 14.0,
+    "log": "logs\\c7c9590a206d4fb77dd05b9df391d888e6181667-breaking.log",
+    "stderr_log": "logs\\c7c9590a206d4fb77dd05b9df391d888e6181667-breaking.stderr.log",
+    "build": "FAILURE",
+    "compiler_error_count": 6,
+    "compiler_error_count_unique": 3,
+    "compiler_error_duplicates": 3,
+    "first_compiler_error": "[ERROR] /scoverage-maven-plugin/src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:[32,61] package org.apache.maven.doxia.module.xhtml.decoration.render does not exist",
+    "first_error_block": "[ERROR] /scoverage-maven-plugin/src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:[32,61] package org.apache.maven.doxia.module.xhtml.decoration.render does not exist",
+    "raw_window": "[WARNING] COMPILATION WARNING :\n[INFO] -------------------------------------------------------------\n[WARNING] bootstrap class path not set in conjunction with -source 8\n[INFO] 1 warning\n[INFO] -------------------------------------------------------------\n[INFO] -------------------------------------------------------------\n[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /scoverage-maven-plugin/src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:[32,61] package org.apache.maven.doxia.module.xhtml.decoration.render does not exist\n[ERROR] /scoverage-maven-plugin/src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:[385,13] cannot find symbol\n  symbol:   class RenderingContext\n  location: class org.scoverage.plugin.SCoverageReportMojo\n[ERROR] /scoverage-maven-plugin/src/main/java/org/scoverage/plugin/SCoverageReportMojo.java:[385,44] cannot find symbol\n  symbol:   class RenderingContext\n  location: class org.scoverage.plugin.SCoverageReportMojo\n[INFO] 3 errors\n[INFO] -------------------------------------------------------------\n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD FAILURE\n[INFO] ------------------------------------------------------------------------",
+    "reason": null,
+    "sandbox_network": false
+  }
+}

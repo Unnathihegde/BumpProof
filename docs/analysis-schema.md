@@ -28,7 +28,9 @@ library, and which API change in the new jar can break each of them?**
   extraction container name.
 - `source`: extracted `-pre` project root, main/test source dirs, file counts,
   `pruned` (generated paths removed after `docker cp`), the two `pom.xml`
-  hashes, and `pomChanged`.
+  hashes, and `pomChanged`. `mainDirs`/`testDirs` list every module's
+  `src/{main,test}/java`; the singular `mainDir`/`testDir` repeat the first one
+  (they are the whole list for a single-module project).
 - `jars.old` / `jars.new`: host path, SHA-256, byte size, class-file major
   version (52 = Java 8, 55 = Java 11).
 - `tools`: analyzer version, host JVM, japicmp and JavaParser versions,
@@ -36,8 +38,9 @@ library, and which API change in the new jar can break each of them?**
 - `classpath.method`: the command that produced the real classpath
   (`mvn -o -B -X test-compile`, or the `dependency:build-classpath` fallback),
   its exit code, its log, and every jar path both as seen in the container and
-  as mapped onto the host m2 copy. `missing` lists entries that could not be
-  mapped; they are also repeated in `warnings`.
+  as mapped onto the host m2 copy. `libraryJar` is the classpath's copy of the
+  updated dependency. `missing` lists entries that could not be mapped; they
+  are also repeated in `warnings`.
 - `typeSolverJars`: the exact jars given to the symbol solver, with hashes.
 
 ## `apiChanges`
@@ -65,6 +68,13 @@ are two records; deducing a rename from evidence is a later, separate step.
 
 ## `uses`
 
+Scope: a symbol is a use only when its declaring type's package appears in the
+old or new library jar. The package set is read from the jar entries (not from
+the Maven group id), so project types, JDK types, and unrelated dependencies are
+outside scope. The scan solver adds a package-narrow resolver for the JDK's
+`com.sun.net.httpserver` package so those JDK types resolve without exposing
+the analyzer's own classpath.
+
 `kind` is one of `import`, `type_reference`, `extends`, `implements`,
 `annotation`, `method_call`, `constructor_call`, `field_access`, `override`,
 `inherited_implementation`.
@@ -76,7 +86,11 @@ are two records; deducing a rename from evidence is a later, separate step.
   (`Jedis` for the example above). This is what inheritance checks use.
 - `returnType`: old declared return type of the member.
 - `status`:
-  - `affected`: linked to at least one `apiChanges` id in `changes`;
+  - `affected`: linked to at least one `apiChanges` id in `changes`. This means
+    the referenced old type/signature was removed or changed under the rules
+    below; it does **not** mean javac will certainly reject the line. A
+    surviving overload or constructor can still accept the call, and a compiler
+    error can occur on a line with no affected use (a coverage miss).
   - `unaffected`: explicitly listed, `changes` empty, `reason` says why;
   - `unresolved`: only used when a use itself could not be classified (the
     normal failure path is the `unresolved` array).
@@ -90,6 +104,16 @@ are two records; deducing a rename from evidence is a later, separate step.
   Removing the inherited method leaves the class without an implementation, so
   the class declaration stops compiling. The use is anchored at the class's
   `extends` clause (or the class name).
+- `constructor_call`: `new C(...)`, plus an explicit or implicit `super(...)`
+  call in a constructor. Constructors are not inherited. A `new C(...)` call is
+  judged only against constructors declared on `C`; a `super(...)` call is
+  judged only against constructors declared on the direct parent. An implicit
+  `super()` records the constructor the compiler actually selects, so a
+  variadic parent constructor appears as its array signature
+  (`Parent(String...)` -> `Parent#<init>(String[])`). If there is no
+  zero-argument constructor and more than one variadic constructor is
+  applicable, the implicit `super()` is ambiguous and is recorded in
+  `unresolved` instead of picking one.
 
 ### Linking rules
 
@@ -108,7 +132,12 @@ are two records; deducing a rename from evidence is a later, separate step.
    a different return type, the use is affected and the reason names both types.
 5. If the member was declared on a supertype of the resolved owner, the old
    hierarchy is checked before applying the removal (search by
-   `name(params)` plus `receiverType` subtype test).
+   `name(params)` plus `receiverType` subtype test). This fallback does **not**
+   apply to constructors: they are not inherited. A `constructor_call` matches
+   only a removed constructor on the class being constructed (the direct parent
+   for a `super(...)` call). This is a signature-level test: it does not
+   simulate overload resolution to see whether a different constructor could
+   accept the same call.
 6. A surviving method whose return type changed is marked affected, because any
    caller that consumes the result as the old type fails to compile.
 7. Parameter-type changes are affected.
@@ -127,12 +156,19 @@ Built from the unique `[ERROR] path.java:[line,col] message` diagnostics in
 `logs/<sha>-breaking.log` (duplicates from Maven's summary are collapsed).
 
 Each entry has `covered=true` only if an **affected** use exists at the same
-file and line, plus its `useIds`. Misses are never hidden:
+file and line, plus its `useIds`. This is a one-directional recall/coverage
+check, not a claim that "affected" and "fails to compile" are the same thing:
+an affected use may have no compiler error on its line (another overload still
+accepts the call), and an error may have no affected use (a miss). Misses are
+never hidden:
 
 - `only unresolved node(s) at this line: …` — the scanner saw the line but could
   not resolve it;
 - `uses exist at this line but none is marked affected: …` — a linking gap;
-- `no jedis-resolved use was found at this line` — the parser missed the node.
+- `no library-resolved use was found at this line` — the parser missed the node.
 
 `missed = uniqueErrors - covered`. This is a correctness check on the analyzer,
-not a property of the case.
+not a property of the case. `scripts/analyze.py` prints the same coverage, and
+the evaluation-log table's "Compiler errors covered" column uses it; none of
+these is a precision metric that requires every affected use to be a compiler
+error.

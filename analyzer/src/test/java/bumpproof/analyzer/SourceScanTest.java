@@ -1,8 +1,9 @@
 package bumpproof.analyzer;
 
+import bumpproof.analyzer.model.ApiChange;
+import bumpproof.analyzer.model.Unresolved;
+import bumpproof.analyzer.model.Use;
 import com.github.javaparser.resolution.TypeSolver;
-import com.github.javaparser.symbolsolver.resolution.typesolvers.CombinedTypeSolver;
-import com.github.javaparser.symbolsolver.resolution.typesolvers.ReflectionTypeSolver;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -14,6 +15,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SourceScanTest {
@@ -62,11 +64,205 @@ class SourceScanTest {
         assertTrue(r.uses.isEmpty());
     }
 
-    private static SourceScan.Result scan(Path root, Path file) {
-        TypeSolver solver = new CombinedTypeSolver(new ReflectionTypeSolver());
+    @Test
+    void explicitAndImplicitSuperCallsTargetTheDirectParent(@TempDir Path dir) throws Exception {
+        write(dir, "src/main/java/demo/library/Base.java",
+                "package demo.library;\n"
+                        + "public class Base {\n"
+                        + "  public Base() {}\n"
+                        + "  public Base(String s) {}\n"
+                        + "}\n");
+        Path file = write(dir, "src/main/java/demo/Child.java",
+                "package demo;\n"
+                        + "import demo.library.Base;\n"
+                        + "class Explicit extends Base {\n"
+                        + "  Explicit() { super(\"x\"); }\n"
+                        + "}\n"
+                        + "class Implicit extends Base {\n"
+                        + "  Implicit() {}\n"
+                        + "}\n"
+                        + "class Chained extends Base {\n"
+                        + "  Chained() { this(\"x\"); }\n"
+                        + "  Chained(String s) { super(s); }\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        List<String> constructors = new ArrayList<>();
+        for (Use u : r.uses) {
+            if ("constructor_call".equals(u.kind)) {
+                constructors.add(u.symbol);
+            }
+        }
+        constructors.sort(null);
+        assertEquals(List.of(
+                "demo.library.Base#<init>()",
+                "demo.library.Base#<init>(String)",
+                "demo.library.Base#<init>(String)"), constructors);
+    }
+
+    @Test
+    void anonymousObjectCreationIsAConstructorCallOnTheSupertype(@TempDir Path dir) throws Exception {
+        write(dir, "src/main/java/demo/library/Base.java",
+                "package demo.library;\n"
+                        + "public class Base {\n"
+                        + "  public Base() {}\n"
+                        + "}\n");
+        Path file = write(dir, "src/main/java/demo/WithAnon.java",
+                "package demo;\n"
+                        + "import demo.library.Base;\n"
+                        + "class WithAnon {\n"
+                        + "  Object f() { return new Base() {}; }\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        List<String> constructors = new ArrayList<>();
+        for (Use u : r.uses) {
+            if ("constructor_call".equals(u.kind)) {
+                constructors.add(u.symbol);
+            }
+        }
+        assertEquals(List.of("demo.library.Base#<init>()"), constructors);
+    }
+
+    @Test
+    void implicitSuperOnVarargsParentUsesArrayConstructor(@TempDir Path dir) throws Exception {
+        write(dir, "src/main/java/demo/library/Parent.java",
+                "package demo.library;\n"
+                        + "public class Parent {\n"
+                        + "  public Parent(String... names) {}\n"
+                        + "}\n");
+        Path file = write(dir, "src/main/java/demo/Child.java",
+                "package demo;\n"
+                        + "import demo.library.Parent;\n"
+                        + "class Child extends Parent {}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+        Use superUse = null;
+        for (Use u : r.uses) {
+            if ("constructor_call".equals(u.kind)) {
+                superUse = u;
+            }
+        }
+        assertNotNull(superUse);
+        assertEquals("demo.library.Parent#<init>(String[])", superUse.symbol);
+
+        ApiChange removed = new ApiChange("C001", "constructor_removed",
+                "demo.library.Parent#<init>(String[])", null,
+                "constructor removed", false, false);
+        new Linker(List.of(removed), noHierarchy(), noHierarchy()).link(r.uses);
+        assertEquals("affected", superUse.status);
+    }
+
+    @Test
+    void ambiguousVarargsImplicitSuperIsUnresolved(@TempDir Path dir) throws Exception {
+        write(dir, "src/main/java/demo/library/Parent.java",
+                "package demo.library;\n"
+                        + "public class Parent {\n"
+                        + "  public Parent(Object... values) {}\n"
+                        + "  public Parent(String... names) {}\n"
+                        + "}\n");
+        Path file = write(dir, "src/main/java/demo/Child.java",
+                "package demo;\n"
+                        + "import demo.library.Parent;\n"
+                        + "class Child extends Parent {}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        for (Use u : r.uses) {
+            assertFalse("constructor_call".equals(u.kind),
+                    "ambiguous implicit super must not pick a constructor: " + u.symbol);
+        }
+        Unresolved unresolved = null;
+        for (Unresolved u : r.unresolved) {
+            if ("constructor_call".equals(u.kind)) {
+                unresolved = u;
+            }
+        }
+        assertNotNull(unresolved, "ambiguous implicit super must be recorded as unresolved");
+        assertTrue(unresolved.reason.contains("ambiguous"),
+                "reason should say the implicit super is ambiguous: " + unresolved.reason);
+    }
+
+    @Test
+    void jdkHttpServerTypesResolve(@TempDir Path dir) throws Exception {
+        Path file = write(dir, "src/main/java/demo/UsesHttpExchange.java",
+                "package demo;\n"
+                        + "import com.sun.net.httpserver.HttpExchange;\n"
+                        + "class UsesHttpExchange {\n"
+                        + "  void handle(final HttpExchange exchange) {}\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        assertTrue(r.unresolved.isEmpty(),
+                "JDK com.sun.net.httpserver types must resolve: " + r.unresolved);
+        assertTrue(r.uses.isEmpty());
+    }
+
+    @Test
+    void analyzerClasspathTypesStayUnresolved(@TempDir Path dir) throws Exception {
+        Path file = write(dir, "src/main/java/demo/UsesAnalyzerClass.java",
+                "package demo;\n"
+                        + "import com.github.javaparser.JavaParser;\n"
+                        + "class UsesAnalyzerClass {\n"
+                        + "  JavaParser parser;\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        boolean recorded = false;
+        for (Unresolved u : r.unresolved) {
+            if ("type".equals(u.kind)) {
+                recorded = true;
+            }
+        }
+        assertTrue(recorded, "analyzer classpath must not become resolvable");
+    }
+
+    @Test
+    void unresolvedParentOfImplicitSuperIsRecorded(@TempDir Path dir) throws Exception {
+        Path file = write(dir, "src/main/java/demo/Child.java",
+                "package demo;\n"
+                        + "import demo.library.Missing;\n"
+                        + "class Child extends Missing {}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        boolean recorded = false;
+        for (Unresolved u : r.unresolved) {
+            if ("constructor_call".equals(u.kind)) {
+                recorded = true;
+            }
+        }
+        assertTrue(recorded, "unresolved implicit super must not be silently dropped");
+    }
+
+    private static HierarchyProbe noHierarchy() {
+        return new HierarchyProbe() {
+            @Override
+            public Found find(String typeFqn, String name, List<String> paramTypes) {
+                return null;
+            }
+
+            @Override
+            public boolean isSubtypeOf(String typeFqn, String ancestorFqn) {
+                return typeFqn.equals(ancestorFqn);
+            }
+        };
+    }
+
+    private static SourceScan.Result scan(Path root, Path file) throws Exception {
+        return scanWithSources(root, file);
+    }
+
+    private static SourceScan.Result scanWithSources(Path root, Path file) throws Exception {
+        TypeSolver solver = ScanSolver.create(
+                List.of(root.resolve("src/main/java")), List.of(), List.of());
         List<Path> files = new ArrayList<>();
         files.add(file);
-        return new SourceScan(solver, root).scan(files);
+        return new SourceScan(solver, root, List.of("demo.library")).scan(files);
     }
 
     private static Path write(Path root, String rel, String content) throws Exception {
