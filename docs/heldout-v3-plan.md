@@ -31,10 +31,14 @@ invalid and must be restarted on the frozen tree. Any fix made after seeing v3
 results is a development result, not v3 held-out evidence.
 
 The frozen analyzer is expected to carry the development-snapshot limitations
-recorded in `docs/design-transitive.md` (cross-artifact class moves,
-static-import artifact attribution, `@Override` declarations, and chained-call
-line attribution). They are not excluded from any metric: if they cause wrong
-verdicts on a v3 case, metric 3.3 records them as errors.
+recorded in `docs/design-transitive.md` (static-import artifact attribution,
+`@Override` declarations, and chained-call line attribution). Cross-artifact
+class moves are handled: a class present in another changed artifact's new jar
+is reported as `class_moved` and its uses are unaffected, except that a class
+which is also `final` in its new artifact keeps its `extends` uses affected
+through a `class_now_final` change. Limitations are not excluded from any
+metric: if they cause wrong verdicts on a v3 case, metric 3.3 records them as
+errors.
 
 ## 2. Case selection rule
 

@@ -445,26 +445,90 @@ change.
 | `ea03f648` (extra) | none | - |
 | `0e8625f4` (extra) | 2 (`JadlerHandler.java:25`, `:39`) | `JadlerHandler is not abstract and does not override abstract method handle(String,Request,HttpServletRequest,HttpServletResponse)` and the matching `@Override` error. The analyzer records the `extends AbstractHandler` use (`U003`, unaffected, "type still exists") but not the overriding method declaration, so the changed abstract method signature is never linked to it. Same cause as the pre-v3 miss; unchanged by transitive diffing. |
 
-### False positives introduced by artifact scoping (`5fcd0c3a`)
+### Cross-artifact moves (`5fcd0c3a`): fix and adjudication (development)
 
-In `pitest` 1.9.11 -> 1.10.0, `org.pitest.classinfo.ClassInfo` moves from the
-`pitest` jar to the `pitest-entry` jar (verified directly in both old and both
-new jars). Artifact-scoped diffing reports the class as removed from `pitest`,
-so 25 of the 27 affected uses are uses of `ClassInfo` (22 type/import
-references, 3 member uses, 1 `extends`, 1 constructor call) marked
-`type org.pitest.classinfo.ClassInfo no longer exists in the new jar`. On the
-real new classpath the class is present, and the only compiler error in that
-build is the unrelated `MutationReportListener.java:105` covered by `U021`.
-The remaining two affected uses (`U021`, `U094`) are genuine: `ReportCoverage`
-really loses `getClassInfo(Collection)`. So this case currently trades 25 false
-positives for no coverage gain: a class that moves between two changed
-artifacts is not modelled as still present. This is recorded as a known
-limitation of the v3 development snapshot, not fixed here.
+In `pitest` 1.9.11 -> 1.10.0 five classes move from `pitest` to `pitest-entry`:
+`ClassIdentifier`, `ClassInfo`, `ClassInfoVisitor`, `HierarchicalClassId` and
+`ProjectClassPaths`. `javap` against the four jars confirms each one is present
+in the old `pitest` jar, absent from the old `pitest-entry` jar, absent from the
+new `pitest` jar and present in the new `pitest-entry` jar. Artifact-scoped
+diffing had reported all five as removed from `pitest`, so 25 uses of
+`ClassInfo` were false positives (27 affected before).
+
+After the fix (T1.7, plus T1.8 for the finality case):
+
+- 5 `class_moved` changes owned by `pitest`, each with `newName`
+  `pitest-entry`.
+- 24 uses of `ClassInfo` are `unaffected` with reason
+  `moved from pitest to pitest-entry`: 21 type/import references, 2
+  `ClassInfo#getName()` calls and 1 three-argument constructor call.
+- `ClassInfo` is `final` in the new artifact and was not before, so one
+  `class_now_final` change (`C071`, binary and source incompatible) keeps
+  `U156` (`class MockClassInfo extends ClassInfo`,
+  `src/test/java/org/pitest/elements/utils/JsonParserTest.java:139`) `affected`
+  with reason `class is now final`. This was found while adjudicating the
+  moved uses and fixed before the final rerun.
+- The two remaining `class_removed` changes (`EnumConstructorFilter`,
+  `EnumConstructorFilterFactory`) are genuine: both are absent from every new
+  jar of the bump.
+- Summary `27 / 136 / 4` -> `3 / 160 / 4`; coverage stays `1/1` (`U021`).
+  `U021` and `U094` remain genuine: `ReportCoverage#getClassInfo(Collection)`
+  is no longer reachable from `CoverageDatabase` in the new hierarchy.
+
+Adjudication with `javap` and source: all 21 type/import uses name `ClassInfo`,
+which is present in the new `pitest-entry` jar; `U045`/`U092` call `getName()`,
+which exists on the new class; `U157` calls the constructor
+`(ClassPointer,ClassPointer,ClassInfoBuilder)`, which exists; `U156` was the
+only moved-class use that is genuinely broken, because the new class is final.
+So 24 moved uses are correctly unaffected and 1 is correctly affected.
+
+No other case changed. All 11 dev reports were regenerated with the final
+analyzer: outside `5fcd0c3a` there are 0 verdict or reason changes and 0
+removed uses (`f5a34301` 159/139/20, `17778ff2` 24/24/0, `b1a94140` 45/2/43,
+`d54b56b9` 226/9/217, `115827c6` 5/5/0, `c7c9590a` 10/5/5, `8e1f0f08` 29/28/1,
+`5b90c67e` 9/9/0, `ea03f648` 304/96/208, `0e8625f4` 23/7/16), and compiler
+coverage is unchanged for every case.
+
+Determinism: two runs of `5fcd0c3a` with the final analyzer produced identical
+`apiChanges`, `uses`, `summary`, `compilerCrosscheck` and `warnings`; only
+`generatedAt` differs.
+
+Adjudication sample: 20 uses that the transitive run marks `affected` and the
+committed single-artifact reports did not (seed 20261216, round-robin across
+artifacts: 4 `doxia-module-xhtml`, 8 `jooq`, 8 `spring-context`). All 20 are
+correct:
+
+- `c7c9590a` `U001`, `U005`, `U006`, `U007`: `RenderingContext` is absent from
+  every new jar of the bump, and the compiler errors on lines 32 and 385 are
+  covered.
+- `8e1f0f08` `U002`, `U004`, `U007`, `U011`, `U013`, `U016`, `U019`, `U024`:
+  the classes are present but their class files are major 61 against target 55,
+  and the build's covered diagnostics on `PostgresDDLDatabase.java` lines
+  12-18, 38-40, 49-50, 59, 61, 78-79, 84, 88-89, 97-98, 109, 112, 120 and 126
+  are all `cannot access`/`cannot find symbol` against them. `U019`
+  (`JooqLogger#warn`, line 81) has no diagnostic at that exact line, but it
+  calls `JooqLogger`, whose class file is also 61 (diagnostics on lines 17 and
+  40), so the call cannot compile.
+- `f5a34301` `U002`, `U031`, `U036`, `U039`, `U057`, `U089`, `U095`, `U125`:
+  the Spring annotation classes are present in `spring-context` but their class
+  files are major 61. The build's 25 covered diagnostics are all
+  `cannot access org.springframework.*` or `cannot find symbol` on the files
+  that use them (for example `MessageService.java:46`,
+  `RequestTemplateProvider.java:58`, `MessageController.java:53`,
+  `EndpointService.java:29-30`).
+
+`jackson` is present in case 1 as a changed artifact but has no affected uses
+(all 20 are `unaffected`). As controls, all 20 were checked with `javap`:
+`ObjectMapper` and `JsonNode` are present in `jackson-databind` 2.14.1, and the
+default constructor, `readTree(String)`, `readValue(InputStream,Class)`,
+`has(String)`, `get(String)` and `textValue()` all exist. 20/20 correct.
 
 ### Scope checks
 
 - `reports/dev-v3/` holds all 11 dev reports; the 11 committed
   `reports/*-analysis.json` files are unchanged.
 - `README.md` and `scripts/heldout_metrics.py` logic are unchanged.
-- The reruns produced no analyzer edit, and the analyzer tree hash recorded
-  above is the one used for every dev report.
+- The original Task 3 reruns produced no analyzer edit. The cross-artifact move
+  follow-up above is a later, deliberate edit; every `reports/dev-v3/` report
+  was regenerated with that final analyzer, and the tree hash recorded above is
+  the frozen Task 3 snapshot, not the follow-up.

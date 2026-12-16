@@ -1,19 +1,19 @@
 {
   "schemaVersion" : "1.0.0",
-  "generatedAt" : "2026-12-16T03:19:49.059370Z",
+  "generatedAt" : "2026-12-16T05:35:20.276929600Z",
   "inputs" : {
     "images" : {
       "pre" : {
         "ref" : "ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-pre",
         "digest" : "ghcr.io/chains-project/breaking-updates@sha256:908f8531275c90d2c3684c54f47a223b5ce7ad92700d3d916d1d68415c516c6e",
         "id" : "sha256:908f8531275c90d2c3684c54f47a223b5ce7ad92700d3d916d1d68415c516c6e",
-        "container" : "bp-extract-5fcd0c3ad772-pre-100616"
+        "container" : "bp-extract-5fcd0c3ad772-pre-354c7d"
       },
       "breaking" : {
         "ref" : "ghcr.io/chains-project/breaking-updates:5fcd0c3ad7727850c47602b17530dc355e5bd097-breaking",
         "digest" : "ghcr.io/chains-project/breaking-updates@sha256:5f3614ec05f317ea847dad9c9115e0c3d38e117b51551a29685fbc9536bcb9ac",
         "id" : "sha256:5f3614ec05f317ea847dad9c9115e0c3d38e117b51551a29685fbc9536bcb9ac",
-        "container" : "bp-extract-5fcd0c3ad772-brk-e8bdb4"
+        "container" : "bp-extract-5fcd0c3ad772-brk-8e454f"
       }
     },
     "source" : {
@@ -608,48 +608,48 @@
   }, {
     "id" : "C051",
     "artifact" : "pitest",
-    "kind" : "class_removed",
+    "kind" : "class_moved",
     "oldName" : "org.pitest.classinfo.ClassIdentifier",
-    "newName" : null,
-    "description" : "class removed: org.pitest.classinfo.ClassIdentifier",
-    "binaryCompatible" : false,
-    "sourceCompatible" : false
+    "newName" : "pitest-entry",
+    "description" : "class moved from pitest to pitest-entry: org.pitest.classinfo.ClassIdentifier",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
   }, {
     "id" : "C052",
     "artifact" : "pitest",
-    "kind" : "class_removed",
+    "kind" : "class_moved",
     "oldName" : "org.pitest.classinfo.ClassInfo",
-    "newName" : null,
-    "description" : "class removed: org.pitest.classinfo.ClassInfo",
-    "binaryCompatible" : false,
-    "sourceCompatible" : false
+    "newName" : "pitest-entry",
+    "description" : "class moved from pitest to pitest-entry: org.pitest.classinfo.ClassInfo",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
   }, {
     "id" : "C053",
     "artifact" : "pitest",
-    "kind" : "class_removed",
+    "kind" : "class_moved",
     "oldName" : "org.pitest.classinfo.ClassInfoVisitor",
-    "newName" : null,
-    "description" : "class removed: org.pitest.classinfo.ClassInfoVisitor",
-    "binaryCompatible" : false,
-    "sourceCompatible" : false
+    "newName" : "pitest-entry",
+    "description" : "class moved from pitest to pitest-entry: org.pitest.classinfo.ClassInfoVisitor",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
   }, {
     "id" : "C054",
     "artifact" : "pitest",
-    "kind" : "class_removed",
+    "kind" : "class_moved",
     "oldName" : "org.pitest.classinfo.HierarchicalClassId",
-    "newName" : null,
-    "description" : "class removed: org.pitest.classinfo.HierarchicalClassId",
-    "binaryCompatible" : false,
-    "sourceCompatible" : false
+    "newName" : "pitest-entry",
+    "description" : "class moved from pitest to pitest-entry: org.pitest.classinfo.HierarchicalClassId",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
   }, {
     "id" : "C055",
     "artifact" : "pitest",
-    "kind" : "class_removed",
+    "kind" : "class_moved",
     "oldName" : "org.pitest.classpath.ProjectClassPaths",
-    "newName" : null,
-    "description" : "class removed: org.pitest.classpath.ProjectClassPaths",
-    "binaryCompatible" : false,
-    "sourceCompatible" : false
+    "newName" : "pitest-entry",
+    "description" : "class moved from pitest to pitest-entry: org.pitest.classpath.ProjectClassPaths",
+    "binaryCompatible" : true,
+    "sourceCompatible" : true
   }, {
     "id" : "C056",
     "artifact" : "pitest",
@@ -783,6 +783,15 @@
     "oldName" : "org.pitest.mutationtest.execute.CatchNewClassLoadersTransformer#setLoader(ClassLoader)",
     "newName" : null,
     "description" : "method removed: org.pitest.mutationtest.execute.CatchNewClassLoadersTransformer#setLoader(ClassLoader)",
+    "binaryCompatible" : false,
+    "sourceCompatible" : false
+  }, {
+    "id" : "C071",
+    "artifact" : "pitest",
+    "kind" : "class_now_final",
+    "oldName" : "org.pitest.classinfo.ClassInfo",
+    "newName" : null,
+    "description" : "class is now final: org.pitest.classinfo.ClassInfo",
     "binaryCompatible" : false,
     "sourceCompatible" : false
   } ],
@@ -1406,9 +1415,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U040",
@@ -1454,9 +1463,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U043",
@@ -1486,9 +1495,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U045",
@@ -1502,9 +1511,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : "org.pitest.classinfo.ClassInfo",
     "returnType" : "org.pitest.classinfo.ClassName",
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "declaring type org.pitest.classinfo.ClassInfo was removed",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U046",
@@ -1550,9 +1559,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U049",
@@ -1597,9 +1606,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U052",
@@ -1725,9 +1734,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U060",
@@ -1741,9 +1750,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U061",
@@ -1789,9 +1798,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U064",
@@ -2093,9 +2102,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U083",
@@ -2221,9 +2230,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U091",
@@ -2253,9 +2262,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : "org.pitest.classinfo.ClassInfo",
     "returnType" : "org.pitest.classinfo.ClassName",
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "declaring type org.pitest.classinfo.ClassInfo was removed",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U093",
@@ -2333,9 +2342,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U098",
@@ -2365,9 +2374,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U100",
@@ -2381,9 +2390,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U101",
@@ -2397,9 +2406,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U102",
@@ -2461,9 +2470,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U106",
@@ -2477,9 +2486,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U107",
@@ -2509,9 +2518,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U109",
@@ -2541,9 +2550,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U111",
@@ -3085,9 +3094,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U145",
@@ -3212,9 +3221,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U153",
@@ -3228,9 +3237,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U154",
@@ -3277,8 +3286,8 @@
     "receiverType" : null,
     "returnType" : null,
     "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "type org.pitest.classinfo.ClassInfo no longer exists in the new jar",
+    "changes" : [ "C071" ],
+    "reason" : "class is now final",
     "classFileVersion" : null
   }, {
     "id" : "U157",
@@ -3292,9 +3301,9 @@
     "declaringType" : "org.pitest.classinfo.ClassInfo",
     "receiverType" : null,
     "returnType" : null,
-    "status" : "affected",
-    "changes" : [ "C052" ],
-    "reason" : "declaring type org.pitest.classinfo.ClassInfo was removed",
+    "status" : "unaffected",
+    "changes" : [ ],
+    "reason" : "moved from pitest to pitest-entry",
     "classFileVersion" : null
   }, {
     "id" : "U158",
@@ -3445,8 +3454,8 @@
   },
   "summary" : {
     "usesTotal" : 163,
-    "affected" : 27,
-    "unaffected" : 136,
+    "affected" : 3,
+    "unaffected" : 160,
     "unresolvedUses" : 0,
     "unresolvedSymbolsTotal" : 4,
     "byKind" : {
@@ -3458,8 +3467,8 @@
       "type_reference" : 71
     },
     "byStatus" : {
-      "affected" : 27,
-      "unaffected" : 136
+      "affected" : 3,
+      "unaffected" : 160
     },
     "byFile" : {
       "src/main/java/org/pitest/elements/MutationReportListener.java" : 25,

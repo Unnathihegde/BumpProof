@@ -28,6 +28,7 @@ import java.util.zip.ZipOutputStream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TransitiveDiffTest {
@@ -193,6 +194,107 @@ class TransitiveDiffTest {
             assertFalse(use.has("artifact"), "single-artifact use must not gain artifact: " + use);
         }
         assertEquals("affected", findUse(report.get("uses"), "demo.a.Alpha").path("status").asText());
+    }
+
+    @Test
+    void t1_7_classMovedToAnotherArtifactIsUnaffectedWithMovedReason(@TempDir(cleanup = CleanupMode.NEVER) Path dir) throws Exception {
+        Path alphaOld = jar(dir, "moved-alpha-old", 11, Map.of(
+                "demo/a/Widget.java",
+                "package demo.a; public class Widget { public String ping() { return \"p\"; } }",
+                "demo/a/Gone.java", "package demo.a; public class Gone {}"));
+        Path alphaNew = jar(dir, "moved-alpha-new", 11, Map.of(
+                "demo/a/Other.java", "package demo.a; public class Other {}"));
+        Path betaOld = jar(dir, "moved-beta-old", 11, Map.of(
+                "demo/b/Other.java", "package demo.b; public class Other {}"));
+        Path betaNew = jar(dir, "moved-beta-new", 11, Map.of(
+                "demo/a/Widget.java",
+                "package demo.a; public class Widget { public String ping() { return \"p\"; } }"));
+        SourceFixture src = source(dir,
+                "package app;\n"
+                        + "import demo.a.Gone;\n"
+                        + "import demo.a.Widget;\n"
+                        + "class App {\n"
+                        + "  String f(Widget w) { return w.ping(); }\n"
+                        + "  Gone g() { return null; }\n"
+                        + "}\n");
+        ArtifactPair primary = new ArtifactPair("lib-a", "demo:lib-a", alphaOld, alphaNew, "1", "2");
+        ArtifactPair moved = new ArtifactPair("lib-b", "demo:lib-b", betaOld, betaNew, "1", "2");
+        Fixture f = new Fixture(List.of(primary, moved), primary, src);
+
+        JsonNode report = JSON.readTree(analyze(dir, f, "moved").toFile());
+
+        JsonNode typeUse = findUse(report.get("uses"), "demo.a.Widget");
+        assertNotNull(typeUse);
+        assertEquals("unaffected", typeUse.path("status").asText(),
+                "a moved class is still on the combined new classpath");
+        assertEquals("moved from lib-a to lib-b", typeUse.path("reason").asText());
+
+        JsonNode call = findUse(report.get("uses"), "Widget#ping");
+        assertNotNull(call);
+        assertEquals("unaffected", call.path("status").asText());
+        assertEquals("moved from lib-a to lib-b", call.path("reason").asText());
+
+        JsonNode changed = findChange(report.get("apiChanges"), "class_moved", "demo.a.Widget");
+        assertNotNull(changed, "a cross-artifact move must be recorded as class_moved");
+        assertEquals("lib-a", changed.path("artifact").asText());
+        assertEquals("lib-b", changed.path("newName").asText());
+        assertNull(findChange(report.get("apiChanges"), "class_removed", "demo.a.Widget"));
+
+        JsonNode genuine = findUse(report.get("uses"), "demo.a.Gone");
+        assertNotNull(genuine);
+        assertEquals("affected", genuine.path("status").asText(),
+                "a class that exists in no new artifact is a true removal");
+        assertEquals("lib-a", findChange(report.get("apiChanges"),
+                "class_removed", "demo.a.Gone").path("artifact").asText());
+    }
+
+    @Test
+    void t1_8_movedClassThatBecameFinalStillBreaksExtendsUse(@TempDir(cleanup = CleanupMode.NEVER) Path dir) throws Exception {
+        Path alphaOld = jar(dir, "final-alpha-old", 11, Map.of(
+                "demo/a/Widget.java",
+                "package demo.a; public class Widget { public String ping() { return \"p\"; } }"));
+        Path alphaNew = jar(dir, "final-alpha-new", 11, Map.of(
+                "demo/a/Other.java", "package demo.a; public class Other {}"));
+        Path betaOld = jar(dir, "final-beta-old", 11, Map.of(
+                "demo/b/Other.java", "package demo.b; public class Other {}"));
+        Path betaNew = jar(dir, "final-beta-new", 11, Map.of(
+                "demo/a/Widget.java",
+                "package demo.a; public final class Widget { public String ping() { return \"p\"; } }"));
+        SourceFixture src = source(dir,
+                "package app;\n"
+                        + "import demo.a.Widget;\n"
+                        + "class App {\n"
+                        + "  Widget w() { return new Widget(); }\n"
+                        + "}\n"
+                        + "class Sub extends Widget {}\n");
+        ArtifactPair primary = new ArtifactPair("lib-a", "demo:lib-a", alphaOld, alphaNew, "1", "2");
+        ArtifactPair moved = new ArtifactPair("lib-b", "demo:lib-b", betaOld, betaNew, "1", "2");
+        Fixture f = new Fixture(List.of(primary, moved), primary, src);
+
+        JsonNode report = JSON.readTree(analyze(dir, f, "final").toFile());
+        JsonNode typeUse = null;
+        JsonNode extendUse = null;
+        for (JsonNode u : report.get("uses")) {
+            if (!"demo.a.Widget".equals(u.path("symbol").asText())) {
+                continue;
+            }
+            if ("extends".equals(u.path("kind").asText())) {
+                extendUse = u;
+            } else if (typeUse == null) {
+                typeUse = u;
+            }
+        }
+        assertNotNull(typeUse);
+        assertNotNull(extendUse);
+        assertEquals("unaffected", typeUse.path("status").asText());
+        assertEquals("moved from lib-a to lib-b", typeUse.path("reason").asText());
+        assertEquals("affected", extendUse.path("status").asText(),
+                "a moved class that became final cannot be extended");
+        assertEquals("class is now final", extendUse.path("reason").asText());
+        JsonNode nowFinal = findChange(report.get("apiChanges"), "class_now_final", "demo.a.Widget");
+        assertNotNull(nowFinal);
+        assertEquals("lib-a", nowFinal.path("artifact").asText());
+        assertFalse(nowFinal.path("binaryCompatible").asBoolean());
     }
 
     // ------------------------------------------------------------------ fixtures

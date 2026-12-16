@@ -62,6 +62,8 @@ the jar-diff ids as before. `oldName`/`newName` depend on `kind`:
 | `kind` | `oldName` | `newName` |
 |---|---|---|
 | `class_removed`, `class_added` | fully-qualified class name | `null` |
+| `class_moved` | fully-qualified class name | artifact id that now contains the class |
+| `class_now_final` | fully-qualified class name | `null` |
 | `interface_removed`, `interface_added` | fully-qualified interface name | `null` |
 | `superclass_changed` | old superclass | new superclass |
 | `method_removed`, `method_added` | `Owner#name(paramTypes)` | `null` |
@@ -78,6 +80,18 @@ overloads that differ only by parameter package would collide.
 
 Renames are **not invented**. `Client` disappearing and `Connection` appearing
 are two records; deducing a rename from evidence is a later, separate step.
+
+`class_moved` is different: it is emitted only when the *same fully-qualified
+class name* is present in another changed artifact's new jar in the same bump.
+The class did not disappear, it changed owning artifact, so the change is
+source- and binary-compatible and the uses that were linked to the removal are
+`unaffected` with reason `moved from <old artifact> to <new artifact>`.
+Removals with no new owner stay `class_removed` and stay breaking. When several
+new artifacts contain the class, the first artifact in report order wins. If the
+class is also `final` in its new artifact and was not final before, a separate
+`class_now_final` change (owned by the old artifact, binary and source
+incompatible) is emitted so `extends` uses stay `affected`; the move itself
+does not hide that break.
 
 ## `uses`
 

@@ -15,14 +15,21 @@ import japicmp.model.JApiParameter;
 import japicmp.model.JApiSuperclass;
 import bumpproof.analyzer.model.ApiChange;
 
+import java.io.DataInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
 /** Reads the old and new jars of the updated library and normalizes their differences. */
 public final class JarDiff {
@@ -92,10 +99,161 @@ public final class JarDiff {
             all.warnings.addAll(one.warnings);
             all.changes.addAll(one.changes);
         }
+        downgradeCrossArtifactMoves(artifacts, all);
         for (int i = 0; i < all.changes.size(); i++) {
             all.changes.get(i).id = String.format("C%03d", i + 1);
         }
         return all;
+    }
+
+    /**
+     * A class reported as removed from one artifact but present in another
+     * changed artifact's new jar did not disappear from the bump; it moved.
+     * The removal is downgraded to a non-breaking {@code class_moved} change
+     * naming the new owning artifact, and changes attributed to the class in
+     * its old artifact are dropped. If the class is final in the new artifact
+     * and was not final before, a {@code class_now_final} change keeps the
+     * break visible. Genuine removals are left untouched.
+     */
+    private static void downgradeCrossArtifactMoves(List<ArtifactJars> artifacts, Result all) {
+        Map<String, String> newOwner = new HashMap<>();
+        Map<String, ArtifactJars> byArtifact = new HashMap<>();
+        for (ArtifactJars a : artifacts) {
+            if (a.artifact == null || a.artifact.isEmpty()) {
+                continue;
+            }
+            byArtifact.put(a.artifact, a);
+            for (String fqn : classNames(a.newJar)) {
+                newOwner.putIfAbsent(fqn, a.artifact);
+            }
+        }
+        Set<String> moved = new HashSet<>();
+        Map<String, String> movedFrom = new HashMap<>();
+        List<ApiChange> extra = new ArrayList<>();
+        for (ApiChange ch : all.changes) {
+            if (!"class_removed".equals(ch.kind)) {
+                continue;
+            }
+            String target = newOwner.get(ch.oldName);
+            if (target == null || target.equals(ch.artifact)) {
+                continue;
+            }
+            ch.kind = "class_moved";
+            ch.newName = target;
+            ch.description = "class moved from " + ch.artifact + " to " + target
+                    + ": " + ch.oldName;
+            ch.binaryCompatible = true;
+            ch.sourceCompatible = true;
+            moved.add(ch.oldName);
+            movedFrom.put(ch.oldName, ch.artifact);
+            ArtifactJars from = byArtifact.get(ch.artifact);
+            ArtifactJars to = byArtifact.get(target);
+            if (from != null && to != null && becameFinal(from.oldJar, to.newJar, ch.oldName)) {
+                // The move does not hide a class-level break: an existing subclass
+                // can no longer extend a class that is final in its new artifact.
+                extra.add(new ApiChange(null, "class_now_final", ch.oldName, null,
+                        "class is now final: " + ch.oldName, false, false));
+                extra.get(extra.size() - 1).artifact = ch.artifact;
+            }
+        }
+        if (!moved.isEmpty()) {
+            all.changes.removeIf(ch -> !"class_moved".equals(ch.kind)
+                    && !"class_now_final".equals(ch.kind)
+                    && moved.contains(ownerOf(ch.oldName))
+                    && ch.artifact != null
+                    && ch.artifact.equals(movedFrom.get(ownerOf(ch.oldName))));
+            all.changes.addAll(extra);
+        }
+    }
+
+    private static boolean becameFinal(Path oldJar, Path newJar, String fqn) {
+        int oldAccess = classAccess(oldJar, fqn);
+        int newAccess = classAccess(newJar, fqn);
+        return oldAccess >= 0 && newAccess >= 0
+                && (oldAccess & 0x0010) == 0 && (newAccess & 0x0010) != 0;
+    }
+
+    private static int classAccess(Path jar, String fqn) {
+        String entry = fqn.replace('.', '/') + ".class";
+        try (JarFile jf = new JarFile(jar.toFile())) {
+            JarEntry e = jf.getJarEntry(entry);
+            if (e == null) {
+                return -1;
+            }
+            try (InputStream raw = jf.getInputStream(e);
+                 DataInputStream in = new DataInputStream(raw)) {
+                if (in.readInt() != 0xCAFEBABE) {
+                    return -1;
+                }
+                in.readUnsignedShort(); // minor
+                in.readUnsignedShort(); // major
+                int poolCount = in.readUnsignedShort();
+                for (int i = 1; i < poolCount; i++) {
+                    int tag = in.readUnsignedByte();
+                    switch (tag) {
+                        case 7:  // Class
+                        case 8:  // String
+                        case 16: // MethodType
+                        case 19: // Module
+                        case 20: // Package
+                            in.skipBytes(2);
+                            break;
+                        case 15: // MethodHandle
+                            in.skipBytes(3);
+                            break;
+                        case 3:  // Integer
+                        case 4:  // Float
+                        case 9:  // Fieldref
+                        case 10: // Methodref
+                        case 11: // InterfaceMethodref
+                        case 12: // NameAndType
+                        case 17: // Dynamic
+                        case 18: // InvokeDynamic
+                            in.skipBytes(4);
+                            break;
+                        case 5:  // Long
+                        case 6:  // Double
+                            in.skipBytes(8);
+                            i++;
+                            break;
+                        case 1:  // Utf8
+                            in.skipBytes(in.readUnsignedShort());
+                            break;
+                        default:
+                            return -1;
+                    }
+                }
+                return in.readUnsignedShort();
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("cannot read " + entry + " in " + jar, e);
+        }
+    }
+
+    private static Set<String> classNames(Path jar) {
+        Set<String> names = new HashSet<>();
+        try (JarFile jf = new JarFile(jar.toFile())) {
+            java.util.Enumeration<JarEntry> entries = jf.entries();
+            while (entries.hasMoreElements()) {
+                String name = entries.nextElement().getName();
+                if (name.endsWith(".class") && !name.endsWith("module-info.class")
+                        && !name.endsWith("package-info.class")) {
+                    names.add(name.substring(0, name.length() - ".class".length())
+                            .replace('/', '.'));
+                }
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("cannot read new jar " + jar, e);
+        }
+        return names;
+    }
+
+    private static String ownerOf(String name) {
+        if (name == null) {
+            return null;
+        }
+        int hash = name.indexOf('#');
+        return hash < 0 ? name : name.substring(0, hash);
     }
 
     private static Path normalize(Path p) {

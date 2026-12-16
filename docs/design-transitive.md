@@ -164,6 +164,15 @@ of the same manifest is the timestamp field `generatedAt`.
   compatible class from another artifact.
 - **T1.6** Single-artifact output keeps the legacy shape (no `artifact` or
   `inputs.artifacts` fields) and preserves existing verdicts.
+- **T1.7** (added before the follow-up fix) A class that exists in old `lib-a`
+  and only in new `lib-b`, and that the project uses, is `unaffected` with
+  reason `moved from lib-a to lib-b`, is recorded as `class_moved` owned by
+  `lib-a`, and is not recorded as `class_removed`; a class with no new owner
+  stays `class_removed` and its use stays `affected`.
+- **T1.8** (added after the first adjudication pass, before the finality fix) A
+  moved class that is `final` in its new artifact gets a `class_now_final`
+  change owned by its old artifact, its `extends` use stays `affected` with
+  reason `class is now final`, and its plain type use stays `unaffected`.
 
 Task 2 gates:
 
@@ -241,13 +250,13 @@ these cases are now development cases, not held-out evidence*.
   `reports/*-analysis.json`, `README.md`, `scripts/heldout_metrics.py` logic
   and every other committed report are untouched.
 
-Known limitations surfaced by these development runs, recorded but not fixed
-in this change:
+Known limitations surfaced by these development runs. Item 1 is fixed in
+the follow-up section; items 2-4 remain open in this development snapshot:
 
-1. A class that **moves from one changed artifact to another** is reported as
+1. A class that **moves from one changed artifact to another** was reported as
    removed from its old artifact. In `5fcd0c3a`, `ClassInfo` moves from
    `pitest` to `pitest-entry`, producing 25 false-positive affected uses while
-   coverage is unchanged.
+   coverage is unchanged. **Fixed in the follow-up below** (T1.7).
 2. **Static-import uses** are not attributed to an artifact (the symbol is
    `owner.member`, not `owner#member`), so a class-file-version change on the
    owner class does not reach them (`8e1f0f08`, `U008`).
@@ -257,3 +266,67 @@ in this change:
 4. **Chained call locations**: a use in a multi-line builder chain is
    attributed to the first line, so exact file+line coverage can miss a
    compiler error on a later line of the chain (`d54b56b9`).
+
+## Follow-up: cross-artifact moves (development)
+
+**T1.7, written before the fix:** a class `X` exists in old `lib-a` and only in
+new `lib-b`, and the project uses `X` (a type use and a method call). Expected:
+both uses `unaffected` with reason `moved from lib-a to lib-b`, a `class_moved`
+change owned by `lib-a` whose `newName` is `lib-b`, and no `class_removed` for
+`X`. Before the fix the test failed with `expected: <unaffected> but was:
+<affected>`; after the fix it passes.
+
+Design: after all per-artifact diffs, `JarDiff` indexes every class name in
+every changed artifact's **new** jar (first artifact in report order wins). A
+`class_removed` whose fully-qualified name is in that index under a different
+artifact is downgraded to `class_moved` (`binaryCompatible` and
+`sourceCompatible` true, `newName` = the new owning artifact id). Any other
+change attributed to that class and to the old artifact is dropped, because
+the class is not part of that artifact's new surface. `Linker` indexes
+`class_moved` per artifact and, for type, member and field uses of a moved
+class, sets `unaffected` with the moved reason instead of the removal.
+Removals with no new owner keep the old `class_removed` path and stay
+`affected`. Single-artifact reports take no part in this pass, so their shape
+and verdicts are unchanged.
+
+The downgrade must not hide a class-level break. If the class is `final` in
+its new artifact and was not final in the old one, the diff also emits a
+`class_now_final` change (owned by the old artifact, binary and source
+incompatible), and the linker marks `extends` uses of that class `affected`
+with reason `class is now final`. This was added after the first adjudication
+pass (T1.8, written before the change): `ClassInfo` moves and also becomes
+`final`, so the `extends ClassInfo` use in `5fcd0c3a` is genuinely broken and
+must not be reported as a clean move.
+
+### Follow-up results (development)
+
+Measured on 2026-12-16 in the `v3/transitive-diff` worktree with JDK 25.
+
+- **T1.7 pass.** Written first and shown failing with `expected: <unaffected>
+  but was: <affected>`; after the downgrade it passes, including the
+  true-removal half (a class present in no new artifact stays
+  `class_removed` and its use stays `affected`).
+- **T1.8 pass.** Also written first and shown failing with `expected:
+  <affected> but was: <unaffected>`; a moved class that is `final` in its new
+  artifact now gets a `class_now_final` change and its `extends` use stays
+  `affected`.
+- **Suites.** `mvn -B -f analyzer/pom.xml test`: 49 tests, 0 failures.
+  `python -m unittest discover -s tests`: 44 tests, OK.
+- **All 11 dev reports regenerated** with the final analyzer under
+  `reports/dev-v3/` and schema-valid. Outside `5fcd0c3a` there are 0 verdict,
+  reason or coverage changes.
+- **`5fcd0c3a` before -> after:** `27 / 136 / 4` -> `3 / 160 / 4`
+  (affected / unaffected / unresolved), coverage `1/1` unchanged, changes
+  `70` -> `71` (5 `class_moved` + 1 `class_now_final` replace 5
+  `class_removed`). The 25 former false positives are 24 moved-unaffected uses
+  plus the one genuinely broken `extends` use.
+- **Determinism.** Two runs of `5fcd0c3a` with the final analyzer produced
+  identical `apiChanges` (including `C###` ids), `uses` (including `U###` ids
+  and reasons), `summary`, `compilerCrosscheck` and `warnings`; only
+  `generatedAt` differs.
+- **Adjudication.** 24/24 moved-unaffected uses verified with `javap` and
+  source (21 class references, 2 `getName()` calls, 1 constructor call), and
+  the 20-use stratified sample of newly affected uses is 20/20 correct; the 20
+  jackson uses are 20/20 correctly unaffected. Details are in the evaluation
+  log.
+

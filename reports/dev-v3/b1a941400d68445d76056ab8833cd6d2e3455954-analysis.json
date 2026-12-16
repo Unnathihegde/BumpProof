@@ -1,19 +1,19 @@
 {
   "schemaVersion" : "1.0.0",
-  "generatedAt" : "2026-12-16T03:19:16.895210900Z",
+  "generatedAt" : "2026-12-16T05:35:13.857883500Z",
   "inputs" : {
     "images" : {
       "pre" : {
         "ref" : "ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-pre",
         "digest" : "ghcr.io/chains-project/breaking-updates@sha256:0cd6c8b2cb472dffafc25f98b5089a0e93582bc8ece0a6eafc61bf34a22960ee",
         "id" : "sha256:0cd6c8b2cb472dffafc25f98b5089a0e93582bc8ece0a6eafc61bf34a22960ee",
-        "container" : "bp-extract-b1a941400d68-pre-3e7d90"
+        "container" : "bp-extract-b1a941400d68-pre-0bea44"
       },
       "breaking" : {
         "ref" : "ghcr.io/chains-project/breaking-updates:b1a941400d68445d76056ab8833cd6d2e3455954-breaking",
         "digest" : "ghcr.io/chains-project/breaking-updates@sha256:388e159a3286ecf6acbf2dff3463a4129cd8f071b74d8b7996e5c54f62e7ece9",
         "id" : "sha256:388e159a3286ecf6acbf2dff3463a4129cd8f071b74d8b7996e5c54f62e7ece9",
-        "container" : "bp-extract-b1a941400d68-brk-83f027"
+        "container" : "bp-extract-b1a941400d68-brk-b556e0"
       }
     },
     "source" : {

@@ -14,6 +14,8 @@ public final class Linker {
     /** Change lookup indexes for one artifact (or the global single-artifact index). */
     private static final class Scope {
         final Map<String, ApiChange> classRemoved = new HashMap<>();
+        final Map<String, ApiChange> classMoved = new HashMap<>();
+        final Map<String, ApiChange> classNowFinal = new HashMap<>();
         final Map<String, ApiChange> interfaceRemoved = new HashMap<>();
         final Map<String, ApiChange> removedBySignature = new HashMap<>();
         final Map<String, List<ApiChange>> removedByMember = new HashMap<>();
@@ -26,6 +28,12 @@ public final class Linker {
                 switch (c.kind) {
                     case "class_removed":
                         classRemoved.put(Canon.className(c.oldName), c);
+                        break;
+                    case "class_moved":
+                        classMoved.put(Canon.className(c.oldName), c);
+                        break;
+                    case "class_now_final":
+                        classNowFinal.put(Canon.className(c.oldName), c);
                         break;
                     case "interface_removed":
                         interfaceRemoved.put(Canon.className(c.oldName), c);
@@ -136,6 +144,16 @@ public final class Linker {
             affected(u, removed, "type " + u.symbol + " no longer exists in the new jar");
             return;
         }
+        ApiChange moved = scope.classMoved.get(Canon.className(u.symbol));
+        if (moved != null) {
+            ApiChange nowFinal = scope.classNowFinal.get(Canon.className(u.symbol));
+            if (nowFinal != null && "extends".equals(u.kind)) {
+                affected(u, nowFinal, "class is now final");
+                return;
+            }
+            unaffected(u, movedReason(moved));
+            return;
+        }
         if ("implements".equals(u.kind)) {
             ApiChange iface = scope.interfaceRemoved.get(Canon.className(u.symbol));
             if (iface != null) {
@@ -154,6 +172,15 @@ public final class Linker {
         String name = nameOf(sig);
         List<String> params = paramsOf(sig);
         String probeType = u.receiverType != null ? u.receiverType : u.declaringType;
+
+        ApiChange movedMember = scope.classMoved.get(Canon.className(u.declaringType));
+        if (movedMember == null && u.receiverType != null) {
+            movedMember = scope.classMoved.get(Canon.className(u.receiverType));
+        }
+        if (movedMember != null) {
+            unaffected(u, movedReason(movedMember));
+            return;
+        }
 
         ApiChange classChange = scope.classRemoved.get(Canon.className(u.declaringType));
         if (classChange != null) {
@@ -278,6 +305,14 @@ public final class Linker {
         if (u.status != null) {
             return;
         }
+        ApiChange moved = scope.classMoved.get(Canon.className(u.declaringType));
+        if (moved == null && u.receiverType != null) {
+            moved = scope.classMoved.get(Canon.className(u.receiverType));
+        }
+        if (moved != null) {
+            unaffected(u, movedReason(moved));
+            return;
+        }
         ApiChange receiverChange = u.receiverType == null ? null
                 : scope.classRemoved.get(Canon.className(u.receiverType));
         if (receiverChange != null) {
@@ -302,6 +337,10 @@ public final class Linker {
     private static void unaffected(Use u, String reason) {
         u.status = "unaffected";
         u.reason = reason;
+    }
+
+    private static String movedReason(ApiChange change) {
+        return "moved from " + change.artifact + " to " + change.newName;
     }
 
     private static String ownerOf(String signature) {
