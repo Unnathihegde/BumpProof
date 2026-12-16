@@ -530,5 +530,8 @@ default constructor, `readTree(String)`, `readValue(InputStream,Class)`,
 - `README.md` and `scripts/heldout_metrics.py` logic are unchanged.
 - The original Task 3 reruns produced no analyzer edit. The cross-artifact move
   follow-up above is a later, deliberate edit; every `reports/dev-v3/` report
-  was regenerated with that final analyzer, and the tree hash recorded above is
-  the frozen Task 3 snapshot, not the follow-up.
+  was regenerated with that final analyzer, whose `analyzer/src` tree is
+  `cbeca2dbffa6ba6d81d3867a14bd34c4ae4b7a11` (identical at `ddf3fec` and at
+  the `main` merge `23ef21f`). The tree hash recorded above is the frozen Task 3
+  snapshot, not the follow-up; `docs/heldout-v3-plan.md` remains the place where
+  the v3 freeze hash is recorded when that freeze is taken.
