@@ -77,7 +77,9 @@ reported precisely.
 ## Human-reviewed verdict sample
 
 The completed held-out manual sample (28 of 28 uses, seed `20261214`) was
-adjudicated by an AI agent using `javap` and the source line. Repeat the
-adjudication with independent human reviewers, ideally blinded to analyzer
-status, to validate the 27/28 precision result and the `U004` false-negative
-finding without relying on AI-only ground truth.
+adjudicated by an AI agent using `javap` and the source line. The v2 held-out
+sample (63 of 63 uses, seed `20261214`) was likewise judged by an AI agent.
+Repeat the adjudication with independent human reviewers, ideally blinded to
+analyzer status, to validate the 27/28 v1 precision result and the `U004`
+false-negative finding, and the v2 63/63 result (43/63 under a strict
+signature-only reading), without relying on AI-only ground truth.

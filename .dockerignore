@@ -1,0 +1,14 @@
+.git
+.github
+.pytest_cache
+__pycache__
+*.pyc
+.venv
+analyzer/target
+logs
+work
+tools
+reports
+data
+notes
+tests/e2e/sample/build
