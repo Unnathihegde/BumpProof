@@ -32,13 +32,12 @@ correct. Under a strict signature-only reading the manual sample is **43/63**.
 The run produced **47 class-version flags with no false positives**. Results and
 every miss are in [`docs/heldout-v2-plan.md`](docs/heldout-v2-plan.md) §6.
 
-Caveats: the manual sample was adjudicated by an AI agent, not independent
-humans; 20 of the affected verdicts rely on the Java toolchain being unable to
-read the new class files rather than on a removed or changed signature; case 1
-accounts for 20 of the 22 compiler-coverage misses because the bump also
-upgrades transitive `spring-context`, which the analyzer does not diff; and v2
-is a different population from v1 (3/43), so the two coverage figures are not
-directly comparable.
+Caveats: the 63 verdicts were judged by an AI agent, not independent human
+reviewers; 20 of the affected verdicts depend on the Java toolchain not reading
+class-file version 61 (they are not removed or changed signatures); case 1 has
+20 of the 22 misses because the bump also updates transitive `spring-context`,
+which the analyzer does not diff; and v2 is a different population from v1
+(3/43), so this is not a like-for-like comparison.
 
 ## Worked example
 
