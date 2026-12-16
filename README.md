@@ -430,16 +430,22 @@ The main limits apply to both the benchmark driver and the standalone CLI:
   resolve go into `unresolved` and are not classified as affected or
   unaffected. They are not silently treated as safe; the v2 unresolved rate is
   2374/2849, and they include parser, Mockito, and generic-type gaps.
-- **Transitive dependencies are not diffed.** Only the single old/new artifact
-  pair supplied to the tool is compared. A dependency bump that also changes
-  transitive libraries can break the build outside that artifact: 20 of the 22
-  v2 coverage misses are case 1's transitive `spring-context` update.
+- **Artifacts outside the bump are not diffed.** The analyzer now diffs every
+  old/new artifact pair reported for a bump, including transitive artifacts
+  updated in the same bump (development results only). Libraries the bump does
+  not update remain out of scope, because the analyzer does not walk a full
+  dependency tree. The 20 of the 22 v2 coverage misses from case 1's transitive
+  `spring-context` update belong to the unchanged v2 measurement.
 - **Lombok and other generated members are invisible.** Annotation-generated
   members such as Lombok `@Slf4j` loggers are absent from the source AST and
   jar diff, so uses of them become unresolved entries rather than verdicts.
-- **Single-artifact diff only.** The analyzer compares one old jar with one new
-  jar; it does not walk a dependency tree, infer renames, or simulate full
-  Java overload resolution.
+- **Single-artifact diff is superseded for bumped transitive artifacts
+  (development).** The analyzer compares the old/new jar pairs reported for the
+  bump, so transitive artifacts updated in the same bump are now diffed too.
+  This is a development result only: the v2 held-out run predates it and its
+  21/43 (48.8%) compiler coverage is unchanged. The analyzer still does not walk
+  a full dependency tree, infer renames, or simulate full Java overload
+  resolution.
 
 ## Credits
 
