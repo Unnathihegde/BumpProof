@@ -6,6 +6,9 @@ work/
 # analyzer build output
 analyzer/target/
 
+# e2e fixture build output
+tests/e2e/sample/build/
+
 # python
 __pycache__/
 *.pyc
