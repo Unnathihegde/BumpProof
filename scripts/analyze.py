@@ -333,6 +333,129 @@ def map_container_jar(entry: str, m2_host: Path) -> Path | None:
     return m2_host / rel
 
 
+def m2_coordinates(entry: str) -> tuple[str, str, str] | None:
+    """group, artifact, version from a container m2 jar path (no classifiers)."""
+    prefix = M2_CONTAINER + "/"
+    if not entry.startswith(prefix) or not entry.endswith(".jar"):
+        return None
+    parts = entry[len(prefix):].split("/")
+    if len(parts) < 4:
+        return None
+    group = ".".join(parts[:-3])
+    artifact = parts[-3]
+    version = parts[-2]
+    if not group or not artifact or not version:
+        return None
+    if parts[-1] != f"{artifact}-{version}.jar":
+        # Classifier jars are not the artifact's main API jar.
+        return None
+    return group, artifact, version
+
+
+def dependency_map(entries: list[str]) -> dict[str, dict[str, str]]:
+    """Maven coordinate -> resolved version and container path."""
+    found: dict[str, dict[str, str]] = {}
+    for entry in entries:
+        coords = m2_coordinates(entry)
+        if coords is None:
+            continue
+        group, artifact, version = coords
+        found[f"{group}:{artifact}"] = {
+            "group": group,
+            "artifact": artifact,
+            "version": version,
+            "entry": entry,
+        }
+    return found
+
+
+def maven_dependency_entries(image: str, project_root: str,
+                             work: Path, log_name: str) -> list[str]:
+    """Resolve the -breaking dependency graph inside the image, without a mount.
+
+    The image already contains the breaking project and its populated local
+    repository, so an offline verbose test-compile reaches every module's
+    resolved classpath even when compilation fails (`--fail-never`).
+    """
+    log_path = work / log_name
+    cmd = ["docker", "run", "--rm", "--network", NETWORK_POLICY,
+           "--platform", PLATFORM,
+           "--name", f"bp-deps-{secrets.token_hex(4)}",
+           "-w", project_root, image,
+           "mvn", "-o", "-B", "-X", "--fail-never", "test-compile"]
+    proc = run(cmd, timeout=3600)
+    text = proc.stdout + proc.stderr
+    log_path.write_text(text, encoding="utf-8", errors="replace")
+    return parse_debug_classpath(text)
+
+
+def copy_jars_from_image(image: str, wanted: list[tuple[str, Path]]) -> None:
+    """Copy container jar paths out of a throwaway create/cp/rm container."""
+    if not wanted:
+        return
+    name = f"bp-jars-{secrets.token_hex(4)}"
+    p = docker("create", "--name", name, "--platform", PLATFORM, image)
+    if p.returncode != 0:
+        raise Fail(EXIT["EXTRACT"], f"docker create {image} failed: {p.stderr.strip()}")
+    try:
+        for entry, dest in wanted:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            cp = docker("cp", f"{name}:{entry}", str(dest))
+            if cp.returncode != 0:
+                # Only artifacts with a real old and new jar are added.
+                dest.unlink(missing_ok=True)
+    finally:
+        docker("rm", "-f", name)
+
+
+def changed_artifact_pairs(pre_entries: list[str], breaking_entries: list[str],
+                           primary: str, old_m2: Path, work: Path,
+                           breaking_image: str) -> list[dict[str, Any]]:
+    """Artifacts whose resolved version differs between -pre and -breaking."""
+    before = dependency_map(pre_entries)
+    after = dependency_map(breaking_entries)
+    changed = []
+    for coordinate in sorted(set(before) & set(after)):
+        if coordinate == primary:
+            continue
+        old = before[coordinate]
+        new = after[coordinate]
+        if old["version"] == new["version"]:
+            continue
+        old_path = map_container_jar(old["entry"], old_m2)
+        if old_path is None or not old_path.is_file():
+            continue
+        changed.append({
+            "coordinate": coordinate,
+            "group": old["group"],
+            "artifact": old["artifact"],
+            "old_version": old["version"],
+            "new_version": new["version"],
+            "old_path": old_path,
+            "new_entry": new["entry"],
+        })
+    if changed:
+        targets = []
+        for item in changed:
+            safe = item["coordinate"].replace(":", "__")
+            item["new_path"] = work / "libs" / f"{safe}-{item['new_version']}.jar"
+            targets.append((item["new_entry"], item["new_path"]))
+        copy_jars_from_image(breaking_image, targets)
+    return [item for item in changed if item.get("new_path") and item["new_path"].is_file()]
+
+
+def artifact_ids(changed: list[dict[str, Any]], primary_artifact: str) -> None:
+    """Use the Maven artifactId unless it collides, then use group:artifact."""
+    counts: dict[str, int] = {}
+    for item in changed:
+        counts[item["artifact"]] = counts.get(item["artifact"], 0) + 1
+    for item in changed:
+        item["artifact_id"] = (item["artifact"]
+                              if counts[item["artifact"]] == 1
+                              and item["artifact"] != primary_artifact
+                              else item["coordinate"])
+
+
 def maven_classpath(image: str, src_dir: Path, project_root: str,
                     work: Path) -> dict[str, Any]:
     log_path = work / "classpath.log"
@@ -377,8 +500,10 @@ def repair_manifest(path: Path) -> None:
     """Refresh derived jar facts in a cached manifest (the jar itself is unchanged)."""
     data = json.loads(path.read_text(encoding="utf-8"))
     changed = False
-    for key in ("old", "new"):
-        jar = data["jars"][key]
+    jars = [data["jars"][key] for key in ("old", "new")]
+    for artifact in data["jars"].get("artifacts") or []:
+        jars.extend([artifact["old"], artifact["new"]])
+    for jar in jars:
         major = class_major(Path(jar["path"]))
         if jar.get("classMajor") != major:
             jar["classMajor"] = major
@@ -485,10 +610,69 @@ def extraction_manifest(case: dict[str, Any], refresh: bool) -> Path:
     test_files = sum(len(list(d.rglob("*.java"))) for d in test_dirs)
     breaking_pom = work / "breaking-pom.xml"
 
-    library_packages = sorted(set(jar_packages(old_jar)) | set(jar_packages(new_target)))
+    changed: list[dict[str, Any]] = []
+    pre_deps = cp["container_jars"]
+    breaking_deps = maven_dependency_entries(brk_img, project_root, work,
+                                             "dependencies-breaking.log")
+    changed = changed_artifact_pairs(
+        pre_deps, breaking_deps, f"{group}:{artifact}", work / "m2", work, brk_img)
+    artifact_ids(changed, artifact)
+    if changed:
+        print("transitive  " + ", ".join(
+            f"{item['coordinate']} {item['old_version']} -> {item['new_version']}"
+            for item in changed))
+
+    package_set = set(jar_packages(old_jar)) | set(jar_packages(new_target))
+    for item in changed:
+        package_set.update(jar_packages(item["old_path"]))
+        package_set.update(jar_packages(item["new_path"]))
+    library_packages = sorted(package_set)
     if not library_packages:
         raise Fail(EXIT["EXTRACT"],
                    f"no package names in {artifact} jars; cannot scope the scan")
+
+    primary_jar_info = {
+        "old": {
+            "path": str(old_jar),
+            "sha256": sha256_file(old_jar),
+            "version": old_version,
+            "bytes": old_jar.stat().st_size,
+            "classMajor": class_major(old_jar),
+        },
+        "new": {
+            "path": str(new_target),
+            "sha256": sha256_file(new_target),
+            "version": new_version,
+            "bytes": new_target.stat().st_size,
+            "classMajor": class_major(new_target),
+        },
+    }
+    artifact_entries = None
+    if changed:
+        artifact_entries = [{
+            "artifact": artifact,
+            "coordinate": f"{group}:{artifact}",
+            **primary_jar_info,
+        }]
+        for item in changed:
+            artifact_entries.append({
+                "artifact": item["artifact_id"],
+                "coordinate": item["coordinate"],
+                "old": {
+                    "path": str(item["old_path"]),
+                    "sha256": sha256_file(item["old_path"]),
+                    "version": item["old_version"],
+                    "bytes": item["old_path"].stat().st_size,
+                    "classMajor": class_major(item["old_path"]),
+                },
+                "new": {
+                    "path": str(item["new_path"]),
+                    "sha256": sha256_file(item["new_path"]),
+                    "version": item["new_version"],
+                    "bytes": item["new_path"].stat().st_size,
+                    "classMajor": class_major(item["new_path"]),
+                },
+            })
 
     manifest = {
         "schemaVersion": 1,
@@ -518,20 +702,9 @@ def extraction_manifest(case: dict[str, Any], refresh: bool) -> Path:
                            and sha256_file(pre_pom) != sha256_file(breaking_pom)),
         },
         "jars": {
-            "old": {
-                "path": str(old_jar),
-                "sha256": sha256_file(old_jar),
-                "version": old_version,
-                "bytes": old_jar.stat().st_size,
-                "classMajor": class_major(old_jar),
-            },
-            "new": {
-                "path": str(new_target),
-                "sha256": sha256_file(new_target),
-                "version": new_version,
-                "bytes": new_target.stat().st_size,
-                "classMajor": class_major(new_target),
-            },
+            "old": primary_jar_info["old"],
+            "new": primary_jar_info["new"],
+            **({"artifacts": artifact_entries} if artifact_entries else {}),
         },
         "classpath": {
             "method": cp["method"],
@@ -631,10 +804,11 @@ def check_expectations(sha: str, report_path: Path) -> list[str]:
     return failures
 
 
-def summarize(case: dict[str, Any], report: dict[str, Any]) -> None:
+def summarize(case: dict[str, Any], report: dict[str, Any],
+              reports_dir: Path = REPORTS_DIR) -> None:
     s = report["summary"]
     cc = report.get("compilerCrosscheck") or {}
-    print(f"\nreport    {REPORTS_DIR / (case['sha'] + '-analysis.json')}")
+    print(f"\nreport    {reports_dir / (case['sha'] + '-analysis.json')}")
     print(f"source    {report['inputs']['source']['mainFiles']} main + "
           f"{report['inputs']['source']['testFiles']} test files")
     print(f"classpath {len(report['inputs']['classpath']['jars'])} jars via "
@@ -670,7 +844,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--refresh", action="store_true", help="re-extract from the images")
     parser.add_argument("--rebuild", action="store_true", help="rebuild the analyzer jar")
     parser.add_argument("--no-build", action="store_true", help="fail if the jar is missing")
+    parser.add_argument("--reports-dir", default=str(REPORTS_DIR),
+                        help="directory for <sha>-analysis.json (default: reports/)")
     args = parser.parse_args(argv)
+    reports_dir = Path(args.reports_dir).resolve()
 
     try:
         case = load_case(resolve_case(args.case))
@@ -688,7 +865,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             build_analyzer(rebuild=args.rebuild)
 
-        out = REPORTS_DIR / f"{sha}-analysis.json"
+        out = reports_dir / f"{sha}-analysis.json"
         run_analyzer(manifest, out)
         validate_schema(out)
         print("schema    ok")
@@ -703,7 +880,7 @@ def main(argv: list[str] | None = None) -> int:
             print("expect    ok")
 
         report = json.loads(out.read_text(encoding="utf-8"))
-        summarize(case, report)
+        summarize(case, report, reports_dir)
         return EXIT["OK"]
 
     except Fail as e:

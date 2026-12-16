@@ -377,3 +377,94 @@ their uses only carry the additive `classFileVersion` field. These remain
 development results on the four former held-out cases, not held-out evidence.
 Tests after the merge: Java `mvn test` 41/41 and Python `unittest discover`
 38/38, both passing.
+
+## Post-v2 changes (v3/transitive-diff); all of these cases are now development cases, not held-out evidence
+
+The nine committed cases (five v2 primaries, four v1 cases) were re-run on
+branch `v3/transitive-diff` with
+`python scripts/analyze.py <sha> --refresh --reports-dir reports/dev-v3`
+against `analyzer/src` tree `e44034c1914a18275cb4fea8beeb80fefe3cd0e6`.
+`ea03` and `0e8625` were re-run with the same command as a regression check.
+All 11 reports are schema-valid. No analyzer source changed during the reruns
+and no committed report, `README.md`, or `scripts/heldout_metrics.py` logic was
+touched. Everything below is a development result.
+
+### Before/after (uses / affected / unaffected / unresolved, compiler coverage)
+
+| Case | Project | Before | After | Changed artifacts (old -> new) |
+|---|---|---|---|---|
+| `f5a34301` | IDS-Messaging-Services | 23/23/0/610, 5/25 | **159/139/20/610, 25/25** | 7: `spring-webmvc` 5.3.24->6.0.4; `spring-aop`, `spring-context`, `spring-expression` 5.3.24->6.0.4; `jackson-annotations`, `jackson-core`, `jackson-databind` 2.11.2->2.14.1 |
+| `17778ff2` | camunda-platform-7-mockito | 24/24/0/73, 7/8 | 24/24/0/73, 7/8 | 5: `spring-context` 5.3.23->6.0.7; `spring-aop`, `spring-core`, `spring-expression`, `spring-jcl` 5.3.23->6.0.7 |
+| `b1a94140` | fluxtion | 45/2/43/1576, 2/2 | 45/2/43/1576, 2/2 | none (no resolved version changed) |
+| `5fcd0c3a` | pitest-mutation-testing-elements-plugin | 157/2/155/4, 1/1 | 163/27/136/4, 1/1 | 2: `pitest-entry` 1.9.11->1.10.0; `pitest` 1.9.11->1.10.0 |
+| `d54b56b9` | java-pubsub-group-kafka-connector | 226/9/217/111, 6/7 | 226/9/217/111, 6/7 | none |
+| `115827c6` | dropwizard-pac4j | 5/5/0/10, 3/6 | 5/5/0/10, 3/6 | none |
+| `c7c9590a` | scoverage-maven-plugin | 4/1/3/5, 0/3 | **10/5/5/5, 3/3** | 9: `doxia-site-renderer` 1.0->1.11.1; `doxia-core`, `doxia-decoration-model`, `doxia-module-xhtml` 1.0->1.11.1; `commons-collections` 3.2->3.2.2; `commons-lang` 2.1->2.4; `velocity` 1.5->1.7; `plexus-i18n` 1.0-beta-7->1.0-beta-10; `plexus-velocity` 1.1.7->1.2 |
+| `8e1f0f08` | jooq-meta-postgres-flyway | 10/10/0/1, 9/30 | **29/28/1/1, 26/30** | 3: `jooq-meta` 3.16.6->3.17.0; `jooq` 3.16.6->3.17.0; `r2dbc-spi` 0.9.0.RELEASE->0.9.1.RELEASE |
+| `5b90c67e` | LPVS | 9/9/0/953, 4/4 | 9/9/0/953, 4/4 | none |
+| `ea03f648` (extra) | JRedisGraph | 304/96/208/4, 79/79 | 304/96/208/4, 79/79 | 2: `jedis` 3.9.0->4.3.2; `slf4j-api` 1.7.30->1.7.36 |
+| `0e8625f4` (extra) | jadler | 21/7/14/19, 6/8 | 23/7/16/19, 6/8 | 4: `jetty-server` 8.1.11.v20130520->11.0.10; `jetty-http`, `jetty-io`, `jetty-util` same versions |
+
+Pooled over the nine requested development cases: before 503 uses / 85
+affected / 418 unaffected / 3343 unresolved and 37/86 covered compiler errors;
+after 670 / 248 / 422 / 3343 and 77/86. The unresolved total is identical
+because unresolved outcomes are never reclassified. Split by class, before ->
+after: the 5 multi-artifact cases go 22/67 -> 62/67 covered, the 4
+single-artifact cases stay at 15/19.
+
+`ea03` now also lists `slf4j-api` as a changed artifact but has zero status
+changes and all 304 uses tagged. `0e8625` gains two *unaffected* uses from
+`jetty-http` (`JettyStubHttpServer.java` lines 59 and 70), so its dev-v3
+totals are 23/7/16/19; the single-artifact rerun from the cached manifest is
+still 21/7/14/19 and 6/8, as recorded under Task 2.
+
+### Case 1 detail: IDS-Messaging-Services (`f5a34301`)
+
+Coverage before was **5/25** and after is **25/25**. Of the 25 errors, 5 are on
+lines whose uses are tagged `spring-webmvc` (the primary jar) and 20 are on
+lines whose uses are tagged `spring-context`, a transitive jar that the old
+single-artifact path never diffed. Affected uses rise 23 -> 139 (the 116 extra
+uses are uses of transitive Spring/Jackson types), while unresolved stays at
+610 and all 2047 API changes and 159 uses carry an artifact tag. The gain is
+therefore attributable to artifact-scoped diffing, not to a linker or scanner
+change.
+
+### Remaining misses and causes (after)
+
+| Case | Missed errors | Cause |
+|---|---|---|
+| `f5a34301` | none | - |
+| `17778ff2` | 1 (`CallActivityMockForSpringContext.java:41`) | `bad class file ... class file has wrong version 61.0, should be 55.0` for Spring 6 types under the project's Java 11 compiler, cascading into `reference to CallActivityMockForSpringContext is ambiguous`. All 24 Spring uses are already flagged affected through `class file version 61 > target 55`; the error line is an intra-class `this(...)` call, which the scanner does not record as a use. |
+| `b1a94140` | none | - |
+| `5fcd0c3a` | none | - (but see the false positives below) |
+| `d54b56b9` | 1 (`PublisherFactoryImpl.java:53`) | The removal is detected (`U050`, `SinglePartitionPublisherBuilder.Builder#setContext(PubsubContext)`, affected) but the use is recorded on line 50, the start of the chained call, while javac reports line 53. Coverage matching is by exact file and line, so the affected use does not cover the error. Line-attribution gap for chained calls, not a missing diff. |
+| `115827c6` | 3 (`J2EHelper.java:37`, `:77`, `:80`) | `:37` (`cannot access javax.servlet.Filter`) and `:77` (`no suitable method found for addFilter`) fail because `SecurityFilter` / `AbstractConfigFilter` from the unchanged `org.pac4j:jee` artifact lose their `javax.servlet.Filter` supertype; no scanned use on those lines names the removed type, so the linker cannot link them. `:80` (`EnumSet.of(DispatcherType.REQUEST)`) uses the removed `javax.servlet.DispatcherType`, which the scanner records only as an import use on line 5, so the field-access line has no use row. |
+| `c7c9590a` | none | - |
+| `8e1f0f08` | 4 (`PostgresDDLDatabase.java:23` twice, `:48`, `:118`) | `:23` is `cannot access org.jooq.tools.StringUtils` / `static import only from classes and interfaces`, again the Java 17 class-file 61 jar under a Java 11 compiler. A `class_file_version_too_new` change for `StringUtils` exists under the `jooq` artifact, but the static-import use `U008` (`org.jooq.tools.StringUtils.isBlank`) is not attributed to an artifact, so the class-version rule does not apply to it. `:48` and `:118` are `method does not override or implement a method from a supertype` on `@Override` method declarations, which are not scanned as uses; they are a cascade of the unreadable class-file-61 supertypes, not a signature removal. |
+| `5b90c67e` | none | - |
+| `ea03f648` (extra) | none | - |
+| `0e8625f4` (extra) | 2 (`JadlerHandler.java:25`, `:39`) | `JadlerHandler is not abstract and does not override abstract method handle(String,Request,HttpServletRequest,HttpServletResponse)` and the matching `@Override` error. The analyzer records the `extends AbstractHandler` use (`U003`, unaffected, "type still exists") but not the overriding method declaration, so the changed abstract method signature is never linked to it. Same cause as the pre-v3 miss; unchanged by transitive diffing. |
+
+### False positives introduced by artifact scoping (`5fcd0c3a`)
+
+In `pitest` 1.9.11 -> 1.10.0, `org.pitest.classinfo.ClassInfo` moves from the
+`pitest` jar to the `pitest-entry` jar (verified directly in both old and both
+new jars). Artifact-scoped diffing reports the class as removed from `pitest`,
+so 25 of the 27 affected uses are uses of `ClassInfo` (22 type/import
+references, 3 member uses, 1 `extends`, 1 constructor call) marked
+`type org.pitest.classinfo.ClassInfo no longer exists in the new jar`. On the
+real new classpath the class is present, and the only compiler error in that
+build is the unrelated `MutationReportListener.java:105` covered by `U021`.
+The remaining two affected uses (`U021`, `U094`) are genuine: `ReportCoverage`
+really loses `getClassInfo(Collection)`. So this case currently trades 25 false
+positives for no coverage gain: a class that moves between two changed
+artifacts is not modelled as still present. This is recorded as a known
+limitation of the v3 development snapshot, not fixed here.
+
+### Scope checks
+
+- `reports/dev-v3/` holds all 11 dev reports; the 11 committed
+  `reports/*-analysis.json` files are unchanged.
+- `README.md` and `scripts/heldout_metrics.py` logic are unchanged.
+- The reruns produced no analyzer edit, and the analyzer tree hash recorded
+  above is the one used for every dev report.

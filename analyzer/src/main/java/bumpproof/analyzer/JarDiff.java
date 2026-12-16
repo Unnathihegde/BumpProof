@@ -18,9 +18,11 @@ import bumpproof.analyzer.model.ApiChange;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Predicate;
 
 /** Reads the old and new jars of the updated library and normalizes their differences. */
 public final class JarDiff {
@@ -32,18 +34,85 @@ public final class JarDiff {
         public final List<String> warnings = new ArrayList<>();
     }
 
+    /** One changed artifact's old/new jar pair for the multi-artifact diff. */
+    public static final class ArtifactJars {
+        public final String artifact;
+        public final Path oldJar;
+        public final String oldVersion;
+        public final Path newJar;
+        public final String newVersion;
+
+        public ArtifactJars(String artifact, Path oldJar, String oldVersion,
+                            Path newJar, String newVersion) {
+            this.artifact = artifact;
+            this.oldJar = oldJar;
+            this.oldVersion = oldVersion;
+            this.newJar = newJar;
+            this.newVersion = newVersion;
+        }
+    }
+
     public static Result compare(Path oldJar, String oldVersion, Path newJar, String newVersion,
                                  List<Path> classpath, String libraryArtifact) {
+        String libraryPrefix = libraryArtifact + "-";
+        return comparePair(oldJar, oldVersion, newJar, newVersion, classpath,
+                p -> p.getFileName().toString().startsWith(libraryPrefix), null);
+    }
+
+    /**
+     * Diffs every changed artifact independently, tags each change with its
+     * artifact, and assigns globally unique deterministic ids in artifact order.
+     */
+    public static Result compareArtifacts(List<ArtifactJars> artifacts,
+                                          List<Path> classpath) {
+        Result all = new Result();
+        Set<Path> oldJarPaths = new HashSet<>();
+        Set<String> artifactPrefixes = new HashSet<>();
+        for (ArtifactJars a : artifacts) {
+            oldJarPaths.add(normalize(a.oldJar));
+            if (a.artifact != null && !a.artifact.isEmpty()) {
+                artifactPrefixes.add(a.artifact + "-");
+            }
+        }
+        Predicate<Path> excluded = p -> {
+            if (oldJarPaths.contains(normalize(p))) {
+                return true;
+            }
+            String name = p.getFileName() == null ? "" : p.getFileName().toString();
+            for (String prefix : artifactPrefixes) {
+                if (name.startsWith(prefix)) {
+                    return true;
+                }
+            }
+            return false;
+        };
+        for (ArtifactJars a : artifacts) {
+            Result one = comparePair(a.oldJar, a.oldVersion, a.newJar, a.newVersion,
+                    classpath, excluded, a.artifact);
+            all.warnings.addAll(one.warnings);
+            all.changes.addAll(one.changes);
+        }
+        for (int i = 0; i < all.changes.size(); i++) {
+            all.changes.get(i).id = String.format("C%03d", i + 1);
+        }
+        return all;
+    }
+
+    private static Path normalize(Path p) {
+        return p.toAbsolutePath().normalize();
+    }
+
+    private static Result comparePair(Path oldJar, String oldVersion, Path newJar,
+                                      String newVersion, List<Path> classpath,
+                                      Predicate<Path> excluded, String artifact) {
         Result result = new Result();
         JarArchiveComparatorOptions options = new JarArchiveComparatorOptions();
         options.getIgnoreMissingClasses().setIgnoreAllMissingClasses(true);
 
-        String libraryPrefix = libraryArtifact + "-";
         List<String> cp = new ArrayList<>();
         for (Path p : classpath) {
-            String name = p.getFileName().toString();
-            // Never let the old library jar satisfy references while the new side is analysed.
-            if (name.startsWith(libraryPrefix)) {
+            // Never let an old updated jar satisfy references while the new side is analysed.
+            if (excluded.test(p)) {
                 continue;
             }
             cp.add(p.toAbsolutePath().toString());
@@ -132,6 +201,11 @@ public final class JarDiff {
             }
         }
 
+        if (artifact != null) {
+            for (ApiChange ch : result.changes) {
+                ch.artifact = artifact;
+            }
+        }
         result.changes.sort(Comparator
                 .comparing((ApiChange ch) -> ch.kind)
                 .thenComparing(ch -> ch.oldName == null ? "" : ch.oldName)

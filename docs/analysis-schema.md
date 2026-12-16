@@ -32,7 +32,14 @@ library, and which API change in the new jar can break each of them?**
   `src/{main,test}/java`; the singular `mainDir`/`testDir` repeat the first one
   (they are the whole list for a single-module project).
 - `jars.old` / `jars.new`: host path, SHA-256, byte size, class-file major
-  version (52 = Java 8, 55 = Java 11).
+  version (52 = Java 8, 55 = Java 11). In a multi-artifact report these remain
+  the **primary** artifact's jars.
+- `artifacts`: optional. Present only for a multi-artifact bump, where the same
+  dependency update also changed transitive artifacts. Each entry has an
+  `artifact` id, the Maven `coordinate` (`group:artifact`), and the artifact's
+  own `old`/`new` jar info in the same shape as `jars.*`. The first entry is
+  the primary artifact; additional entries are ordered deterministically.
+  Single-artifact reports omit the field entirely, so their shape is unchanged.
 - `tools`: analyzer version, host JVM, japicmp and JavaParser versions,
   `japicmpMode` (`library` when the in-process API was used).
 - `classpath.method`: the command that produced the real classpath
@@ -45,7 +52,12 @@ library, and which API change in the new jar can break each of them?**
 
 ## `apiChanges`
 
-One object per normalized change. `oldName`/`newName` depend on `kind`:
+One object per normalized change. In a multi-artifact report each change also
+carries an optional `artifact` naming the changed artifact whose old/new jars
+produced it; the field is omitted for single-artifact reports. Changes from
+all artifacts receive globally unique `C###` ids in artifact order (primary
+first), and synthetic `class_file_version_too_new` changes are appended after
+the jar-diff ids as before. `oldName`/`newName` depend on `kind`:
 
 | `kind` | `oldName` | `newName` |
 |---|---|---|
@@ -81,6 +93,14 @@ the analyzer's own classpath.
 `inherited_implementation`.
 
 - `symbol`: FQN for types; `Owner#name(paramTypes)` for members.
+- `artifact`: optional, multi-artifact reports only. The changed artifact
+  whose old jar owns the use's declaring class (for types, the symbol class;
+  for members, the resolved declaring type with the symbol owner as fallback).
+  A use whose declaring class is not owned by any changed artifact keeps no
+  `artifact` and is not linked to a changed artifact in the multi-artifact
+  path. If two changed artifacts contain the same class name, the first in
+  deterministic artifact order wins and a warning names the duplicate. The
+  field is omitted entirely in single-artifact reports.
 - `declaringType`: where the resolved member is actually declared (for
   `jedis.getClient()` this is typically `BinaryJedis`, not `Jedis`).
 - `receiverType`: static type of the call's scope when it could be resolved
@@ -150,7 +170,12 @@ the analyzer's own classpath.
 6. A surviving method whose return type changed is marked affected, because any
    caller that consumes the result as the old type fails to compile.
 7. Parameter-type changes are affected.
-8. After API-link rules, a use whose referenced library class has a new-jar
+8. In a multi-artifact report, linking and the class-file check are
+   artifact-scoped: a use tagged `artifact=A` can only match API changes tagged
+   `artifact=A` and is only checked against A's new jar. A removal of the same
+   class or member in artifact B therefore cannot mark A's use affected, and
+   an untagged use is not checked against an unrelated changed artifact.
+9. After API-link rules, a use whose referenced library class has a new-jar
    class-file major higher than the project's target Java major is affected.
    The target comes from `case.javaVersion` (benchmark metadata, e.g. `"11"`
    -> `55`; `"1.8"`/`"8"` -> `52`). Its `reason` and synthetic
@@ -161,7 +186,7 @@ the analyzer's own classpath.
    class-file header is recorded as `classFileVersion: "unknown"` with a
    warning and no crash; a missing target version skips the check with a
    warning.
-9. Everything else is `unaffected` with a reason.
+10. Everything else is `unaffected` with a reason.
 
 ## `unresolved`
 

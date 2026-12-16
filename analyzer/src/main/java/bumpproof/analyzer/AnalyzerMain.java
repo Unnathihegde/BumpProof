@@ -19,8 +19,11 @@ import java.security.MessageDigest;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 
 /** CLI entry point: java -jar analyzer-jar-with-dependencies.jar --manifest ... --out ... */
@@ -77,8 +80,30 @@ public final class AnalyzerMain {
         }
         String libraryArtifact = artifactOf(m.caseInfo.library);
 
-        JarDiff.Result diff = JarDiff.compare(oldJar, m.jars.oldJar.version,
-                newJar, m.jars.newJar.version, classpath, libraryArtifact);
+        boolean multi = m.jars.artifacts != null && m.jars.artifacts.size() > 1;
+        List<JarDiff.ArtifactJars> artifactJars = new ArrayList<>();
+        if (multi) {
+            for (Manifest.Artifact a : m.jars.artifacts) {
+                if (a == null || a.artifact == null || a.artifact.trim().isEmpty()
+                        || a.oldJar == null || a.oldJar.path == null
+                        || a.newJar == null || a.newJar.path == null) {
+                    throw new IllegalStateException(
+                            "multi-artifact manifest has an incomplete jars.artifacts entry");
+                }
+                artifactJars.add(new JarDiff.ArtifactJars(
+                        a.artifact,
+                        Paths.get(a.oldJar.path), a.oldJar.version,
+                        Paths.get(a.newJar.path), a.newJar.version));
+            }
+        }
+
+        JarDiff.Result diff;
+        if (multi) {
+            diff = JarDiff.compareArtifacts(artifactJars, classpath);
+        } else {
+            diff = JarDiff.compare(oldJar, m.jars.oldJar.version,
+                    newJar, m.jars.newJar.version, classpath, libraryArtifact);
+        }
 
         CombinedTypeSolver scanSolver = ScanSolver.create(mainDirs, testDirs, classpath);
 
@@ -94,25 +119,74 @@ public final class AnalyzerMain {
         SourceScan.Result scan = new SourceScan(scanSolver, sourceRoot,
                 m.libraryPackages).scan(sources);
 
-        TypeSolver oldSolver = jarSolver(oldJar, classpath, libraryArtifact);
-        TypeSolver newSolver = jarSolver(newJar, classpath, libraryArtifact);
-        Linker linker = new Linker(diff.changes,
-                new JavaParserHierarchyProbe(newSolver),
-                new JavaParserHierarchyProbe(oldSolver));
-        linker.link(scan.uses);
+        List<String> ownershipWarnings = new ArrayList<>();
+        if (multi) {
+            ArtifactOwnership ownership = ArtifactOwnership.read(artifactJars,
+                    ownershipWarnings);
+            ownership.assign(scan.uses);
+
+            Map<String, List<ApiChange>> changesByArtifact = new LinkedHashMap<>();
+            for (JarDiff.ArtifactJars a : artifactJars) {
+                changesByArtifact.put(a.artifact, new ArrayList<>());
+            }
+            for (ApiChange change : diff.changes) {
+                if (change.artifact != null) {
+                    changesByArtifact.computeIfAbsent(change.artifact,
+                            k -> new ArrayList<>()).add(change);
+                }
+            }
+            List<Path> oldJars = new ArrayList<>();
+            List<Path> newJars = new ArrayList<>();
+            Set<String> artifactPrefixes = new HashSet<>();
+            for (JarDiff.ArtifactJars a : artifactJars) {
+                oldJars.add(a.oldJar);
+                newJars.add(a.newJar);
+                artifactPrefixes.add(a.artifact + "-");
+            }
+            TypeSolver oldSolver = jarSolverMulti(oldJars, classpath, artifactPrefixes);
+            TypeSolver newSolver = jarSolverMulti(newJars, classpath, artifactPrefixes);
+            Linker linker = new Linker(changesByArtifact,
+                    new JavaParserHierarchyProbe(newSolver),
+                    new JavaParserHierarchyProbe(oldSolver));
+            linker.link(scan.uses);
+        } else {
+            TypeSolver oldSolver = jarSolver(oldJar, classpath, libraryArtifact);
+            TypeSolver newSolver = jarSolver(newJar, classpath, libraryArtifact);
+            Linker linker = new Linker(diff.changes,
+                    new JavaParserHierarchyProbe(newSolver),
+                    new JavaParserHierarchyProbe(oldSolver));
+            linker.link(scan.uses);
+        }
 
         int targetMajor = ClassFileVersions.targetMajor(m.caseInfo.javaVersion);
         List<String> versionWarnings = new ArrayList<>();
-        ClassFileVersions versions = null;
-        if (targetMajor > 0) {
-            try {
-                versions = ClassFileVersions.read(newJar, targetMajor);
-            } catch (IOException e) {
-                versionWarnings.add("could not read class-file versions from new jar: " + e);
+        if (multi) {
+            Map<String, ClassFileVersions> versionsByArtifact = new LinkedHashMap<>();
+            if (targetMajor > 0) {
+                for (JarDiff.ArtifactJars a : artifactJars) {
+                    try {
+                        versionsByArtifact.put(a.artifact,
+                                ClassFileVersions.read(a.newJar, targetMajor));
+                    } catch (IOException e) {
+                        versionWarnings.add("could not read class-file versions from new jar for "
+                                + a.artifact + ": " + e);
+                    }
+                }
             }
+            ClassVersionCheck.applyByArtifact(scan.uses, diff.changes,
+                    versionsByArtifact, targetMajor, versionWarnings);
+        } else {
+            ClassFileVersions versions = null;
+            if (targetMajor > 0) {
+                try {
+                    versions = ClassFileVersions.read(newJar, targetMajor);
+                } catch (IOException e) {
+                    versionWarnings.add("could not read class-file versions from new jar: " + e);
+                }
+            }
+            ClassVersionCheck.apply(scan.uses, diff.changes, versions, targetMajor,
+                    versionWarnings);
         }
-        ClassVersionCheck.apply(scan.uses, diff.changes, versions, targetMajor,
-                versionWarnings);
 
         scan.uses.sort(Comparator
                 .comparing((Use u) -> u.file)
@@ -157,6 +231,17 @@ public final class AnalyzerMain {
 
         report.inputs.jars.oldJar = jarInfo(m.jars.oldJar, oldJar);
         report.inputs.jars.newJar = jarInfo(m.jars.newJar, newJar);
+        if (multi) {
+            report.inputs.artifacts = new ArrayList<>();
+            for (Manifest.Artifact a : m.jars.artifacts) {
+                AnalysisReport.ArtifactInfo info = new AnalysisReport.ArtifactInfo();
+                info.artifact = a.artifact;
+                info.coordinate = a.coordinate;
+                info.oldJar = jarInfo(a.oldJar, Paths.get(a.oldJar.path));
+                info.newJar = jarInfo(a.newJar, Paths.get(a.newJar.path));
+                report.inputs.artifacts.add(info);
+            }
+        }
 
         report.inputs.tools.javaVersion = System.getProperty("java.version");
         report.inputs.classpath.method = m.classpath.method;
@@ -183,6 +268,7 @@ public final class AnalyzerMain {
                 m.projectRootContainer, scan.uses, scan.unresolved);
 
         report.warnings.addAll(diff.warnings);
+        report.warnings.addAll(ownershipWarnings);
         report.warnings.addAll(scan.warnings);
         report.warnings.addAll(versionWarnings);
         for (String missing : m.classpath.missing) {
@@ -273,6 +359,40 @@ public final class AnalyzerMain {
         for (Path p : classpath) {
             String name = p.getFileName().toString();
             if (name.startsWith(libraryPrefix) || p.equals(jar) || !Files.isRegularFile(p)) {
+                continue;
+            }
+            solver.add(new JarTypeSolver(p.toString()));
+        }
+        return solver;
+    }
+
+    /**
+     * Multi-artifact type solver: the provided changed jars (all new or all old)
+     * come first; the shared classpath is added without any changed artifact's
+     * old jar so an old copy cannot satisfy references against a new jar.
+     */
+    private static TypeSolver jarSolverMulti(List<Path> primaryJars, List<Path> classpath,
+                                             Set<String> artifactPrefixes) throws IOException {
+        CombinedTypeSolver solver = new CombinedTypeSolver();
+        solver.add(new ReflectionTypeSolver());
+        Set<Path> added = new HashSet<>();
+        for (Path jar : primaryJars) {
+            solver.add(new JarTypeSolver(jar.toString()));
+            added.add(jar.toAbsolutePath().normalize());
+        }
+        for (Path p : classpath) {
+            if (added.contains(p.toAbsolutePath().normalize())) {
+                continue;
+            }
+            String name = p.getFileName() == null ? "" : p.getFileName().toString();
+            boolean prefixed = false;
+            for (String prefix : artifactPrefixes) {
+                if (name.startsWith(prefix)) {
+                    prefixed = true;
+                    break;
+                }
+            }
+            if (prefixed || !Files.isRegularFile(p)) {
                 continue;
             }
             solver.add(new JarTypeSolver(p.toString()));

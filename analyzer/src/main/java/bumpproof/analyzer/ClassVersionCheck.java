@@ -22,6 +22,7 @@ public final class ClassVersionCheck {
     private ClassVersionCheck() {
     }
 
+    /** Legacy single-artifact entry point. */
     public static void apply(List<Use> uses, List<ApiChange> changes,
                              ClassFileVersions versions, int targetMajor,
                              List<String> warnings) {
@@ -33,9 +34,45 @@ public final class ClassVersionCheck {
             warnings.add("class file versions unavailable; class-file version check skipped");
             return;
         }
+        applyInternal(uses, changes, versions, null, targetMajor, warnings);
+    }
+
+    /**
+     * Multi-artifact entry point: each use is checked only against the new jar
+     * of the artifact it is tagged with. Untagged uses are left untouched.
+     */
+    public static void applyByArtifact(List<Use> uses, List<ApiChange> changes,
+                                       Map<String, ClassFileVersions> versionsByArtifact,
+                                       int targetMajor, List<String> warnings) {
+        if (targetMajor <= 0) {
+            warnings.add("project target Java version unknown; class-file version check skipped");
+            return;
+        }
+        if (versionsByArtifact == null) {
+            warnings.add("class file versions unavailable; class-file version check skipped");
+            return;
+        }
+        applyInternal(uses, changes, null, versionsByArtifact, targetMajor, warnings);
+    }
+
+    private static void applyInternal(List<Use> uses, List<ApiChange> changes,
+                                      ClassFileVersions singleVersions,
+                                      Map<String, ClassFileVersions> versionsByArtifact,
+                                      int targetMajor, List<String> warnings) {
+        boolean multi = versionsByArtifact != null;
         Map<String, ApiChange> changeByClass = new HashMap<>();
         Set<String> warnedUnknown = new LinkedHashSet<>();
         for (Use u : uses) {
+            ClassFileVersions versions = singleVersions;
+            if (multi) {
+                if (u.artifact == null) {
+                    continue;
+                }
+                versions = versionsByArtifact.get(u.artifact);
+                if (versions == null) {
+                    continue;
+                }
+            }
             for (String className : candidateClasses(u)) {
                 ClassFileVersions.Lookup lookup = versions.lookup(className);
                 if (!lookup.found) {
@@ -45,7 +82,8 @@ public final class ClassVersionCheck {
                     if (u.classFileVersion == null) {
                         u.classFileVersion = UNKNOWN;
                     }
-                    if (warnedUnknown.add(className)) {
+                    String warnKey = multi ? u.artifact + "\u0000" + className : className;
+                    if (warnedUnknown.add(warnKey)) {
                         warnings.add("class file version unknown for " + className);
                     }
                     continue;
@@ -55,13 +93,17 @@ public final class ClassVersionCheck {
                     u.classFileVersion = major;
                     String description = "class file version " + lookup.major
                             + " > target " + targetMajor;
-                    ApiChange change = changeByClass.get(className);
+                    String changeKey = multi ? u.artifact + "\u0000" + className : className;
+                    ApiChange change = changeByClass.get(changeKey);
                     if (change == null) {
                         change = new ApiChange(null, KIND, className, major,
                                 description, false, false);
+                        if (multi) {
+                            change.artifact = u.artifact;
+                        }
                         change.id = String.format("C%03d", changes.size() + 1);
                         changes.add(change);
-                        changeByClass.put(className, change);
+                        changeByClass.put(changeKey, change);
                     }
                     u.status = "affected";
                     if (!u.changes.contains(change.id)) {

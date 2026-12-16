@@ -77,6 +77,37 @@ class TestClasspathParsing(unittest.TestCase):
         )
         self.assertIsNone(analyze.map_container_jar("/usr/share/java/foo.jar", host))
 
+    def test_m2_coordinates_are_read_from_the_repository_path(self):
+        self.assertEqual(
+            analyze.m2_coordinates(
+                "/root/.m2/repository/org/springframework/spring-context/6.0.4/"
+                "spring-context-6.0.4.jar"),
+            ("org.springframework", "spring-context", "6.0.4"),
+        )
+        self.assertIsNone(analyze.m2_coordinates("/work/target/classes"))
+        self.assertIsNone(analyze.m2_coordinates(
+            "/root/.m2/repository/org/springframework/spring-context/6.0.4/"
+            "spring-context-6.0.4-sources.jar"))
+
+    def test_dependency_map_keeps_the_resolved_version(self):
+        deps = analyze.dependency_map([
+            "/root/.m2/repository/org/springframework/spring-core/5.3.24/spring-core-5.3.24.jar",
+            "/root/.m2/repository/org/springframework/spring-context/5.3.24/"
+            "spring-context-5.3.24.jar",
+        ])
+        self.assertEqual(deps["org.springframework:spring-core"]["version"], "5.3.24")
+        self.assertEqual(deps["org.springframework:spring-context"]["version"], "5.3.24")
+
+    def test_artifact_ids_fall_back_to_the_coordinate_on_collision(self):
+        changed = [
+            {"artifact": "common", "coordinate": "a:common"},
+            {"artifact": "common", "coordinate": "b:common"},
+            {"artifact": "unique", "coordinate": "c:unique"},
+        ]
+        analyze.artifact_ids(changed, "primary")
+        self.assertEqual([c["artifact_id"] for c in changed],
+                         ["a:common", "b:common", "unique"])
+
 
 class TestJarInspection(unittest.TestCase):
     def test_class_major_is_read_from_a_class_entry(self):
@@ -107,6 +138,74 @@ class TestSchemaAndExpectations(unittest.TestCase):
         schema = json.loads(analyze.SCHEMA_PATH.read_text(encoding="utf-8"))
         with self.assertRaises(jsonschema.ValidationError):
             jsonschema.validate({"schemaVersion": "1.0.0"}, schema)
+
+    @staticmethod
+    def _jar(major=55):
+        return {"path": "x.jar", "sha256": "0" * 64, "version": "1",
+                "bytes": 1, "classMajor": major}
+
+    def _report(self, multi):
+        jars = {"old": self._jar(), "new": self._jar()}
+        api = {"id": "C001", "kind": "class_removed", "oldName": "a.B",
+               "description": "removed", "binaryCompatible": False,
+               "sourceCompatible": False}
+        use = {"id": "U001", "file": "A.java", "line": 1, "column": 1,
+               "kind": "import", "code": "import a.B;", "symbol": "a.B",
+               "status": "affected", "changes": ["C001"], "reason": "removed"}
+        inputs = {
+            "images": {"pre": {"ref": "p", "digest": None},
+                       "breaking": {"ref": "b", "digest": None}},
+            "source": {"root": ".", "mainDir": ".", "testDir": "",
+                       "mainFiles": 1, "testFiles": 0, "pruned": []},
+            "jars": jars,
+            "tools": {"analyzerVersion": "0", "javaVersion": "11",
+                      "japicmp": "0", "javaparser": "0",
+                      "japicmpMode": "library"},
+            "classpath": {"method": None, "exitCode": 0, "jars": [],
+                          "containerJars": [], "missing": []},
+        }
+        if multi:
+            inputs["artifacts"] = [
+                {"artifact": "lib-a", "coordinate": "g:lib-a",
+                 "old": self._jar(), "new": self._jar()},
+            ]
+            api["artifact"] = "lib-a"
+            use["artifact"] = "lib-a"
+        return {
+            "schemaVersion": "1.0.0",
+            "generatedAt": "2026-01-01T00:00:00Z",
+            "case": {"sha": "0" * 40, "project": "p", "library": "g:lib-a",
+                     "oldVersion": "1", "newVersion": "2"},
+            "inputs": inputs,
+            "apiChanges": [api],
+            "uses": [use],
+            "unresolved": [],
+            "summary": {"usesTotal": 1, "affected": 1, "unaffected": 0,
+                        "unresolvedUses": 0, "unresolvedSymbolsTotal": 0,
+                        "byKind": {}, "byStatus": {}, "byFile": {}},
+        }
+
+    def test_schema_accepts_single_and_multi_artifact_reports(self):
+        import jsonschema
+        schema = json.loads(analyze.SCHEMA_PATH.read_text(encoding="utf-8"))
+        jsonschema.validate(self._report(multi=False), schema)
+        jsonschema.validate(self._report(multi=True), schema)
+
+    def test_schema_rejects_artifact_without_coordinate(self):
+        import jsonschema
+        schema = json.loads(analyze.SCHEMA_PATH.read_text(encoding="utf-8"))
+        report = self._report(multi=True)
+        del report["inputs"]["artifacts"][0]["coordinate"]
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(report, schema)
+
+    def test_schema_requires_artifact_jar_facts(self):
+        import jsonschema
+        schema = json.loads(analyze.SCHEMA_PATH.read_text(encoding="utf-8"))
+        report = self._report(multi=True)
+        del report["inputs"]["artifacts"][0]["new"]["classMajor"]
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(report, schema)
 
     def test_expectations_require_affected_use_with_text(self):
         with tempfile.TemporaryDirectory() as td:
