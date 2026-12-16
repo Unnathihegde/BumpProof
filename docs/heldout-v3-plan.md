@@ -16,13 +16,14 @@ analyzed:
 
 | Freeze record | Value |
 |---|---|
-| Commit | `TBD — fill in after the v3/transitive-diff merge` |
-| `analyzer/src` tree | `TBD — fill in after the v3/transitive-diff merge` |
+| Commit | `5941bf7f2ad03efb07f63b30929f13e8ab6274df` |
+| `analyzer/src` tree | `cbeca2dbffa6ba6d81d3867a14bd34c4ae4b7a11` |
+| Tag | `v3-merged` |
 
-Both placeholders must be replaced with
-`git rev-parse HEAD` and `git rev-parse HEAD:analyzer/src` on the merge commit
-**before** the first v3 case is run. Until they are filled in, this plan
-authorizes no v3 run.
+These are `git rev-parse HEAD` and `git rev-parse HEAD:analyzer/src` on the
+`v3/transitive-diff` merge commit on `main`, which is tagged `v3-merged`. They
+were recorded **before** the first v3 case is run; no v3 case was analyzed
+while preparing this freeze.
 
 Freeze rule: from the start of the v3 run, no file under `analyzer/` may change.
 Documentation, notes, reports and logs may still be committed. If

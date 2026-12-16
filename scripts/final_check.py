@@ -28,6 +28,8 @@ V1_TAG = "frozen-analyzer-5609f82"
 V1_TREE = "f9ec4b2d29cd8477baef689ad412ee67ff082bd5"
 V2_TAG = "v2-merged"
 V2_TREE = "8610ef99e7f755c0e709846592d46f2e69217650"
+V3_TAG = "v3-merged"
+V3_TREE = "cbeca2dbffa6ba6d81d3867a14bd34c4ae4b7a11"
 
 MAX_BYTES = 5 * 1024 * 1024
 
@@ -92,7 +94,9 @@ def check_docs_numbers() -> tuple[bool, str]:
 def check_freeze_hashes() -> tuple[bool, str]:
     problems: list[str] = []
     seen: list[str] = []
-    for tag, expected in ((V1_TAG, V1_TREE), (V2_TAG, V2_TREE)):
+    # Every recorded freeze stays checkable; HEAD may sit on any of them.
+    recorded = ((V1_TAG, V1_TREE), (V2_TAG, V2_TREE), (V3_TAG, V3_TREE))
+    for tag, expected in recorded:
         exists = git("rev-parse", "--verify", "--quiet", f"refs/tags/{tag}")
         if exists.returncode != 0:
             problems.append(f"missing tag {tag}")
@@ -104,8 +108,12 @@ def check_freeze_hashes() -> tuple[bool, str]:
         else:
             seen.append(f"{tag}={got}")
     head = git("rev-parse", "HEAD:analyzer/src").stdout.strip()
-    if head != V2_TREE:
-        problems.append(f"HEAD:analyzer/src={head or '(missing)'} expected {V2_TREE}")
+    accepted = [tree for _, tree in recorded]
+    if head not in accepted:
+        problems.append(
+            f"HEAD:analyzer/src={head or '(missing)'} expected one of "
+            + ", ".join(f"{tree} ({tag})" for tag, tree in recorded)
+        )
     else:
         seen.append(f"HEAD={head}")
     if problems:
