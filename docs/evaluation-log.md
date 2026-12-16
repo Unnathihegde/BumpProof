@@ -383,7 +383,7 @@ Tests after the merge: Java `mvn test` 41/41 and Python `unittest discover`
 The nine committed cases (five v2 primaries, four v1 cases) were re-run on
 branch `v3/transitive-diff` with
 `python scripts/analyze.py <sha> --refresh --reports-dir reports/dev-v3`
-against `analyzer/src` tree `e44034c1914a18275cb4fea8beeb80fefe3cd0e6`.
+against `analyzer/src` tree `ce39e9000f195eb86cfed90dd2c9fe60527d1739`.
 `ea03` and `0e8625` were re-run with the same command as a regression check.
 All 11 reports are schema-valid. No analyzer source changed during the reruns
 and no committed report, `README.md`, or `scripts/heldout_metrics.py` logic was

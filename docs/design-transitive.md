@@ -221,7 +221,7 @@ Task 3 development gates:
 Measured on 2026-12-16 with `python scripts/analyze.py <sha> --refresh
 --reports-dir reports/dev-v3` on the implementation above; the analyzer tree
 hash used for every report is
-`e44034c1914a18275cb4fea8beeb80fefe3cd0e6`. The full before/after table, every
+`ce39e9000f195eb86cfed90dd2c9fe60527d1739`. The full before/after table, every
 remaining miss with its cause, and the scope checks are in
 `docs/evaluation-log.md` under *Post-v2 changes (v3/transitive-diff); all of
 these cases are now development cases, not held-out evidence*.
