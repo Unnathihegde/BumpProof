@@ -1,11 +1,16 @@
 package bumpproof.analyzer.model;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /** One place in the -pre source that touches the old library. */
 public final class Use {
     public String id;
+    /** Changed artifact that owns the declaring class; omitted for single-artifact reports. */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public String artifact;
     public String file;
     public int line;
     public int column;

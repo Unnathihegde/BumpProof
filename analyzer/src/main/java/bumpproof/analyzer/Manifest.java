@@ -54,6 +54,18 @@ public final class Manifest {
         public Jar oldJar;
         @JsonProperty("new")
         public Jar newJar;
+        /** Optional additive list of changed artifacts; present only for multi-artifact bumps. */
+        public List<Artifact> artifacts;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public static final class Artifact {
+        public String artifact;
+        public String coordinate;
+        @JsonProperty("old")
+        public Jar oldJar;
+        @JsonProperty("new")
+        public Jar newJar;
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)

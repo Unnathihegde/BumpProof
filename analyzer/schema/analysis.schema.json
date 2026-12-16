@@ -58,6 +58,11 @@
             "new": {"$ref": "#/$defs/jar"}
           }
         },
+        "artifacts": {
+          "type": "array",
+          "description": "Multi-artifact provenance. Omitted for single-artifact reports; when present, the first entry is the primary artifact.",
+          "items": {"$ref": "#/$defs/artifact"}
+        },
         "tools": {
           "type": "object",
           "required": ["analyzerVersion", "javaVersion", "japicmp", "javaparser", "japicmpMode"],
@@ -176,14 +181,28 @@
         "classMajor": {"type": "integer", "minimum": 45}
       }
     },
+    "artifact": {
+      "type": "object",
+      "required": ["artifact", "coordinate", "old", "new"],
+      "properties": {
+        "artifact": {"type": "string", "minLength": 1},
+        "coordinate": {"type": "string", "minLength": 1},
+        "old": {"$ref": "#/$defs/jar"},
+        "new": {"$ref": "#/$defs/jar"}
+      }
+    },
     "apiChange": {
       "type": "object",
       "required": ["id", "kind", "oldName", "description", "binaryCompatible", "sourceCompatible"],
       "properties": {
         "id": {"type": "string", "pattern": "^C[0-9]{3,}$"},
+        "artifact": {
+          "type": "string",
+          "description": "Changed artifact that owns this change. Present only in multi-artifact reports; omitted for single-artifact reports."
+        },
         "kind": {
           "type": "string",
-          "description": "class_removed | class_added | interface_removed | interface_added | superclass_changed | method_removed | method_added | return_type_changed | parameter_type_changed | field_removed | field_added | constructor_removed | constructor_added | class_file_version_too_new | lowercase japicmp compatibility change names"
+          "description": "class_removed | class_moved | class_now_final | class_added | interface_removed | interface_added | superclass_changed | method_removed | method_added | return_type_changed | parameter_type_changed | field_removed | field_added | constructor_removed | constructor_added | class_file_version_too_new | lowercase japicmp compatibility change names"
         },
         "oldName": {"type": ["string", "null"]},
         "newName": {"type": ["string", "null"]},
@@ -197,6 +216,10 @@
       "required": ["id", "file", "line", "column", "kind", "code", "symbol", "status", "changes", "reason"],
       "properties": {
         "id": {"type": "string", "pattern": "^U[0-9]{3,}$"},
+        "artifact": {
+          "type": "string",
+          "description": "Changed artifact whose old jar owns the use's declaring class. Present only in multi-artifact reports; omitted for single-artifact reports and for uses outside every changed artifact."
+        },
         "file": {"type": "string"},
         "line": {"type": "integer", "minimum": 0},
         "column": {"type": "integer", "minimum": 0},

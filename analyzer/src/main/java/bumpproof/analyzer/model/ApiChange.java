@@ -1,5 +1,7 @@
 package bumpproof.analyzer.model;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 /**
  * One normalized change between the old and the new jar.
  *
@@ -10,6 +12,9 @@ package bumpproof.analyzer.model;
  */
 public final class ApiChange {
     public String id;
+    /** Changed artifact that owns this change; omitted for single-artifact reports. */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public String artifact;
     public String kind;
     public String oldName;
     public String newName;

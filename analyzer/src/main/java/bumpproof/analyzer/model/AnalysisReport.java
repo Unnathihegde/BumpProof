@@ -1,5 +1,6 @@
 package bumpproof.analyzer.model;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
@@ -37,9 +38,21 @@ public final class AnalysisReport {
         public Images images = new Images();
         public SourceInfo source = new SourceInfo();
         public Jars jars = new Jars();
+        /** Multi-artifact provenance only; omitted for single-artifact reports. */
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        public List<ArtifactInfo> artifacts;
         public Tools tools = new Tools();
         public ClasspathInfo classpath = new ClasspathInfo();
         public List<JarRef> typeSolverJars = new ArrayList<>();
+    }
+
+    public static final class ArtifactInfo {
+        public String artifact;
+        public String coordinate;
+        @JsonProperty("old")
+        public JarInfo oldJar;
+        @JsonProperty("new")
+        public JarInfo newJar;
     }
 
     public static final class Images {
