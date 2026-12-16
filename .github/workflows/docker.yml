@@ -1,0 +1,38 @@
+name: Docker CLI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependency
+        run: python -m pip install jsonschema
+
+      - name: Build Docker image
+        run: docker build -t bumpproof .
+
+      - name: Check container user is not root
+        run: |
+          uid="$(docker run --rm --entrypoint id bumpproof)"
+          echo "$uid"
+          test "$uid" != "0"
+
+      - name: Run CLI tests against the image
+        env:
+          BUMPPROOF_USE_DOCKER: "1"
+          BUMPPROOF_DOCKER_IMAGE: bumpproof
+        run: python -m unittest tests/e2e/test_cli.py -v
