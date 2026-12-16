@@ -13,7 +13,8 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "11"
+          # TransitiveDiffTest compiles a --release 17 fixture to check class-file 61 handling.
+          java-version: "17"
           cache: maven
 
       - name: Run analyzer tests
