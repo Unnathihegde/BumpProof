@@ -1,5 +1,8 @@
 # BumpProof
 
+[![CI](https://github.com/Unnathihegde/BumpProof/actions/workflows/ci.yml/badge.svg)](https://github.com/Unnathihegde/BumpProof/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/badge/JaCoCo%20line%20coverage-%3E%3D82%25-brightgreen)](analyzer/pom.xml)
+
 BumpProof is a static analyzer that links Java dependency-bump compile errors to the exact API changes in the new jar.
 
 **Before / after (`scoverage-maven-plugin`, `doxia-site-renderer` `1.0` → `1.11.1`):**
