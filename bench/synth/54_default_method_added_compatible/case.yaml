@@ -1,0 +1,3 @@
+name: 54_default_method_added_compatible
+change_kind: interface_default_methods
+target_java: 11

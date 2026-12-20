@@ -1,0 +1,3 @@
+name: 34_method_added_to_interface
+change_kind: method_added_to_interface
+target_java: 11

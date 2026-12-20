@@ -1,0 +1,4 @@
+name: 36_classfile_version_java21_in_java11
+change_kind: class_file_version_too_new
+target_java: 11
+new_lib_java: 21

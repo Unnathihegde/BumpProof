@@ -1,0 +1,3 @@
+name: 25_superclass_changed_assignment
+change_kind: superclass_changed
+target_java: 11

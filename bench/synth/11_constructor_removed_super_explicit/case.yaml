@@ -1,0 +1,3 @@
+name: 11_constructor_removed_super_explicit
+change_kind: constructor_removed
+target_java: 11

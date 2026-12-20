@@ -1,0 +1,3 @@
+name: 41_inherited_method_removed_from_base
+change_kind: inherited_methods
+target_java: 11

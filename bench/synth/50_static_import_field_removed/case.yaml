@@ -1,0 +1,3 @@
+name: 50_static_import_field_removed
+change_kind: static_imports
+target_java: 11

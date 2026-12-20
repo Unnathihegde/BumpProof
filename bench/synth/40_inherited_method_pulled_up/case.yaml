@@ -1,0 +1,3 @@
+name: 40_inherited_method_pulled_up
+change_kind: inherited_methods
+target_java: 11

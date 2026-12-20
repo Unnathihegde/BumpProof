@@ -1,0 +1,3 @@
+name: 19_param_type_changed_narrowed
+change_kind: parameter_type_changed
+target_java: 11

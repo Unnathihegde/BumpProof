@@ -1,0 +1,3 @@
+name: 14_return_type_changed_object
+change_kind: return_type_changed
+target_java: 11

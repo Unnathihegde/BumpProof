@@ -1,0 +1,3 @@
+name: 59_multiline_chain_last_call_removed
+change_kind: multiline_chains
+target_java: 11
