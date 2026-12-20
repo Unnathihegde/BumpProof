@@ -1,0 +1,3 @@
+name: 67_lombok_slf4j_and_getter
+change_kind: decoy
+target_java: 11

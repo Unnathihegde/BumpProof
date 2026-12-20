@@ -2,8 +2,10 @@
 tools/
 logs/
 work/
+reports/
 
 # analyzer build output
+target/
 analyzer/target/
 
 # e2e fixture build output

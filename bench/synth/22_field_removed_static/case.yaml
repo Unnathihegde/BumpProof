@@ -1,0 +1,3 @@
+name: 22_field_removed_static
+change_kind: field_removed
+target_java: 11

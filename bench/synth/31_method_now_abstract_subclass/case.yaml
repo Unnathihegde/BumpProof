@@ -1,0 +1,3 @@
+name: 31_method_now_abstract_subclass
+change_kind: method_now_abstract
+target_java: 11

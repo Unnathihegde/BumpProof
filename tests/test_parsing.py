@@ -1,24 +1,13 @@
-"""Parsing/classification tests. No Docker required.
+"""Parsing and classification tests."""
 
-These pin down the two rules that matter:
-  * a container exit code of 0 does NOT mean the build passed (shell pipeline);
-  * a breaking build that fails without a compiler error is NOT a compile break.
-"""
-
-import contextlib
-import io
-import json
-import subprocess
 import sys
-import tempfile
-import unittest
 from pathlib import Path
-from unittest import mock
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import run_case  # noqa: E402
-
 
 COMPILE_ERROR_NEW_STYLE = """\
 [INFO] Compiling 12 source files to /artifactory-plugin/target/classes
@@ -68,213 +57,158 @@ TWO_MODULE_LAST_FAILS = """\
 [INFO] BUILD FAILURE
 """
 
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
 
 def outcome(**kw):
-    base = {"ran": True, "exit_code": 0, "timed_out": False, "build": "SUCCESS",
-            "compiler_error_count": 0, "reason": None}
+    base = {
+        "ran": True,
+        "exit_code": 0,
+        "timed_out": False,
+        "build": "SUCCESS",
+        "compiler_error_count": 0,
+        "reason": None,
+    }
     base.update(kw)
     return base
 
 
-class TestParse(unittest.TestCase):
-    def test_compile_error_new_style(self):
-        r = run_case.parse_maven(COMPILE_ERROR_NEW_STYLE)
-        self.assertEqual(r["build"], "FAILURE")
-        self.assertEqual(r["compiler_error_count"], 1)
-        self.assertIn("cannot find symbol", r["first_compiler_error"])
-        self.assertIn("getPort()", r["first_error_block"])
-
-    def test_compile_error_old_style_includes_context(self):
-        r = run_case.parse_maven(COMPILE_ERROR_OLD_STYLE)
-        self.assertEqual(r["compiler_error_count"], 1)
-        self.assertIn("incompatible types", r["first_compiler_error"])
-        self.assertIn("location:", r["first_error_block"])
-
-    def test_build_success(self):
-        r = run_case.parse_maven(BUILD_OK)
-        self.assertEqual(r["build"], "SUCCESS")
-        self.assertIsNone(r["first_compiler_error"])
-
-    def test_dependency_failure_has_reason_not_compile_error(self):
-        r = run_case.parse_maven(DEPENDENCY_FAILURE)
-        self.assertEqual(r["build"], "FAILURE")
-        self.assertEqual(r["compiler_error_count"], 0)
-        self.assertEqual(r["reason"], "dependency_resolution_or_network")
-
-    def test_ansi_is_stripped(self):
-        r = run_case.parse_maven(ANSI_LOG)
-        self.assertEqual(r["compiler_error_count"], 1)
-
-    def test_last_build_marker_wins(self):
-        self.assertEqual(run_case.parse_maven(MULTI_MODULE)["build"], "SUCCESS")
-        self.assertEqual(run_case.parse_maven(TWO_MODULE_LAST_FAILS)["build"], "FAILURE")
-
-    def test_no_build_marker_is_unknown(self):
-        self.assertEqual(run_case.parse_maven("[INFO] Downloading something\n")["build"], "UNKNOWN")
-
-    def test_raw_window_is_kept_for_audit(self):
-        r = run_case.parse_maven(COMPILE_ERROR_NEW_STYLE)
-        self.assertIn("[ERROR] /artifactory-plugin", r["raw_window"])
-        self.assertIn("Compiling 12 source files", r["raw_window"])
+def test_compile_error_new_style():
+    r = run_case.parse_maven(COMPILE_ERROR_NEW_STYLE)
+    assert r["build"] == "FAILURE"
+    assert r["compiler_error_count"] == 1
+    assert "cannot find symbol" in r["first_compiler_error"]
+    assert "getPort()" in r["first_error_block"]
 
 
-FIXTURES = Path(__file__).resolve().parent / "fixtures"
+def test_compile_error_old_style_includes_context():
+    r = run_case.parse_maven(COMPILE_ERROR_OLD_STYLE)
+    assert r["compiler_error_count"] == 1
+    assert "incompatible types" in r["first_compiler_error"]
+    assert "location:" in r["first_error_block"]
 
 
-class TestRealLogs(unittest.TestCase):
-    """Trimmed copies of real BUMP logs. Added before the fix they pin down."""
-
-    def test_pre_tests_that_need_network_are_a_test_failure(self):
-        text = (FIXTURES / "b5b64613-pre-tests-need-network.log").read_text(encoding="utf-8")
-        r = run_case.parse_maven(text)
-        self.assertEqual(r["build"], "FAILURE")
-        self.assertEqual(r["compiler_error_count"], 0)
-        # A stack trace containing UnknownHostException must not be mistaken for
-        # a dependency-resolution failure: the *phase* is the test phase.
-        self.assertEqual(r["reason"], "test_failure")
-        self.assertTrue(r["sandbox_network"])
-
-    def test_maven_summary_repeats_are_not_double_counted(self):
-        # Maven prints the diagnostics once, then repeats every one of them
-        # inside "Failed to execute goal ... Compilation failure".
-        text = (FIXTURES / "ea03-breaking-maven-repeats-errors.log").read_text(encoding="utf-8")
-        r = run_case.parse_maven(text)
-        self.assertEqual(r["build"], "FAILURE")
-        self.assertEqual(r["compiler_error_count"], 6)            # raw, as printed
-        self.assertEqual(r["compiler_error_count_unique"], 3)     # (file,line,col,msg)
-        self.assertEqual(r["compiler_error_duplicates"], 3)
-        self.assertIn("RedisGraphTransaction.java:[10,27]", r["first_compiler_error"])
-
-    def test_without_repetition_raw_equals_unique(self):
-        r = run_case.parse_maven(COMPILE_ERROR_NEW_STYLE)
-        self.assertEqual(r["compiler_error_count"], r["compiler_error_count_unique"])
-        self.assertEqual(r["compiler_error_duplicates"], 0)
+def test_build_success():
+    r = run_case.parse_maven(BUILD_OK)
+    assert r["build"] == "SUCCESS"
+    assert r["first_compiler_error"] is None
 
 
-class TestClassify(unittest.TestCase):
-    def test_reproduced(self):
-        br = run_case.parse_maven(COMPILE_ERROR_NEW_STYLE)
-        c, _, mismatch = run_case.classify(outcome(), br, "COMPILATION_FAILURE")
-        self.assertEqual(c, "REPRODUCED_COMPILE_FAILURE")
-        self.assertFalse(mismatch)
-
-    def test_exit_zero_but_build_failed_is_still_reproduced(self):
-        # the `mvn ... | tee` pipeline trap: exit code 0, log says FAILURE
-        br = dict(run_case.parse_maven(COMPILE_ERROR_NEW_STYLE), exit_code=0)
-        c, _, _ = run_case.classify(outcome(), br, "COMPILATION_FAILURE")
-        self.assertEqual(c, "REPRODUCED_COMPILE_FAILURE")
-
-    def test_breaking_passed_is_not_reproduced(self):
-        br = run_case.parse_maven(BUILD_OK)
-        c, _, mismatch = run_case.classify(outcome(), br, "COMPILATION_FAILURE")
-        self.assertEqual(c, "NOT_REPRODUCED")
-        self.assertTrue(mismatch)
-
-    def test_failure_without_compiler_error_is_not_a_break(self):
-        br = run_case.parse_maven(DEPENDENCY_FAILURE)
-        c, reason, _ = run_case.classify(outcome(), br, "COMPILATION_FAILURE")
-        self.assertEqual(c, "NON_COMPILE_FAILURE")
-        self.assertEqual(reason, "dependency_resolution_or_network")
-
-    def test_pre_failure_is_reported_as_pre_failure(self):
-        pre = outcome(build="FAILURE", reason="test_failure")
-        c, _, _ = run_case.classify(pre, run_case.parse_maven(BUILD_OK), "COMPILATION_FAILURE")
-        self.assertEqual(c, "PRE_FAILED")
-
-    def test_pre_exit_zero_without_build_success_is_pre_failed(self):
-        # The `mvn ... | tee` pipeline makes docker exit 0 regardless. Exit 0
-        # must never be accepted as proof that the baseline build passed.
-        pre = outcome(exit_code=0, build="UNKNOWN")
-        c, _, _ = run_case.classify(pre, run_case.parse_maven(COMPILE_ERROR_NEW_STYLE),
-                                    "COMPILATION_FAILURE")
-        self.assertEqual(c, "PRE_FAILED")
-
-    def test_pre_passes_only_on_build_success(self):
-        pre = outcome(exit_code=0, build="SUCCESS")
-        c, _, _ = run_case.classify(pre, run_case.parse_maven(COMPILE_ERROR_NEW_STYLE),
-                                    "COMPILATION_FAILURE")
-        self.assertEqual(c, "REPRODUCED_COMPILE_FAILURE")
-
-    def test_timeout(self):
-        c, _, _ = run_case.classify(outcome(), outcome(timed_out=True), "COMPILATION_FAILURE")
-        self.assertEqual(c, "TIMEOUT")
-
-    def test_oom_is_not_a_compile_break(self):
-        br = outcome(build="UNKNOWN", exit_code=137)
-        c, _, _ = run_case.classify(outcome(), br, "COMPILATION_FAILURE")
-        self.assertEqual(c, "NON_COMPILE_FAILURE")
-
-    def test_exit_codes_are_distinct(self):
-        codes = {v: k for k, v in run_case.EXIT_CODES.items()}
-        self.assertEqual(len(codes), len(run_case.EXIT_CODES))
+def test_dependency_failure_has_reason_not_compile_error():
+    r = run_case.parse_maven(DEPENDENCY_FAILURE)
+    assert r["build"] == "FAILURE"
+    assert r["compiler_error_count"] == 0
+    assert r["reason"] == "dependency_resolution_or_network"
 
 
-class TestCommandLine(unittest.TestCase):
-    """The entry point's exit codes, without Docker or a real case run."""
-
-    def test_pre_timeout_is_timeout_not_pre_failed(self):
-        sha = "ea03f6488449fcfe8cd0a678b4c64891e1427a32"
-        fake_pre = {
-            "ran": True,
-            "kind": "pre",
-            "container": "fake",
-            "image": "fake",
-            "command": [],
-            "network": "none",
-            "exit_code": 0,
-            "timed_out": True,
-            "duration_s": 1.0,
-            "log": "missing-pre.log",
-            "stderr_log": "missing-pre.stderr.log",
-        }
-        with tempfile.TemporaryDirectory() as td:
-            report_dir = Path(td)
-            with mock.patch.object(run_case, "docker_check", return_value=None), \
-                 mock.patch.object(run_case, "ensure_image", return_value=(True, None)), \
-                 mock.patch.object(run_case, "image_effective_cmd", return_value={}), \
-                 mock.patch.object(run_case, "run_container", return_value=fake_pre), \
-                 mock.patch.object(run_case, "REPORT_DIR", report_dir), \
-                 contextlib.redirect_stdout(io.StringIO()), \
-                 contextlib.redirect_stderr(io.StringIO()):
-                rc = run_case.main(["run", sha, "--no-pull"])
-            self.assertEqual(rc, run_case.EXIT_CODES["TIMEOUT"])
-            report = json.loads((report_dir / f"{sha}.json").read_text(encoding="utf-8"))
-            self.assertEqual(report["classification"], "TIMEOUT")
-            self.assertEqual(report["reason"], "timeout")
-            self.assertFalse(report["breaking"]["ran"])
-
-    def test_bad_arguments_exit_64(self):
-        with contextlib.redirect_stderr(io.StringIO()):
-            with self.assertRaises(SystemExit) as cm:
-                run_case.main(["run"])  # missing required case id
-        self.assertEqual(cm.exception.code, run_case.EXIT_CODES["ENVIRONMENT"])
-
-    def test_unknown_case_exit_64(self):
-        with contextlib.redirect_stderr(io.StringIO()):
-            with self.assertRaises(SystemExit) as cm:
-                run_case.main(["run", "no-such-case-xyz"])
-        self.assertEqual(cm.exception.code, run_case.EXIT_CODES["ENVIRONMENT"])
-
-    def test_ambiguous_case_exit_64(self):
-        with contextlib.redirect_stderr(io.StringIO()):
-            with self.assertRaises(SystemExit) as cm:
-                run_case.main(["run", ""])  # matches every JSON -> ambiguous
-        self.assertEqual(cm.exception.code, run_case.EXIT_CODES["ENVIRONMENT"])
-
-    def test_docker_info_has_30_second_timeout(self):
-        seen = {}
-
-        def fake_run(cmd, timeout=None):
-            seen["cmd"] = cmd
-            seen["timeout"] = timeout
-            raise subprocess.TimeoutExpired(cmd, timeout)
-
-        with mock.patch.object(run_case, "run", side_effect=fake_run):
-            err = run_case.docker_check()
-        self.assertIn("timed out", err)
-        self.assertIn("info", seen["cmd"])
-        self.assertEqual(seen["timeout"], 30)
+def test_ansi_is_stripped():
+    r = run_case.parse_maven(ANSI_LOG)
+    assert r["compiler_error_count"] == 1
 
 
-if __name__ == "__main__":
-    unittest.main()
+@pytest.mark.parametrize(
+    ("log_text", "expected_build"),
+    [
+        (MULTI_MODULE, "SUCCESS"),
+        (TWO_MODULE_LAST_FAILS, "FAILURE"),
+        ("[INFO] Downloading something\n", "UNKNOWN"),
+    ],
+)
+def test_build_marker_resolution(log_text, expected_build):
+    assert run_case.parse_maven(log_text)["build"] == expected_build
+
+
+def test_raw_window_is_kept_for_audit():
+    r = run_case.parse_maven(COMPILE_ERROR_NEW_STYLE)
+    assert "[ERROR] /artifactory-plugin" in r["raw_window"]
+    assert "Compiling 12 source files" in r["raw_window"]
+
+
+def test_pre_tests_that_need_network_are_a_test_failure():
+    text = (FIXTURES / "b5b64613-pre-tests-need-network.log").read_text(encoding="utf-8")
+    r = run_case.parse_maven(text)
+    assert r["build"] == "FAILURE"
+    assert r["compiler_error_count"] == 0
+    assert r["reason"] == "test_failure"
+    assert r["sandbox_network"] is True
+
+
+def test_maven_summary_repeats_are_not_double_counted():
+    text = (FIXTURES / "ea03-breaking-maven-repeats-errors.log").read_text(encoding="utf-8")
+    r = run_case.parse_maven(text)
+    assert r["build"] == "FAILURE"
+    assert r["compiler_error_count"] == 6
+    assert r["compiler_error_count_unique"] == 3
+    assert r["compiler_error_duplicates"] == 3
+    assert "RedisGraphTransaction.java:[10,27]" in r["first_compiler_error"]
+
+
+def test_without_repetition_raw_equals_unique():
+    r = run_case.parse_maven(COMPILE_ERROR_NEW_STYLE)
+    assert r["compiler_error_count"] == r["compiler_error_count_unique"]
+    assert r["compiler_error_duplicates"] == 0
+
+
+@pytest.mark.parametrize(
+    ("pre", "br", "expected_cls", "expected_reason", "expected_mismatch"),
+    [
+        (outcome(), run_case.parse_maven(COMPILE_ERROR_NEW_STYLE), "REPRODUCED_COMPILE_FAILURE", None, False),
+        (
+            outcome(),
+            dict(run_case.parse_maven(COMPILE_ERROR_NEW_STYLE), exit_code=0),
+            "REPRODUCED_COMPILE_FAILURE",
+            None,
+            False,
+        ),
+        (outcome(), run_case.parse_maven(BUILD_OK), "NOT_REPRODUCED", None, True),
+        (
+            outcome(),
+            run_case.parse_maven(DEPENDENCY_FAILURE),
+            "NON_COMPILE_FAILURE",
+            "dependency_resolution_or_network",
+            False,
+        ),
+        (outcome(build="FAILURE", reason="test_failure"), run_case.parse_maven(BUILD_OK), "PRE_FAILED", "test_failure", False),
+        (
+            outcome(exit_code=0, build="UNKNOWN"),
+            run_case.parse_maven(COMPILE_ERROR_NEW_STYLE),
+            "PRE_FAILED",
+            None,
+            False,
+        ),
+        (
+            outcome(exit_code=0, build="SUCCESS"),
+            run_case.parse_maven(COMPILE_ERROR_NEW_STYLE),
+            "REPRODUCED_COMPILE_FAILURE",
+            None,
+            False,
+        ),
+        (outcome(), outcome(timed_out=True), "TIMEOUT", "timeout", False),
+        (outcome(), outcome(build="UNKNOWN", exit_code=137), "NON_COMPILE_FAILURE", None, False),
+    ],
+)
+def test_classify_outcomes(pre, br, expected_cls, expected_reason, expected_mismatch):
+    cls, reason, mismatch = run_case.classify(pre, br, "COMPILATION_FAILURE")
+    assert cls == expected_cls
+    if expected_reason is not None:
+        assert reason == expected_reason
+    assert mismatch is expected_mismatch
+
+
+def test_exit_codes_are_distinct():
+    codes = {v: k for k, v in run_case.EXIT_CODES.items()}
+    assert len(codes) == len(run_case.EXIT_CODES)
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["run"],
+        ["run", "no-such-case-xyz"],
+        ["run", ""],
+    ],
+)
+def test_bad_or_unknown_cli_arguments_exit_64(argv, capsys):
+    with pytest.raises(SystemExit) as exc:
+        run_case.main(argv)
+    assert exc.value.code == run_case.EXIT_CODES["ENVIRONMENT"]

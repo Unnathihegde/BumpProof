@@ -1,0 +1,3 @@
+name: 08_method_removed_varargs
+change_kind: method_removed
+target_java: 11

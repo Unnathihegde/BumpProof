@@ -1,0 +1,3 @@
+name: 15_return_type_changed_int_to_void
+change_kind: return_type_changed
+target_java: 11

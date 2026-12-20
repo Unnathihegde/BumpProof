@@ -1,0 +1,3 @@
+name: 61_decoy_unused_class_removed
+change_kind: decoy
+target_java: 11

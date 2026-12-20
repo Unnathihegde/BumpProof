@@ -1,0 +1,3341 @@
+{
+  "case_count": 67,
+  "overall": {
+    "bumpproof": {
+      "tp": 48,
+      "fp": 6,
+      "fn": 19,
+      "precision": 88.89,
+      "recall": 71.64,
+      "f1": 79.34
+    },
+    "import_grep": {
+      "tp": 43,
+      "fp": 73,
+      "fn": 24,
+      "precision": 37.07,
+      "recall": 64.18,
+      "f1": 46.99
+    },
+    "japicmp_names": {
+      "tp": 53,
+      "fp": 20,
+      "fn": 14,
+      "precision": 72.6,
+      "recall": 79.1,
+      "f1": 75.71
+    }
+  },
+  "by_kind": {
+    "annotations": {
+      "cases": 2,
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 100.0,
+        "recall": 66.67,
+        "f1": 80.0
+      },
+      "import_grep": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "precision": 75.0,
+        "recall": 100.0,
+        "f1": 85.71
+      },
+      "japicmp_names": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    },
+    "class_file_version_too_new": {
+      "cases": 2,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "class_removed": {
+      "cases": 4,
+      "bumpproof": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "japicmp_names": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    },
+    "constructor_removed": {
+      "cases": 4,
+      "bumpproof": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 2,
+        "fp": 6,
+        "fn": 2,
+        "precision": 25.0,
+        "recall": 50.0,
+        "f1": 33.33
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 6,
+        "fn": 2,
+        "precision": 25.0,
+        "recall": 50.0,
+        "f1": 33.33
+      }
+    },
+    "decoy": {
+      "cases": 5,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 8,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "field_removed": {
+      "cases": 3,
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 100.0,
+        "recall": 66.67,
+        "f1": 80.0
+      },
+      "import_grep": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    },
+    "generics": {
+      "cases": 3,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "inherited_methods": {
+      "cases": 3,
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 1,
+        "precision": 25.0,
+        "recall": 50.0,
+        "f1": 33.33
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "precision": 33.33,
+        "recall": 50.0,
+        "f1": 40.0
+      }
+    },
+    "interface_default_methods": {
+      "cases": 3,
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.67
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 5,
+        "fn": 1,
+        "precision": 16.67,
+        "recall": 50.0,
+        "f1": 25.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.67
+      }
+    },
+    "interface_removed": {
+      "cases": 3,
+      "bumpproof": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "precision": 100.0,
+        "recall": 75.0,
+        "f1": 85.71
+      },
+      "import_grep": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 0,
+        "precision": 66.67,
+        "recall": 100.0,
+        "f1": 80.0
+      },
+      "japicmp_names": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 80.0,
+        "recall": 100.0,
+        "f1": 88.89
+      }
+    },
+    "method_added_to_interface": {
+      "cases": 1,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "method_less_accessible": {
+      "cases": 1,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    },
+    "method_now_abstract": {
+      "cases": 1,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "method_now_final": {
+      "cases": 1,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    },
+    "method_now_static": {
+      "cases": 1,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.67
+      }
+    },
+    "method_removed": {
+      "cases": 4,
+      "bumpproof": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 3,
+        "fp": 5,
+        "fn": 1,
+        "precision": 37.5,
+        "recall": 75.0,
+        "f1": 50.0
+      },
+      "japicmp_names": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    },
+    "multiline_chains": {
+      "cases": 3,
+      "bumpproof": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    },
+    "nested_classes": {
+      "cases": 3,
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 0,
+        "precision": 33.33,
+        "recall": 100.0,
+        "f1": 50.0
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 0,
+        "precision": 40.0,
+        "recall": 100.0,
+        "f1": 57.14
+      }
+    },
+    "overloads": {
+      "cases": 3,
+      "bumpproof": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 66.67,
+        "recall": 100.0,
+        "f1": 80.0
+      },
+      "import_grep": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 0,
+        "precision": 33.33,
+        "recall": 100.0,
+        "f1": 50.0
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 66.67,
+        "recall": 100.0,
+        "f1": 80.0
+      }
+    },
+    "override_changed_method": {
+      "cases": 2,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 2,
+        "precision": 50.0,
+        "recall": 33.33,
+        "f1": 40.0
+      }
+    },
+    "parameter_type_changed": {
+      "cases": 4,
+      "bumpproof": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 4,
+        "fp": 4,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    },
+    "return_type_changed": {
+      "cases": 4,
+      "bumpproof": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 3,
+        "fp": 5,
+        "fn": 1,
+        "precision": 37.5,
+        "recall": 75.0,
+        "f1": 50.0
+      },
+      "japicmp_names": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    },
+    "static_imports": {
+      "cases": 4,
+      "bumpproof": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 4,
+        "precision": 75.0,
+        "recall": 42.86,
+        "f1": 54.55
+      },
+      "japicmp_names": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      }
+    },
+    "superclass_changed": {
+      "cases": 3,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 2,
+        "precision": 50.0,
+        "recall": 33.33,
+        "f1": 40.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 2,
+        "precision": 50.0,
+        "recall": 33.33,
+        "f1": 40.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "01_class_removed_import",
+      "change_kind": "class_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "02_class_removed_extends",
+      "change_kind": "class_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "03_class_removed_static_call",
+      "change_kind": "class_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "04_class_removed_throws",
+      "change_kind": "class_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "05_method_removed_instance",
+      "change_kind": "method_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "06_method_removed_static",
+      "change_kind": "method_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "07_method_removed_void",
+      "change_kind": "method_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          6
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          6
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "08_method_removed_varargs",
+      "change_kind": "method_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "09_constructor_removed_new",
+      "change_kind": "constructor_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "10_constructor_removed_noarg",
+      "change_kind": "constructor_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "11_constructor_removed_super_explicit",
+      "change_kind": "constructor_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "12_constructor_removed_super_implicit",
+      "change_kind": "constructor_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "13_return_type_changed_primitive",
+      "change_kind": "return_type_changed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "14_return_type_changed_object",
+      "change_kind": "return_type_changed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "15_return_type_changed_int_to_void",
+      "change_kind": "return_type_changed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "16_return_type_changed_list_to_set",
+      "change_kind": "return_type_changed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "17_param_type_changed_int_to_string",
+      "change_kind": "parameter_type_changed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "18_param_type_changed_list_to_set",
+      "change_kind": "parameter_type_changed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "19_param_type_changed_narrowed",
+      "change_kind": "parameter_type_changed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "20_param_type_changed_long_to_int",
+      "change_kind": "parameter_type_changed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "21_field_removed_instance",
+      "change_kind": "field_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "22_field_removed_static",
+      "change_kind": "field_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "23_field_removed_enum_constant",
+      "change_kind": "field_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "24_superclass_changed_loses_method",
+      "change_kind": "superclass_changed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "25_superclass_changed_assignment",
+      "change_kind": "superclass_changed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "26_superclass_changed_checked_ex",
+      "change_kind": "superclass_changed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "27_interface_removed_from_class",
+      "change_kind": "interface_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "28_interface_removed_type",
+      "change_kind": "interface_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "29_interface_method_removed",
+      "change_kind": "interface_removed",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "30_method_now_final_override",
+      "change_kind": "method_now_final",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "31_method_now_abstract_subclass",
+      "change_kind": "method_now_abstract",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "32_method_now_static_override",
+      "change_kind": "method_now_static",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.67
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "33_method_less_accessible_private",
+      "change_kind": "method_less_accessible",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "34_method_added_to_interface",
+      "change_kind": "method_added_to_interface",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "35_classfile_version_java17_in_java11",
+      "change_kind": "class_file_version_too_new",
+      "truth": [],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "36_classfile_version_java21_in_java11",
+      "change_kind": "class_file_version_too_new",
+      "truth": [],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "37_overload_removed_surviving_widens",
+      "change_kind": "overloads",
+      "truth": [],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "38_overload_removed_no_match",
+      "change_kind": "overloads",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "39_overload_ambiguous_null",
+      "change_kind": "overloads",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "40_inherited_method_pulled_up",
+      "change_kind": "inherited_methods",
+      "truth": [],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "41_inherited_method_removed_from_base",
+      "change_kind": "inherited_methods",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "42_inherited_impl_interface",
+      "change_kind": "inherited_methods",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "43_nested_class_removed",
+      "change_kind": "nested_classes",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "44_nested_class_method_removed",
+      "change_kind": "nested_classes",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "45_nested_class_enclosing_kept",
+      "change_kind": "nested_classes",
+      "truth": [],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "46_generics_return_erased_to_object",
+      "change_kind": "generics",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "47_generics_bound_tightened",
+      "change_kind": "generics",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "48_generics_wildcard_return",
+      "change_kind": "generics",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "49_static_import_method_removed",
+      "change_kind": "static_imports",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "50_static_import_field_removed",
+      "change_kind": "static_imports",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "51_static_import_wildcard_method_removed",
+      "change_kind": "static_imports",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "52_default_method_removed",
+      "change_kind": "interface_default_methods",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "53_default_method_became_abstract",
+      "change_kind": "interface_default_methods",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "54_default_method_added_compatible",
+      "change_kind": "interface_default_methods",
+      "truth": [],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "55_annotation_removed",
+      "change_kind": "annotations",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "56_annotation_element_removed",
+      "change_kind": "annotations",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          3
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "57_override_method_removed",
+      "change_kind": "override_changed_method",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "58_override_return_type_changed",
+      "change_kind": "override_changed_method",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          5
+        ]
+      ],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.67
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "59_multiline_chain_last_call_removed",
+      "change_kind": "multiline_chains",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          7
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          7
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "60_multiline_chain_middle_call_removed",
+      "change_kind": "multiline_chains",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          6
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          6
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "61_decoy_unused_class_removed",
+      "change_kind": "decoy",
+      "truth": [],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "62_decoy_unused_method_removed",
+      "change_kind": "decoy",
+      "truth": [],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "63_decoy_compatible_method_added",
+      "change_kind": "decoy",
+      "truth": [],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    },
+    {
+      "name": "64_decoy_compatible_param_widened",
+      "change_kind": "decoy",
+      "truth": [],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "65_static_import_nested_class_member",
+      "change_kind": "static_imports",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "bumpproof": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          2
+        ],
+        [
+          "src/main/java/demo/app/App.java",
+          4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "66_multiline_chain_static_factory",
+      "change_kind": "multiline_chains",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          7
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          7
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "67_lombok_slf4j_and_getter",
+      "change_kind": "decoy",
+      "truth": [],
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [],
+      "unresolved_count": 0
+    }
+  ]
+}

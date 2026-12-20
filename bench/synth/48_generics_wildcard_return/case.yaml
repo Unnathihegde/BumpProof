@@ -1,0 +1,3 @@
+name: 48_generics_wildcard_return
+change_kind: generics
+target_java: 11

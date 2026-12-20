@@ -1,0 +1,3 @@
+name: 60_multiline_chain_middle_call_removed
+change_kind: multiline_chains
+target_java: 11

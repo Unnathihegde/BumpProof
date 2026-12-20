@@ -1,0 +1,3 @@
+name: 07_method_removed_void
+change_kind: method_removed
+target_java: 11

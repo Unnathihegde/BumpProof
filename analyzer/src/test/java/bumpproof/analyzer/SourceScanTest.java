@@ -239,6 +239,80 @@ class SourceScanTest {
         assertTrue(recorded, "unresolved implicit super must not be silently dropped");
     }
 
+    @Test
+    void staticImportMethodFieldAndNestedAreScanned(@TempDir Path dir) throws Exception {
+        write(dir, "src/main/java/demo/library/Util.java",
+                "package demo.library;\n"
+                        + "public class Util {\n"
+                        + "  public static final int CONST = 1;\n"
+                        + "  public static int helper() { return 1; }\n"
+                        + "  public static class Inner { public static int nested() { return 2; } }\n"
+                        + "}\n");
+        Path file = write(dir, "src/main/java/demo/App.java",
+                "package demo;\n"
+                        + "import static demo.library.Util.CONST;\n"
+                        + "import static demo.library.Util.helper;\n"
+                        + "import static demo.library.Util.Inner.nested;\n"
+                        + "class App { int run() { return CONST + helper() + nested(); } }\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        assertTrue(r.uses.stream().anyMatch(u ->
+                u.line == 2 && "field_access".equals(u.kind) && "demo.library.Util#CONST".equals(u.symbol)));
+        assertTrue(r.uses.stream().anyMatch(u ->
+                u.line == 3 && "method_call".equals(u.kind) && "demo.library.Util#helper()".equals(u.symbol)));
+        assertTrue(r.uses.stream().anyMatch(u ->
+                u.line == 5 && "field_access".equals(u.kind) && "demo.library.Util#CONST".equals(u.symbol)));
+        assertTrue(r.uses.stream().anyMatch(u ->
+                u.line == 4 && "method_call".equals(u.kind) && u.symbol.contains("nested()")));
+    }
+
+    @Test
+    void multilineCallChainUsesMemberNameLine(@TempDir Path dir) throws Exception {
+        write(dir, "src/main/java/demo/library/Builder.java",
+                "package demo.library;\n"
+                        + "public class Builder {\n"
+                        + "  public Builder step() { return this; }\n"
+                        + "  public void build() {}\n"
+                        + "}\n");
+        Path file = write(dir, "src/main/java/demo/App.java",
+                "package demo;\n"
+                        + "import demo.library.Builder;\n"
+                        + "class App {\n"
+                        + "  void run(Builder b) {\n"
+                        + "    b\n"
+                        + "      .step()\n"
+                        + "      .build();\n"
+                        + "  }\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        assertTrue(r.uses.stream().anyMatch(u -> u.line == 6 && u.symbol.endsWith("#step()")));
+        assertTrue(r.uses.stream().anyMatch(u -> u.line == 7 && u.symbol.endsWith("#build()")));
+    }
+
+    @Test
+    void lombokSlf4jAndDataCallsAreNotRecordedAsUnresolved(@TempDir Path dir) throws Exception {
+        Path file = write(dir, "src/main/java/demo/App.java",
+                "package demo;\n"
+                        + "@interface Slf4j {}\n"
+                        + "@interface Data {}\n"
+                        + "@Slf4j\n"
+                        + "@Data\n"
+                        + "class App {\n"
+                        + "  private int value;\n"
+                        + "  void run(App other) {\n"
+                        + "    log.info(\"hello\");\n"
+                        + "    other.getValue();\n"
+                        + "  }\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        assertTrue(r.unresolved.isEmpty(), "Lombok synthetic calls should not inflate unresolved: " + r.unresolved);
+    }
+
     private static HierarchyProbe noHierarchy() {
         return new HierarchyProbe() {
             @Override

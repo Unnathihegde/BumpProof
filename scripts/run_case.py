@@ -291,7 +291,7 @@ def parse_maven(text: str) -> dict[str, Any]:
         i0 = errors[0][0]
         # Keep the untouched neighbourhood of the first error so the extraction
         # can always be audited against the log it came from.
-        raw_window = "\n".join(l.rstrip() for l in lines[max(0, i0 - 8): i0 + 12])
+        raw_window = "\n".join(line.rstrip() for line in lines[max(0, i0 - 8): i0 + 12])
         block = [lines[i0].rstrip()]
         j = i0 + 1
         while j < len(lines) and len(block) < 7:

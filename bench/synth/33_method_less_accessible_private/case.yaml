@@ -1,0 +1,3 @@
+name: 33_method_less_accessible_private
+change_kind: method_less_accessible
+target_java: 11

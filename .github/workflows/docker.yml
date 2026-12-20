@@ -19,8 +19,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Python test dependency
-        run: python -m pip install jsonschema
+      - name: Install Python test dependencies
+        run: python -m pip install pytest jsonschema
 
       - name: Build Docker image
         run: docker build -t bumpproof .
@@ -35,4 +35,4 @@ jobs:
         env:
           BUMPPROOF_USE_DOCKER: "1"
           BUMPPROOF_DOCKER_IMAGE: bumpproof
-        run: python -m unittest tests/e2e/test_cli.py -v
+        run: python -m pytest tests/e2e/test_cli.py -v

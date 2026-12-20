@@ -1,0 +1,3 @@
+name: 21_field_removed_instance
+change_kind: field_removed
+target_java: 11

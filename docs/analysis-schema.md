@@ -226,8 +226,5 @@ never hidden:
 - `uses exist at this line but none is marked affected: …` — a linking gap;
 - `no library-resolved use was found at this line` — the parser missed the node.
 
-`missed = uniqueErrors - covered`. This is a correctness check on the analyzer,
-not a property of the case. `scripts/analyze.py` prints the same coverage, and
-the evaluation-log table's "Compiler errors covered" column uses it; none of
-these is a precision metric that requires every affected use to be a compiler
-error.
+`missed = uniqueErrors - covered`. This is a one-directional coverage check on the
+analyzer, not a precision metric requiring every affected use to be a compiler error.

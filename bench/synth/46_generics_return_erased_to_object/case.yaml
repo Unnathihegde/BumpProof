@@ -1,0 +1,3 @@
+name: 46_generics_return_erased_to_object
+change_kind: generics
+target_java: 11

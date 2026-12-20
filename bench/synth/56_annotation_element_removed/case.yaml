@@ -1,0 +1,3 @@
+name: 56_annotation_element_removed
+change_kind: annotations
+target_java: 11

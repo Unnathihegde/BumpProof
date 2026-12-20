@@ -1,6 +1,8 @@
 package bumpproof.analyzer;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.List;
 
@@ -9,12 +11,15 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CanonTest {
 
-    @Test
-    void erasesGenericsAndKeepsSimpleNames() {
-        assertEquals("Map", Canon.type("java.util.Map<String, java.util.List<Integer>>"));
-        assertEquals("String[]", Canon.type("java.lang.String..."));
-        assertEquals("Foo[]", Canon.type("com.example.Foo[]"));
-        assertEquals("Client", Canon.type("redis.clients.jedis.Client"));
+    @ParameterizedTest
+    @CsvSource({
+            "'java.util.Map<String, java.util.List<Integer>>', Map",
+            "'java.lang.String...', String[]",
+            "'com.example.Foo[]', Foo[]",
+            "'redis.clients.jedis.Client', Client"
+    })
+    void erasesGenericsAndKeepsSimpleNames(String rawType, String expected) {
+        assertEquals(expected, Canon.type(rawType));
     }
 
     @Test
@@ -26,12 +31,17 @@ class CanonTest {
                 Canon.signature("a.B#m(java.lang.String)"));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+            "javax.servlet.FilterRegistration$Dynamic, javax.servlet.FilterRegistration.Dynamic",
+            "redis.clients.jedis.Jedis, redis.clients.jedis.Jedis"
+    })
+    void canonicalizesNestedBinaryNames(String input, String expected) {
+        assertEquals(expected, Canon.className(input));
+    }
+
     @Test
-    void canonicalizesNestedBinaryNames() {
-        assertEquals("javax.servlet.FilterRegistration.Dynamic",
-                Canon.className("javax.servlet.FilterRegistration$Dynamic"));
-        assertEquals("redis.clients.jedis.Jedis",
-                Canon.className("redis.clients.jedis.Jedis"));
+    void canonicalizesNestedBinaryNameInSignature() {
         assertEquals("javax.servlet.FilterRegistration.Dynamic#m(String)",
                 Canon.signature(
                         "javax.servlet.FilterRegistration$Dynamic#m(java.lang.String)"));

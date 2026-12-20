@@ -1,0 +1,3 @@
+name: 04_class_removed_throws
+change_kind: class_removed
+target_java: 11

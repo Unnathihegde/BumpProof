@@ -1,0 +1,3 @@
+name: 05_method_removed_instance
+change_kind: method_removed
+target_java: 11

@@ -3,6 +3,8 @@ package bumpproof.analyzer;
 import bumpproof.analyzer.model.ApiChange;
 import bumpproof.analyzer.model.Use;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -43,25 +45,15 @@ class LinkerTest {
         assertEquals(List.of("C014"), u.changes);
     }
 
-    @Test
-    void removedNestedClassDoesNotFlagEnclosingClass() {
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "javax.servlet.FilterRegistration",
+            "javax.servlet.FilterRegistration.Other"
+    })
+    void removedNestedClassDoesNotFlagUnrelatedOrEnclosingTypes(String typeName) {
         Linker linker = linker(change("C015", "class_removed",
                 "javax.servlet.FilterRegistration$Dynamic", null));
-        Use u = use("type_reference",
-                "javax.servlet.FilterRegistration",
-                "javax.servlet.FilterRegistration", null, null);
-        linker.link(list(u));
-        assertEquals("unaffected", u.status);
-        assertTrue(u.changes.isEmpty());
-    }
-
-    @Test
-    void removedNestedClassDoesNotFlagSiblingNestedClass() {
-        Linker linker = linker(change("C016", "class_removed",
-                "javax.servlet.FilterRegistration$Dynamic", null));
-        Use u = use("type_reference",
-                "javax.servlet.FilterRegistration.Other",
-                "javax.servlet.FilterRegistration.Other", null, null);
+        Use u = use("type_reference", typeName, typeName, null, null);
         linker.link(list(u));
         assertEquals("unaffected", u.status);
         assertTrue(u.changes.isEmpty());

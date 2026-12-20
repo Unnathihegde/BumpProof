@@ -1,0 +1,3 @@
+name: 29_interface_method_removed
+change_kind: interface_removed
+target_java: 11

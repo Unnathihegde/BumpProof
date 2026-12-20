@@ -16,6 +16,7 @@ import com.github.javaparser.ast.expr.AnnotationExpr;
 import com.github.javaparser.ast.expr.Expression;
 import com.github.javaparser.ast.expr.FieldAccessExpr;
 import com.github.javaparser.ast.expr.MethodCallExpr;
+import com.github.javaparser.ast.expr.NameExpr;
 import com.github.javaparser.ast.expr.ObjectCreationExpr;
 import com.github.javaparser.ast.stmt.ExplicitConstructorInvocationStmt;
 import com.github.javaparser.ast.type.ClassOrInterfaceType;
@@ -100,7 +101,9 @@ public final class SourceScan {
 
         for (ImportDeclaration imp : cu.findAll(ImportDeclaration.class)) {
             String name = imp.getNameAsString();
-            if (inLibrary(name)) {
+            if (imp.isStatic() && !imp.isAsterisk()) {
+                addStaticImportUse(rel, imp, name, lines);
+            } else if (inLibrary(name)) {
                 addUse(rel, imp, "import", name, name, null, null, lineText(lines, imp));
             }
         }
@@ -125,6 +128,7 @@ public final class SourceScan {
         }
 
         for (MethodCallExpr call : cu.findAll(MethodCallExpr.class)) {
+            Node anchor = call.getName().getBegin().isPresent() ? call.getName() : call;
             try {
                 ResolvedMethodDeclaration m = call.resolve();
                 String owner = m.declaringType().getQualifiedName();
@@ -133,10 +137,12 @@ public final class SourceScan {
                 }
                 String symbol = Canon.signature(owner, m.getName(), paramTypes(m));
                 String receiver = receiverType(call.getScope().orElse(null));
-                addUse(rel, call, "method_call", symbol, owner, receiver,
-                        m.getReturnType().describe(), lineText(lines, call));
+                addUse(rel, anchor, "method_call", symbol, owner, receiver,
+                        m.getReturnType().describe(), lineText(lines, anchor));
             } catch (Throwable e) {
-                addUnresolved(rel, call, "method_call", lineText(lines, call), e, importsLibrary);
+                if (!isLombokSyntheticCall(cu, call)) {
+                    addUnresolved(rel, anchor, "method_call", lineText(lines, anchor), e, importsLibrary);
+                }
             }
         }
 
@@ -158,6 +164,7 @@ public final class SourceScan {
         addSuperConstructorUses(rel, cu, lines, importsLibrary);
 
         for (FieldAccessExpr access : cu.findAll(FieldAccessExpr.class)) {
+            Node anchor = access.getName().getBegin().isPresent() ? access.getName() : access;
             try {
                 ResolvedValueDeclaration v = access.resolve();
                 if (!v.isField()) {
@@ -168,10 +175,31 @@ public final class SourceScan {
                 if (!inLibrary(owner)) {
                     continue;
                 }
-                addUse(rel, access, "field_access", owner + "#" + f.getName(), owner,
-                        receiverType(access.getScope()), f.getType().describe(), lineText(lines, access));
+                addUse(rel, anchor, "field_access", owner + "#" + f.getName(), owner,
+                        receiverType(access.getScope()), f.getType().describe(), lineText(lines, anchor));
             } catch (Throwable e) {
-                addUnresolved(rel, access, "field_access", lineText(lines, access), e, importsLibrary);
+                addUnresolved(rel, anchor, "field_access", lineText(lines, anchor), e, importsLibrary);
+            }
+        }
+
+        for (NameExpr nameExpr : cu.findAll(NameExpr.class)) {
+            if (nameExpr.getParentNode().map(p -> p instanceof FieldAccessExpr).orElse(false)) {
+                continue;
+            }
+            try {
+                ResolvedValueDeclaration v = nameExpr.resolve();
+                if (!v.isField()) {
+                    continue;
+                }
+                ResolvedFieldDeclaration f = v.asField();
+                String owner = f.declaringType().getQualifiedName();
+                if (!inLibrary(owner)) {
+                    continue;
+                }
+                addUse(rel, nameExpr, "field_access", owner + "#" + f.getName(), owner,
+                        null, f.getType().describe(), lineText(lines, nameExpr));
+            } catch (Throwable ignored) {
+                // Local variables/parameters or unrelated names; do not inflate unresolved.
             }
         }
 
@@ -188,6 +216,102 @@ public final class SourceScan {
 
         addOverrideUses(rel, cu, lines, importsLibrary);
         addInheritedImplementations(rel, cu, lines);
+    }
+
+    private boolean isLombokSyntheticCall(CompilationUnit cu, MethodCallExpr call) {
+        String scopeText = call.getScope().map(Object::toString).orElse("");
+        if (("log".equals(scopeText) || "this.log".equals(scopeText))
+                && !libraryPrefixes.contains("org.slf4j")) {
+            boolean hasLogger = call.findAncestor(ClassOrInterfaceDeclaration.class)
+                    .map(c -> hasAnyAnnotation(c, Set.of("Slf4j", "Log", "Log4j", "Log4j2", "CommonsLog", "XSlf4j")))
+                    .orElse(false);
+            if (hasLogger) {
+                return true;
+            }
+        }
+        String name = call.getNameAsString();
+        if ((name.startsWith("get") || name.startsWith("is") || name.startsWith("set"))
+                && name.length() > 2) {
+            return cu.findAll(ClassOrInterfaceDeclaration.class).stream()
+                    .anyMatch(c -> hasAnyAnnotation(c, Set.of("Getter", "Setter", "Data")));
+        }
+        return false;
+    }
+
+    private static boolean hasAnyAnnotation(ClassOrInterfaceDeclaration decl, Set<String> names) {
+        return decl.getAnnotations().stream().anyMatch(a -> {
+            String n = a.getNameAsString();
+            int dot = n.lastIndexOf('.');
+            String simple = dot >= 0 ? n.substring(dot + 1) : n;
+            return names.contains(simple);
+        });
+    }
+
+    private void addStaticImportUse(String rel, ImportDeclaration imp, String name, String[] lines) {
+        int lastDot = name.lastIndexOf('.');
+        if (lastDot <= 0) {
+            return;
+        }
+        String owner = name.substring(0, lastDot);
+        String member = name.substring(lastDot + 1);
+        if (!inLibrary(owner)) {
+            return;
+        }
+        String code = lineText(lines, imp);
+        ResolvedReferenceTypeDeclaration decl = solveLibraryType(owner);
+        if (decl == null) {
+            addUse(rel, imp, "import", owner, owner, null, null, code);
+            return;
+        }
+        boolean matched = false;
+        for (ResolvedFieldDeclaration f : decl.getAllFields()) {
+            if (member.equals(f.getName())) {
+                addUse(rel, imp, "field_access", owner + "#" + member, owner, null,
+                        f.getType().describe(), code);
+                matched = true;
+                break;
+            }
+        }
+        if (!matched) {
+            List<ResolvedMethodDeclaration> methods = new ArrayList<>();
+            for (MethodUsage mu : decl.getAllMethods()) {
+                if (member.equals(mu.getName())) {
+                    methods.add(mu.getDeclaration());
+                }
+            }
+            if (methods.size() == 1) {
+                ResolvedMethodDeclaration m = methods.get(0);
+                addUse(rel, imp, "method_call", Canon.signature(owner, member, paramTypes(m)),
+                        owner, null, m.getReturnType().describe(), code);
+                matched = true;
+            }
+        }
+        if (!matched) {
+            addUse(rel, imp, "import", owner, owner, null, null, code);
+        }
+    }
+
+    private ResolvedReferenceTypeDeclaration solveLibraryType(String fqn) {
+        var ref = solver.tryToSolveType(fqn);
+        if (ref.isSolved()) {
+            return ref.getCorrespondingDeclaration();
+        }
+        // Fallback for nested classes written as Outer.Inner instead of Outer$Inner.
+        String[] parts = fqn.split("\\.");
+        for (int i = parts.length - 1; i >= 1; i--) {
+            StringBuilder sb = new StringBuilder();
+            for (int j = 0; j < parts.length; j++) {
+                if (j > 0) {
+                    sb.append(j >= i ? '$' : '.');
+                }
+                sb.append(parts[j]);
+            }
+            ref = solver.tryToSolveType(sb.toString());
+            if (ref.isSolved()) {
+                return ref.getCorrespondingDeclaration();
+            }
+        }
+        return null;
     }
 
     /**

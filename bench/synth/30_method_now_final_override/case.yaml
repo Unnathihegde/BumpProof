@@ -1,0 +1,3 @@
+name: 30_method_now_final_override
+change_kind: method_now_final
+target_java: 11
