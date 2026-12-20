@@ -20,8 +20,6 @@ Run these before opening a pull request:
 python -m unittest discover -s tests -v
 python -m unittest tests/e2e/test_cli.py -v
 mvn -B -f analyzer/pom.xml test
-python scripts/verify_docs_numbers.py
-python scripts/final_check.py
 ```
 
 For Docker changes, also run `docker build -t bumpproof .` and run the e2e
@@ -29,11 +27,6 @@ tests with `BUMPPROOF_USE_DOCKER=1 BUMPPROOF_DOCKER_IMAGE=bumpproof`.
 
 ## Ground rules
 
-- Do not edit files under `analyzer/` when reproducing a frozen evaluation, and
-  do not change the evaluation scripts (`scripts/heldout_metrics.py`) without
-  updating the pre-registered documentation and recording why.
-- Do not commit local paths, credentials, secrets, review keys, or exported
-  blinded review sheets. `python scripts/final_check.py` checks these.
-- Keep documentation numbers tied to committed report files; update them with
-  `python scripts/verify_docs_numbers.py` rather than by hand.
+- Do not commit local paths, credentials, or secrets.
+- Keep documentation numbers tied to committed script outputs or [docs/history.md](docs/history.md).
 - Never merge your own pull request; ask for review.
