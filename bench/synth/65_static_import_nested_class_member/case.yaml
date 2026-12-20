@@ -1,0 +1,3 @@
+name: 65_static_import_nested_class_member
+change_kind: static_imports
+target_java: 11

@@ -153,7 +153,13 @@ def grep_lines(app_dir: Path, tokens: set[str]) -> set[tuple[str, int]]:
     hits: set[tuple[str, int]] = set()
     for jf in sorted(app_dir.rglob("*.java")):
         rel = jf.relative_to(app_dir).as_posix()
-        for idx, line in enumerate(jf.read_text(encoding="utf-8").splitlines(), start=1):
+        if "/target/" in f"/{rel}" or "/.git/" in f"/{rel}":
+            continue
+        try:
+            text = jf.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for idx, line in enumerate(text.splitlines(), start=1):
             if pattern.search(line):
                 hits.add((rel, idx))
     return hits
