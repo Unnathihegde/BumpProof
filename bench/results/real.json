@@ -1,0 +1,193 @@
+{
+  "summary": {
+    "total_cases": 10,
+    "status_counts": {
+      "infra_failed": 10
+    },
+    "infra_reasons": {
+      "docker_unavailable": 10
+    },
+    "overall": {
+      "evaluated": 0,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "unresolved_rate": 0.0,
+      "runtime_s": 0
+    },
+    "by_split": {
+      "dev": {
+        "evaluated": 0,
+        "bumpproof": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "import_grep": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "japicmp_names": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unresolved_rate": 0.0,
+        "runtime_s": 0
+      },
+      "test": {
+        "evaluated": 0,
+        "bumpproof": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "import_grep": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "japicmp_names": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "unresolved_rate": 0.0,
+        "runtime_s": 0
+      }
+    },
+    "miss_causes": {}
+  },
+  "cases": [
+    {
+      "sha": "00a7cc31784ac4a9cc27d506a73ae589d6df36d6",
+      "project": "quickfixj",
+      "library": "org.apache.mina:mina-core",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "01609f962f32cc2ba04fa574c79429e86b372c6b",
+      "project": "IDS-Messaging-Services",
+      "library": "org.springframework:spring-core",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "02eedffd33cc1fe94b59372a1c1bfd91b2fc2ced",
+      "project": "IDS-Messaging-Services",
+      "library": "org.springframework:spring-core",
+      "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "0305beafdecb0b28f7c94264ed20cdc4e41ff067",
+      "project": "pdb",
+      "library": "mysql:mysql-connector-java",
+      "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "067f5d2c81ff87c90755f4ed48f62eb5faa8ecf9",
+      "project": "singer",
+      "library": "org.apache.thrift:libthrift",
+      "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "07fad972bb884e9fa6143b4f870d08305811607d",
+      "project": "pay-adminusers",
+      "library": "ch.qos.logback:logback-classic",
+      "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "07ff1a34661db6c7f0ca03156ff5d8936b5123f5",
+      "project": "camunda-platform-7-mockito",
+      "library": "org.springframework:spring-context",
+      "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "08e33c7bbc45ceac64564dadb9abbae0ed481ca5",
+      "project": "IDS-Messaging-Services",
+      "library": "org.springframework:spring-webmvc",
+      "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "0a11c04038eae517540051dbf51f7f26b7221f20",
+      "project": "simplelocalize-cli",
+      "library": "org.yaml:snakeyaml",
+      "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "0abf7148300f40a1da0538ab060552bca4a2f1d8",
+      "project": "biapi",
+      "library": "net.sf.jasperreports:jasperreports",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    }
+  ]
+}
