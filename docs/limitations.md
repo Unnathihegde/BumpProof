@@ -1,10 +1,7 @@
 # Limitations
 
-This document records known limitations of BumpProof and its frozen analyzer
-(`5609f82`; `docs/heldout-evaluation.md:7-25`). It is based on the existing
-documentation and code; where the existing diagnosis gives snapshot counts,
-those are left in `docs/0e8625-unresolved-diagnosis.md` rather than repeated
-here.
+This document records known limitations of BumpProof's static analyzer.
+Historical snapshot counts and evaluation tables are in [docs/history.md](history.md).
 
 ## `affected` means signature removed or changed, not "will fail to compile"
 
@@ -48,95 +45,43 @@ than silently skipping them
 (`analyzer/src/main/java/bumpproof/analyzer/SourceScan.java:112-158`;
 `docs/evaluation-log.md:101-112`).
 
-The `0e8625` diagnosis groups the unresolved entries by cause
-(`docs/0e8625-unresolved-diagnosis.md:16-26`):
+The `0e8625` diagnosis ([docs/history.md](history.md)) groups unresolved entries by cause:
 
 | Group | Cause | Status |
 |---|---|---|
-| A | JDK `com.sun.net.httpserver` types were rejected by the default `ReflectionTypeSolver`, which is JRE-only (`java.` / `javax.`) | **Fixed.** A package-narrow `ClassLoaderTypeSolver` for the JDK HTTP server package was added to the scan solver (`analyzer/src/main/java/bumpproof/analyzer/JdkHttpServerTypeSolver.java`; `analyzer/src/main/java/bumpproof/analyzer/ScanSolver.java:20-22`). It deliberately does not use `ReflectionTypeSolver(false)`, so types that exist only on the analyzer's own classpath stay unresolved; that is guarded by the `analyzerClasspathTypesStayUnresolved` test (`analyzer/src/test/java/bumpproof/analyzer/SourceScanTest.java:188-222`; `docs/evaluation-log.md:153-162`). |
-| B | JavaParser fails to resolve a fully qualified type or field name because its qualified-name path tries to resolve the package prefix as a type and gives up (e.g. `net.jadler.Request` or `java.util.concurrent.TimeUnit.MILLISECONDS`) | **Known limitation, not fixed.** A fallback only on the exception path is proposed in the diagnosis (`docs/0e8625-unresolved-diagnosis.md:54-70`; `docs/0e8625-unresolved-diagnosis.md:134-139`). |
-| C | JavaParser generic type-equivalence failure (`IllegalStateException`) around Hamcrest `Matcher<? super Iterable<? extends String>>` shapes in project code | **Known limitation, not fixed** (`docs/0e8625-unresolved-diagnosis.md:72-87`; `docs/0e8625-unresolved-diagnosis.md:140-142`). |
-| D | JavaParser failure on long generic/fluent call chains mixing the project DSL with Hamcrest matchers | **Known limitation, not fixed** (`docs/0e8625-unresolved-diagnosis.md:89-101`; `docs/0e8625-unresolved-diagnosis.md:140-142`). |
+| A | JDK `com.sun.net.httpserver` types were rejected by the default `ReflectionTypeSolver`, which is JRE-only (`java.` / `javax.`) | **Fixed.** A package-narrow `ClassLoaderTypeSolver` for `com.sun.net.httpserver` was added (`JdkHttpServerTypeSolver.java`; `ScanSolver.java:20-22`), while keeping analyzer-classpath types unresolved (`SourceScanTest.analyzerClasspathTypesStayUnresolved`). |
+| B | JavaParser fails to resolve a fully qualified type or field name because its qualified-name path tries to resolve the package prefix as a type and gives up | **Known limitation, not fixed.** |
+| C | JavaParser generic type-equivalence failure (`IllegalStateException`) around nested wildcard `Matcher<? super ...>` shapes | **Known limitation, not fixed.** |
+| D | JavaParser failure on long generic/fluent call chains mixing a project DSL with Hamcrest matchers | **Known limitation, not fixed.** |
 
-After the Group A fix, the existing evaluation log records that the remaining
-unresolved entries in `0e8625` are Groups B, C, and D, with no use added or
-removed and no verdict changed; the exact snapshot counts are in
-`docs/0e8625-unresolved-diagnosis.md` and `docs/evaluation-log.md`. Groups B, C,
-and D and the two coverage misses below are deliberately not fixed
-(`docs/evaluation-log.md:172-188`).
+## Coverage misses at `@Override` and abstract-method parameter-package changes
 
-## The two coverage misses
+The two `0e8625` compiler errors not covered by an affected use are at
+`JadlerHandler.java:25` and `JadlerHandler.java:39` (neither is an unresolved-symbol gap):
 
-The two compiler errors not covered by an affected use are at
-`JadlerHandler.java:25` and `JadlerHandler.java:39`. Neither is an
-unresolved-symbol gap
-(`docs/0e8625-unresolved-diagnosis.md:103-124`;
-`docs/evaluation-log.md:30-36`).
-
-- **`JadlerHandler.java:25`.** The compiler reports that `JadlerHandler` is not
-  abstract and does not override the abstract `handle(...)` method in
-  `AbstractHandler`. On that line the `extends AbstractHandler` use and the
-  implicit `AbstractHandler#<init>()` super-constructor use are both
-  `unaffected`; there is no unresolved entry at that line. The Jetty 11
-  `Handler`/servlet-package change removes
-  `org.eclipse.jetty.server.Handler#handle(String,Request,HttpServletRequest,HttpServletResponse)`
-  while the new `AbstractHandler` declares `handle` with `jakarta.servlet`
-  parameter types. Signature canonicalization erases the `javax`/`jakarta`
-  package, so the diff records the new declaration as an added method rather
-  than a matching change. No frozen rule links a new abstract method on a
-  surviving superclass to the subclass declaration/class-level error
-  (`docs/0e8625-unresolved-diagnosis.md:103-124`;
-  `docs/evaluation-log.md:30-36`).
-- **`JadlerHandler.java:39`.** The compiler reports that the method does not
-  override or implement a method from a supertype, but the line has no use and
-  no unresolved entry. The `@Override` scan finds no old-library declaration for
-  the project method (it resolves only to the project's own method), so it emits
-  no `override` use (`docs/evaluation-log.md:30-36`;
-  `docs/0e8625-unresolved-diagnosis.md:112-124`).
-
-Both misses are a linking/coverage gap in the Jetty path, not a resolver gap.
-Covering them would require an `override`/class-level rule for a removed
-supertype method whose replacement changed parameter packages, not a resolver
-change (`docs/0e8625-unresolved-diagnosis.md:143-145`;
-`docs/evaluation-log.md:184-188`).
+- **`JadlerHandler.java:25`:** `JadlerHandler` fails to override `AbstractHandler.handle(...)` because the new `AbstractHandler` declares `handle` with `jakarta.servlet` parameters instead of `javax.servlet`. Signature canonicalization erases parameter packages, and no rule links a new abstract method on a surviving superclass to the subclass declaration.
+- **`JadlerHandler.java:39`:** `@Override` fails because the old-library declaration is gone, but the `@Override` scan resolves only to the project's own method and emits no `override` use.
 
 ## Constructor-overload limitation
 
 Constructors are not inherited. A `new C(...)` call is judged only against
 constructors declared on `C`, and an explicit or implicit `super(...)` call is
 judged only against constructors declared on the direct parent
-(`docs/analysis-schema.md:107-116`;
-`analyzer/src/main/java/bumpproof/analyzer/Linker.java:134-145`). This fixed the
-earlier `new JedisPool()` false positive, where a removed constructor on the
-superclass `Pool` had been matched to a call constructing `JedisPool`
-(`docs/evaluation-log.md:62-76`;
-`analyzer/src/test/java/bumpproof/analyzer/LinkerTest.java:156-177`).
+(`docs/analysis-schema.md`; `Linker.java:134-145`).
 
 A removed constructor is still treated as a **signature-level** match: the
 analyzer does not simulate overload resolution to decide whether a different
-constructor could accept the same call. Thus "affected" means the exact old
-signature is gone or unreachable, not that `javac` will certainly reject the
-line (`docs/evaluation-log.md:124-128`;
-`docs/analysis-schema.md:134-140`).
+constructor could accept the same call (`docs/analysis-schema.md`).
 
 Related constructor handling:
 
 - Explicit and implicit `super(...)` calls are emitted as `constructor_call`
-  uses against the direct parent, so a removed parent constructor is reported
-  while a removed grandparent constructor is not attributed to the child
-  (`docs/evaluation-log.md:70-74`;
-  `analyzer/src/test/java/bumpproof/analyzer/SourceScanTest.java:68-102`).
+  uses against the direct parent (`SourceScanTest.java:68-102`).
 - An implicit `super()` on a parent whose only applicable constructor is
-  variadic records the constructor the compiler selects, with the array
-  signature (`Parent(String...)` -> `Parent#<init>(String[])`)
-  (`docs/analysis-schema.md:110-116`;
-  `analyzer/src/test/java/bumpproof/analyzer/SourceScanTest.java:129-156`).
+  variadic records the array signature (`Parent(String...)` -> `Parent#<init>(String[])`)
+  (`SourceScanTest.java:129-156`).
 - If there is no zero-argument constructor and more than one variadic parent
-  constructor is applicable, the implicit `super()` is ambiguous and is recorded
-  as an unresolved `constructor_call` instead of picking one
-  (`docs/evaluation-log.md:130-141`;
-  `analyzer/src/test/java/bumpproof/analyzer/SourceScanTest.java:158-186`).
+  constructor is applicable, the implicit `super()` is recorded as an
+  unresolved `constructor_call` (`SourceScanTest.java:158-186`).
 - If the direct parent of an implicit `super()` cannot be resolved, the scanner
-  records an unresolved `constructor_call` instead of silently skipping the
-  class (`docs/evaluation-log.md:101-112`;
-  `analyzer/src/test/java/bumpproof/analyzer/SourceScanTest.java:224-240`).
+  records an unresolved `constructor_call` (`SourceScanTest.java:224-240`).
