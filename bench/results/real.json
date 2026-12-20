@@ -1,41 +1,41 @@
 {
   "summary": {
-    "total_cases": 137,
+    "total_cases": 178,
     "status_counts": {
-      "infra_failed": 131,
-      "evaluated": 6
+      "infra_failed": 168,
+      "evaluated": 10
     },
     "infra_reasons": {
-      "docker_unavailable": 131
+      "docker_unavailable": 168
     },
     "overall": {
-      "evaluated": 6,
+      "evaluated": 10,
       "bumpproof": {
-        "tp": 30,
-        "fp": 40,
-        "fn": 42,
-        "precision": 42.86,
-        "recall": 41.67,
-        "f1": 42.25
+        "tp": 108,
+        "fp": 58,
+        "fn": 44,
+        "precision": 65.06,
+        "recall": 71.05,
+        "f1": 67.92
       },
       "import_grep": {
-        "tp": 26,
-        "fp": 247,
-        "fn": 46,
-        "precision": 9.52,
-        "recall": 36.11,
-        "f1": 15.07
+        "tp": 85,
+        "fp": 970,
+        "fn": 67,
+        "precision": 8.06,
+        "recall": 55.92,
+        "f1": 14.08
       },
       "japicmp_names": {
-        "tp": 24,
-        "fp": 783,
+        "tp": 104,
+        "fp": 2265,
         "fn": 48,
-        "precision": 2.97,
-        "recall": 33.33,
-        "f1": 5.46
+        "precision": 4.39,
+        "recall": 68.42,
+        "f1": 8.25
       },
-      "unresolved_rate": 96.09,
-      "runtime_s": 302.72
+      "unresolved_rate": 78.38,
+      "runtime_s": 365.9
     },
     "by_split": {
       "dev": {
@@ -68,40 +68,59 @@
         "runtime_s": 302.72
       },
       "test": {
-        "evaluated": 0,
+        "evaluated": 4,
         "bumpproof": {
-          "tp": 0,
-          "fp": 0,
-          "fn": 0,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0
+          "tp": 78,
+          "fp": 18,
+          "fn": 2,
+          "precision": 81.25,
+          "recall": 97.5,
+          "f1": 88.64
         },
         "import_grep": {
-          "tp": 0,
-          "fp": 0,
-          "fn": 0,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0
+          "tp": 59,
+          "fp": 723,
+          "fn": 21,
+          "precision": 7.54,
+          "recall": 73.75,
+          "f1": 13.69
         },
         "japicmp_names": {
-          "tp": 0,
-          "fp": 0,
+          "tp": 80,
+          "fp": 1482,
           "fn": 0,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0
+          "precision": 5.12,
+          "recall": 100.0,
+          "f1": 9.74
         },
-        "unresolved_rate": 0.0,
-        "runtime_s": 0
+        "unresolved_rate": 16.67,
+        "runtime_s": 63.18
       }
     },
     "miss_causes": {
-      "extraction gap": 45
+      "extraction gap": 47,
+      "transitive": 1
     }
   },
   "cases": [
+    {
+      "sha": "00a7cc31784ac4a9cc27d506a73ae589d6df36d6",
+      "project": "quickfixj",
+      "library": "org.apache.mina:mina-core",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "01609f962f32cc2ba04fa574c79429e86b372c6b",
+      "project": "IDS-Messaging-Services",
+      "library": "org.springframework:spring-core",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
     {
       "sha": "02eedffd33cc1fe94b59372a1c1bfd91b2fc2ced",
       "project": "IDS-Messaging-Services",
@@ -166,6 +185,15 @@
       "duration_s": 0.01
     },
     {
+      "sha": "0abf7148300f40a1da0538ab060552bca4a2f1d8",
+      "project": "biapi",
+      "library": "net.sf.jasperreports:jasperreports",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "0c60d0b08c999769313bfe2335fa792efcfb0300",
       "project": "IDS-Messaging-Services",
       "library": "org.springframework:spring-web",
@@ -179,6 +207,15 @@
       "project": "LPVS",
       "library": "org.springframework:spring-core",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "0ddd0efa29634a4783358cba727d0851236aa579",
+      "project": "IDS-Messaging-Services",
+      "library": "org.springframework.boot:spring-boot-starter",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -268,6 +305,15 @@
       "duration_s": 0.0
     },
     {
+      "sha": "1506282e31f5b78fb4395a27f9ad901ef3d98c70",
+      "project": "IDS-Messaging-Services",
+      "library": "org.springframework.boot:spring-boot-starter",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "1629113f03956a230738c47397c33f8ba2d11341",
       "project": "LPVS",
       "library": "org.springframework:spring-core",
@@ -352,6 +398,15 @@
       "duration_s": 0.01
     },
     {
+      "sha": "1a2fb9f65e12d6c43a8472b9b035299b29a75ce8",
+      "project": "wicket-crudifier",
+      "library": "jakarta.validation:jakarta.validation-api",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "1c0972fc3d905b9f2a305a78f8a158a0b3fd8639",
       "project": "license-maven-plugin",
       "library": "org.apache.maven.shared:maven-dependency-tree",
@@ -365,6 +420,15 @@
       "project": "assertj-vavr",
       "library": "org.assertj:assertj-core",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "1d43bce1de6a81ac017c233d72f348d3c850299e",
+      "project": "nem",
+      "library": "org.flywaydb:flyway-core",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -392,6 +456,24 @@
       "project": "flink-faker",
       "library": "net.datafaker:datafaker",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "249c3b394540fde4fcb72f66172af5e02b9c637e",
+      "project": "polyglot-maven",
+      "library": "org.yaml:snakeyaml",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "24d4a90ec1b375751e71f33d18949405c9529d77",
+      "project": "jcabi-s3",
+      "library": "com.jcabi:jcabi-aspects",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -496,6 +578,15 @@
       "duration_s": 0.0
     },
     {
+      "sha": "3b4a91979f0d93ca4cbb79e6cfa5029a6b8eaf01",
+      "project": "jtcop",
+      "library": "org.apache.opennlp:opennlp-tools",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "3d0cc7db9d9c9420fa4f478a72067ef846ba8129",
       "project": "jooq-meta-postgres-flyway",
       "library": "org.jooq:jooq-meta",
@@ -509,6 +600,15 @@
       "project": "cdi-test",
       "library": "jakarta.interceptor:jakarta.interceptor-api",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "402082609522c66a3b790aedafd0570148a7d53f",
+      "project": "ChangeSkin",
+      "library": "org.spongepowered:spongeapi",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -604,6 +704,15 @@
       "duration_s": 0.0
     },
     {
+      "sha": "489aad6060454d0b7b34a144e0b345c5a3a199f5",
+      "project": "nem",
+      "library": "org.flywaydb:flyway-core",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "4a3efad6e00824e5814b9c8f571c9c98aad40281",
       "project": "open-pdf-sign",
       "library": "eu.europa.ec.joinup.sd-dss:dss-pades",
@@ -649,6 +758,15 @@
       "duration_s": 0.0
     },
     {
+      "sha": "5320d2638b01419a8bac95e0ee939523831a720a",
+      "project": "camunda-platform-7-mockito",
+      "library": "org.springframework:spring-context",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "54857351e0b0a655970d7e2ccdb67f175cc5d688",
       "project": "allure-maven",
       "library": "net.lingala.zip4j:zip4j",
@@ -683,6 +801,15 @@
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.01
+    },
+    {
+      "sha": "59849004763ffd66d14047d51908192ba0551a73",
+      "project": "micronaut-openapi-codegen",
+      "library": "org.springframework:spring-context",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
     },
     {
       "sha": "5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7",
@@ -740,6 +867,43 @@
       "duration_s": 0.0
     },
     {
+      "sha": "5fcd0c3ad7727850c47602b17530dc355e5bd097",
+      "project": "pitest-mutation-testing-elements-plugin",
+      "library": "org.pitest:pitest-entry",
+      "split": "test",
+      "status": "evaluated",
+      "reason": null,
+      "duration_s": 9.66,
+      "uses_total": 157,
+      "unresolved_total": 4,
+      "unresolved_rate": 2.48,
+      "bumpproof": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 25,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 26,
+        "fn": 0,
+        "precision": 3.7,
+        "recall": 100.0,
+        "f1": 7.14
+      },
+      "miss_causes": {}
+    },
+    {
       "sha": "61e96bfe3a32d6ef2e5d7912a518c78bd5474e74",
       "project": "singer",
       "library": "ch.qos.logback:logback-core",
@@ -749,10 +913,28 @@
       "duration_s": 0.0
     },
     {
+      "sha": "626631e833256a62137c1e5c35c5c5821ca700d5",
+      "project": "jooq-meta-postgres-flyway",
+      "library": "org.jooq:jooq-meta",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "67cb9570f6b1d90e2653ab5efd137af3edebc9b5",
       "project": "IDS-Messaging-Services",
       "library": "org.springframework:spring-webmvc",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "686ea4e18114ac180e35ca1c07e1f2e6dfbffbe0",
+      "project": "lithium",
+      "library": "io.dropwizard:dropwizard-core",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -839,10 +1021,37 @@
       "duration_s": 0.0
     },
     {
+      "sha": "83a25390887d8afa7d43b70070d710da3c90a7a6",
+      "project": "facebook-java-business-sdk",
+      "library": "com.squareup.okio:okio",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "8436e73fa0c913774d9792fc986c74309765ab61",
+      "project": "billy",
+      "library": "jakarta.jws:jakarta.jws-api",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "8502e85f9ee2ff90ce96b47b5904f011e81e8bb8",
       "project": "nem",
       "library": "org.flywaydb:flyway-core",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "867e69e208ff59d1f8baae7ed41d3e163a51bc65",
+      "project": "singer",
+      "library": "org.apache.thrift:libthrift",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -941,6 +1150,15 @@
       "duration_s": 0.0
     },
     {
+      "sha": "90ffd2cd31edecf778d14d0015da9ceab7e53081",
+      "project": "pay-adminusers",
+      "library": "ch.qos.logback:logback-classic",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "9218cc9c8e0018d01e2d7cfe0e77aae7b65b378f",
       "project": "wicket-crudifier",
       "library": "jakarta.validation:jakarta.validation-api",
@@ -986,10 +1204,28 @@
       "duration_s": 0.0
     },
     {
+      "sha": "979780b29cf329579fa703552f9090b23c10e81d",
+      "project": "IDS-Messaging-Services",
+      "library": "org.springframework:spring-webmvc",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "979d6237a50840cd925cc1a33c415ffbbbc42846",
       "project": "guice",
       "library": "org.apache.struts:struts2-core",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "9a8b6fc7847a0782ae4c48d0e4f7056507c0397d",
+      "project": "geostore",
+      "library": "org.jasypt:jasypt",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -1031,10 +1267,28 @@
       "duration_s": 0.0
     },
     {
+      "sha": "a26797cdeeecaa3b900ea1e0d5ec0cec66bf03ff",
+      "project": "pay-adminusers",
+      "library": "ch.qos.logback:logback-classic",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "a2b0fc53611f8705640773f18c8dd6a47eed3b7f",
       "project": "nem",
       "library": "org.flywaydb:flyway-core",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "a4c360001134c2e3a9f7fbde88a07a9fd767e78e",
+      "project": "gauge-java",
+      "library": "org.reflections:reflections",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -1080,6 +1334,15 @@
       "project": "LPVS",
       "library": "org.springframework:spring-core",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "abe29340c60b0bfe93b13b638838163cf355eb03",
+      "project": "IDS-Messaging-Services",
+      "library": "org.springframework.boot:spring-boot-starter",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -1167,6 +1430,15 @@
       "miss_causes": {}
     },
     {
+      "sha": "b2b18584e757c44b1468383252d6a9761f8097de",
+      "project": "micronaut-openapi-codegen",
+      "library": "org.springframework:spring-context",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "b2edf635da83fd076262a41751c6f773c17f3b76",
       "project": "jclouds",
       "library": "org.yaml:snakeyaml",
@@ -1194,6 +1466,15 @@
       "duration_s": 0.0
     },
     {
+      "sha": "b6a48a6e557fad1ceda680618e0a34c7b8c5c087",
+      "project": "nem",
+      "library": "org.flywaydb:flyway-core",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "b92fdfdaeea759fb558907ef8f7e3d46c170f886",
       "project": "IDS-Messaging-Services",
       "library": "org.springframework:spring-core",
@@ -1207,6 +1488,24 @@
       "project": "micronaut-openapi-codegen",
       "library": "org.springframework:spring-context",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "bcafa6f39116555a4c53882ed2cf2835594d9114",
+      "project": "IDS-Messaging-Services",
+      "library": "org.springframework:spring-webmvc",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "bdbb81614557858922836294d1d6dd3dd661f10c",
+      "project": "micronaut-openapi-codegen",
+      "library": "org.springframework:spring-context",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -1230,6 +1529,15 @@
       "duration_s": 0.0
     },
     {
+      "sha": "c32185c43be158d32c7d13c5b816991954eb45fa",
+      "project": "nem",
+      "library": "org.flywaydb:flyway-core",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "c4950c79dfe902dae8991ff722216c7ba787bf32",
       "project": "future-converter",
       "library": "org.springframework:spring-core",
@@ -1248,6 +1556,46 @@
       "duration_s": 0.0
     },
     {
+      "sha": "c7c9590a206d4fb77dd05b9df391d888e6181667",
+      "project": "scoverage-maven-plugin",
+      "library": "org.apache.maven.doxia:doxia-site-renderer",
+      "split": "test",
+      "status": "evaluated",
+      "reason": null,
+      "duration_s": 10.01,
+      "uses_total": 4,
+      "unresolved_total": 7,
+      "unresolved_rate": 63.64,
+      "bumpproof": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "import_grep": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 50.0,
+        "recall": 100.0,
+        "f1": 66.67
+      },
+      "japicmp_names": {
+        "tp": 2,
+        "fp": 19,
+        "fn": 0,
+        "precision": 9.52,
+        "recall": 100.0,
+        "f1": 17.39
+      },
+      "miss_causes": {
+        "transitive": 1,
+        "extraction gap": 2
+      }
+    },
+    {
       "sha": "c83979c19ca572bfef0fa96d73772fdbeeddd109",
       "project": "dropwizard-graphql",
       "library": "com.graphql-java-kickstart:graphql-java-servlet",
@@ -1261,6 +1609,24 @@
       "project": "IDS-Messaging-Services",
       "library": "org.springframework:spring-web",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "cb541fd65c7b9bbc3424ea927f1dab223261d156",
+      "project": "jcabi-http",
+      "library": "org.hamcrest:hamcrest-library",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "cbcafe129e143ef09401470e9d11de9758f298d0",
+      "project": "pay-adminusers",
+      "library": "ch.qos.logback:logback-classic",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -1282,6 +1648,43 @@
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
+    },
+    {
+      "sha": "d54b56b91c11f21b97d4903143b04b7c1f10c255",
+      "project": "java-pubsub-group-kafka-connector",
+      "library": "com.google.cloud:google-cloud-pubsublite",
+      "split": "test",
+      "status": "evaluated",
+      "reason": null,
+      "duration_s": 20.28,
+      "uses_total": 226,
+      "unresolved_total": 127,
+      "unresolved_rate": 35.98,
+      "bumpproof": {
+        "tp": 7,
+        "fp": 2,
+        "fn": 0,
+        "precision": 77.78,
+        "recall": 100.0,
+        "f1": 87.5
+      },
+      "import_grep": {
+        "tp": 6,
+        "fp": 78,
+        "fn": 1,
+        "precision": 7.14,
+        "recall": 85.71,
+        "f1": 13.19
+      },
+      "japicmp_names": {
+        "tp": 7,
+        "fp": 337,
+        "fn": 0,
+        "precision": 2.03,
+        "recall": 100.0,
+        "f1": 3.99
+      },
+      "miss_causes": {}
     },
     {
       "sha": "d675fa18d22f8ad374f8d6cb7e0dfd9b1f18cc58",
@@ -1356,6 +1759,15 @@
       "duration_s": 0.0
     },
     {
+      "sha": "e14e4c4fa02468ad27d303785c26539a6b3b8eab",
+      "project": "IDS-Messaging-Services",
+      "library": "org.springframework:spring-webmvc",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "e47fd8edc5227b6852ebd2466dd89049c9907b80",
       "project": "LPVS",
       "library": "org.springframework:spring-core",
@@ -1374,10 +1786,56 @@
       "duration_s": 0.0
     },
     {
+      "sha": "ea03f6488449fcfe8cd0a678b4c64891e1427a32",
+      "project": "JRedisGraph",
+      "library": "redis.clients:jedis",
+      "split": "test",
+      "status": "evaluated",
+      "reason": null,
+      "duration_s": 23.23,
+      "uses_total": 323,
+      "unresolved_total": 4,
+      "unresolved_rate": 1.22,
+      "bumpproof": {
+        "tp": 70,
+        "fp": 14,
+        "fn": 0,
+        "precision": 83.33,
+        "recall": 100.0,
+        "f1": 90.91
+      },
+      "import_grep": {
+        "tp": 51,
+        "fp": 618,
+        "fn": 19,
+        "precision": 7.62,
+        "recall": 72.86,
+        "f1": 13.8
+      },
+      "japicmp_names": {
+        "tp": 70,
+        "fp": 1100,
+        "fn": 0,
+        "precision": 5.98,
+        "recall": 100.0,
+        "f1": 11.29
+      },
+      "miss_causes": {}
+    },
+    {
       "sha": "ea33b5101edffc0242967cbf21c1016378b18483",
       "project": "nem",
       "library": "org.flywaydb:flyway-core",
       "split": "dev",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "eb82573b99b6d9688e557d3490fa5d3e9512c99b",
+      "project": "jooq-meta-postgres-flyway",
+      "library": "org.jooq:jooq-meta",
+      "split": "test",
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.0
@@ -1494,6 +1952,15 @@
       "duration_s": 0.0
     },
     {
+      "sha": "fe31c5e11259881e9dce66d325d1b8b8ed8afc81",
+      "project": "IDS-Messaging-Services",
+      "library": "org.springframework.boot:spring-boot-starter",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
       "sha": "fe57fca108ccd8ea9b98666075fbc3237874c314",
       "project": "IDS-Messaging-Services",
       "library": "org.springframework:spring-web",
@@ -1510,6 +1977,24 @@
       "status": "infra_failed",
       "reason": "docker_unavailable",
       "duration_s": 0.01
+    },
+    {
+      "sha": "feb582661e77de66eadaa7550720a8751b266ee4",
+      "project": "liquibase-mssql",
+      "library": "org.liquibase:liquibase-core",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
+    },
+    {
+      "sha": "ff8b5b61548d50cf60b77784a181e917cb35033b",
+      "project": "junit-quickcheck",
+      "library": "org.mockito:mockito-core",
+      "split": "test",
+      "status": "infra_failed",
+      "reason": "docker_unavailable",
+      "duration_s": 0.0
     }
   ]
 }
