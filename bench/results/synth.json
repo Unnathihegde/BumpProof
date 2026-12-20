@@ -1,29 +1,29 @@
 {
-  "case_count": 65,
+  "case_count": 66,
   "overall": {
     "bumpproof": {
-      "tp": 45,
-      "fp": 8,
-      "fn": 21,
-      "precision": 84.91,
-      "recall": 68.18,
-      "f1": 75.63
+      "tp": 48,
+      "fp": 6,
+      "fn": 19,
+      "precision": 88.89,
+      "recall": 71.64,
+      "f1": 79.34
     },
     "import_grep": {
       "tp": 43,
-      "fp": 69,
-      "fn": 23,
-      "precision": 38.39,
-      "recall": 65.15,
-      "f1": 48.31
+      "fp": 71,
+      "fn": 24,
+      "precision": 37.72,
+      "recall": 64.18,
+      "f1": 47.51
     },
     "japicmp_names": {
-      "tp": 52,
+      "tp": 53,
       "fp": 20,
       "fn": 14,
-      "precision": 72.22,
-      "recall": 78.79,
-      "f1": 75.36
+      "precision": 72.6,
+      "recall": 79.1,
+      "f1": 75.71
     }
   },
   "by_kind": {
@@ -460,25 +460,25 @@
       }
     },
     "multiline_chains": {
-      "cases": 2,
+      "cases": 3,
       "bumpproof": {
-        "tp": 0,
-        "fp": 2,
-        "fn": 2,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
       },
       "import_grep": {
         "tp": 0,
-        "fp": 4,
-        "fn": 2,
+        "fp": 6,
+        "fn": 3,
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0
       },
       "japicmp_names": {
-        "tp": 2,
+        "tp": 3,
         "fp": 0,
         "fn": 0,
         "precision": 100.0,
@@ -3015,12 +3015,12 @@
         ]
       ],
       "bumpproof": {
-        "tp": 0,
-        "fp": 1,
-        "fn": 1,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
       },
       "import_grep": {
         "tp": 0,
@@ -3041,7 +3041,7 @@
       "pred_bumpproof": [
         [
           "src/main/java/demo/app/App.java",
-          5
+          7
         ]
       ],
       "unresolved_count": 0
@@ -3056,12 +3056,12 @@
         ]
       ],
       "bumpproof": {
-        "tp": 0,
-        "fp": 1,
-        "fn": 1,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
       },
       "import_grep": {
         "tp": 0,
@@ -3082,7 +3082,7 @@
       "pred_bumpproof": [
         [
           "src/main/java/demo/app/App.java",
-          5
+          6
         ]
       ],
       "unresolved_count": 0
@@ -3261,6 +3261,47 @@
         [
           "src/main/java/demo/app/App.java",
           4
+        ]
+      ],
+      "unresolved_count": 0
+    },
+    {
+      "name": "66_multiline_chain_static_factory",
+      "change_kind": "multiline_chains",
+      "truth": [
+        [
+          "src/main/java/demo/app/App.java",
+          7
+        ]
+      ],
+      "bumpproof": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "import_grep": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "japicmp_names": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "pred_bumpproof": [
+        [
+          "src/main/java/demo/app/App.java",
+          7
         ]
       ],
       "unresolved_count": 0

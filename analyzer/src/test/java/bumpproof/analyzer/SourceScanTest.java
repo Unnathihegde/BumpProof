@@ -267,6 +267,31 @@ class SourceScanTest {
                 u.line == 4 && "method_call".equals(u.kind) && u.symbol.contains("nested()")));
     }
 
+    @Test
+    void multilineCallChainUsesMemberNameLine(@TempDir Path dir) throws Exception {
+        write(dir, "src/main/java/demo/library/Builder.java",
+                "package demo.library;\n"
+                        + "public class Builder {\n"
+                        + "  public Builder step() { return this; }\n"
+                        + "  public void build() {}\n"
+                        + "}\n");
+        Path file = write(dir, "src/main/java/demo/App.java",
+                "package demo;\n"
+                        + "import demo.library.Builder;\n"
+                        + "class App {\n"
+                        + "  void run(Builder b) {\n"
+                        + "    b\n"
+                        + "      .step()\n"
+                        + "      .build();\n"
+                        + "  }\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        assertTrue(r.uses.stream().anyMatch(u -> u.line == 6 && u.symbol.endsWith("#step()")));
+        assertTrue(r.uses.stream().anyMatch(u -> u.line == 7 && u.symbol.endsWith("#build()")));
+    }
+
     private static HierarchyProbe noHierarchy() {
         return new HierarchyProbe() {
             @Override

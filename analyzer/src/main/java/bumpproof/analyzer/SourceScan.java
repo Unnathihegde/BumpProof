@@ -128,6 +128,7 @@ public final class SourceScan {
         }
 
         for (MethodCallExpr call : cu.findAll(MethodCallExpr.class)) {
+            Node anchor = call.getName().getBegin().isPresent() ? call.getName() : call;
             try {
                 ResolvedMethodDeclaration m = call.resolve();
                 String owner = m.declaringType().getQualifiedName();
@@ -136,10 +137,10 @@ public final class SourceScan {
                 }
                 String symbol = Canon.signature(owner, m.getName(), paramTypes(m));
                 String receiver = receiverType(call.getScope().orElse(null));
-                addUse(rel, call, "method_call", symbol, owner, receiver,
-                        m.getReturnType().describe(), lineText(lines, call));
+                addUse(rel, anchor, "method_call", symbol, owner, receiver,
+                        m.getReturnType().describe(), lineText(lines, anchor));
             } catch (Throwable e) {
-                addUnresolved(rel, call, "method_call", lineText(lines, call), e, importsLibrary);
+                addUnresolved(rel, anchor, "method_call", lineText(lines, anchor), e, importsLibrary);
             }
         }
 
@@ -161,6 +162,7 @@ public final class SourceScan {
         addSuperConstructorUses(rel, cu, lines, importsLibrary);
 
         for (FieldAccessExpr access : cu.findAll(FieldAccessExpr.class)) {
+            Node anchor = access.getName().getBegin().isPresent() ? access.getName() : access;
             try {
                 ResolvedValueDeclaration v = access.resolve();
                 if (!v.isField()) {
@@ -171,10 +173,10 @@ public final class SourceScan {
                 if (!inLibrary(owner)) {
                     continue;
                 }
-                addUse(rel, access, "field_access", owner + "#" + f.getName(), owner,
-                        receiverType(access.getScope()), f.getType().describe(), lineText(lines, access));
+                addUse(rel, anchor, "field_access", owner + "#" + f.getName(), owner,
+                        receiverType(access.getScope()), f.getType().describe(), lineText(lines, anchor));
             } catch (Throwable e) {
-                addUnresolved(rel, access, "field_access", lineText(lines, access), e, importsLibrary);
+                addUnresolved(rel, anchor, "field_access", lineText(lines, anchor), e, importsLibrary);
             }
         }
 
