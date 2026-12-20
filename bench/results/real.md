@@ -8,10 +8,10 @@ Infra failure reasons: `docker_unavailable`: 131
 
 | Scope / Tool | TP | FP | FN | Precision% | Recall% | F1% | Unresolved% | Runtime (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `overall` / `bumpproof` | 30 | 40 | 42 | 42.86 | 41.67 | 42.25 | 96.88 | 337.89 |
+| `overall` / `bumpproof` | 30 | 40 | 42 | 42.86 | 41.67 | 42.25 | 96.09 | 302.72 |
 | `overall` / `import_grep` | 26 | 247 | 46 | 9.52 | 36.11 | 15.07 | - | - |
 | `overall` / `japicmp_names` | 24 | 783 | 48 | 2.97 | 33.33 | 5.46 | - | - |
-| `dev` / `bumpproof` | 30 | 40 | 42 | 42.86 | 41.67 | 42.25 | 96.88 | 337.89 |
+| `dev` / `bumpproof` | 30 | 40 | 42 | 42.86 | 41.67 | 42.25 | 96.09 | 302.72 |
 | `dev` / `import_grep` | 26 | 247 | 46 | 9.52 | 36.11 | 15.07 | - | - |
 | `dev` / `japicmp_names` | 24 | 783 | 48 | 2.97 | 33.33 | 5.46 | - | - |
 | `test` / `bumpproof` | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |

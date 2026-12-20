@@ -292,6 +292,27 @@ class SourceScanTest {
         assertTrue(r.uses.stream().anyMatch(u -> u.line == 7 && u.symbol.endsWith("#build()")));
     }
 
+    @Test
+    void lombokSlf4jAndDataCallsAreNotRecordedAsUnresolved(@TempDir Path dir) throws Exception {
+        Path file = write(dir, "src/main/java/demo/App.java",
+                "package demo;\n"
+                        + "@interface Slf4j {}\n"
+                        + "@interface Data {}\n"
+                        + "@Slf4j\n"
+                        + "@Data\n"
+                        + "class App {\n"
+                        + "  private int value;\n"
+                        + "  void run(App other) {\n"
+                        + "    log.info(\"hello\");\n"
+                        + "    other.getValue();\n"
+                        + "  }\n"
+                        + "}\n");
+
+        SourceScan.Result r = scanWithSources(dir, file);
+
+        assertTrue(r.unresolved.isEmpty(), "Lombok synthetic calls should not inflate unresolved: " + r.unresolved);
+    }
+
     private static HierarchyProbe noHierarchy() {
         return new HierarchyProbe() {
             @Override

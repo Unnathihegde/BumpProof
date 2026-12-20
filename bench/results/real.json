@@ -34,8 +34,8 @@
         "recall": 33.33,
         "f1": 5.46
       },
-      "unresolved_rate": 96.88,
-      "runtime_s": 337.89
+      "unresolved_rate": 96.09,
+      "runtime_s": 302.72
     },
     "by_split": {
       "dev": {
@@ -64,8 +64,8 @@
           "recall": 33.33,
           "f1": 5.46
         },
-        "unresolved_rate": 96.88,
-        "runtime_s": 337.89
+        "unresolved_rate": 96.09,
+        "runtime_s": 302.72
       },
       "test": {
         "evaluated": 0,
@@ -118,7 +118,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.01
+      "duration_s": 0.0
     },
     {
       "sha": "067f5d2c81ff87c90755f4ed48f62eb5faa8ecf9",
@@ -163,7 +163,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.0
+      "duration_s": 0.01
     },
     {
       "sha": "0c60d0b08c999769313bfe2335fa792efcfb0300",
@@ -208,7 +208,7 @@
       "split": "dev",
       "status": "evaluated",
       "reason": null,
-      "duration_s": 38.3,
+      "duration_s": 40.4,
       "uses_total": 5,
       "unresolved_total": 10,
       "unresolved_rate": 66.67,
@@ -247,7 +247,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.0
+      "duration_s": 0.01
     },
     {
       "sha": "11c09e31119c28ea91a9777b2ce8893bca483493",
@@ -256,7 +256,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.01
+      "duration_s": 0.0
     },
     {
       "sha": "14fc5fa696f499cac48401b3a86882b3bf7d9b82",
@@ -265,7 +265,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.01
+      "duration_s": 0.0
     },
     {
       "sha": "1629113f03956a230738c47397c33f8ba2d11341",
@@ -301,7 +301,7 @@
       "split": "dev",
       "status": "evaluated",
       "reason": null,
-      "duration_s": 60.01,
+      "duration_s": 54.29,
       "uses_total": 24,
       "unresolved_total": 88,
       "unresolved_rate": 78.57,
@@ -340,7 +340,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.0
+      "duration_s": 0.01
     },
     {
       "sha": "1820a966ae02ad8df44d0a0106cba65ceaf3aa95",
@@ -349,7 +349,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.0
+      "duration_s": 0.01
     },
     {
       "sha": "1c0972fc3d905b9f2a305a78f8a158a0b3fd8639",
@@ -547,7 +547,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.01
+      "duration_s": 0.0
     },
     {
       "sha": "433fbc0ee1192ca4aa69f337fd3b530ec94906e9",
@@ -556,7 +556,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.01
+      "duration_s": 0.0
     },
     {
       "sha": "43b3a858b77ec27fc8946aba292001c3de465012",
@@ -574,7 +574,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.0
+      "duration_s": 0.01
     },
     {
       "sha": "44e6ae1bd9fea04c5c6edeee53c673e7c0310dff",
@@ -682,7 +682,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.0
+      "duration_s": 0.01
     },
     {
       "sha": "5b90c67ef2d2ebb296534ea2ce8d8955cf6854c7",
@@ -691,10 +691,10 @@
       "split": "dev",
       "status": "evaluated",
       "reason": null,
-      "duration_s": 52.4,
+      "duration_s": 42.84,
       "uses_total": 9,
-      "unresolved_total": 979,
-      "unresolved_rate": 99.09,
+      "unresolved_total": 892,
+      "unresolved_rate": 99.0,
       "bumpproof": {
         "tp": 4,
         "fp": 5,
@@ -755,7 +755,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.01
+      "duration_s": 0.0
     },
     {
       "sha": "6ac25d3a60ea29a41a37ad47b7feb2908ee84fff",
@@ -827,7 +827,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.01
+      "duration_s": 0.0
     },
     {
       "sha": "7f7de81d28b68b091bef2e6f6ffd1836167be6ea",
@@ -890,7 +890,7 @@
       "split": "dev",
       "status": "evaluated",
       "reason": null,
-      "duration_s": 13.94,
+      "duration_s": 14.45,
       "uses_total": 10,
       "unresolved_total": 1,
       "unresolved_rate": 9.09,
@@ -947,7 +947,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.01
+      "duration_s": 0.0
     },
     {
       "sha": "923a6b2027e3ca1762deb6a60fc0a768c284122b",
@@ -1010,7 +1010,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.06
+      "duration_s": 0.0
     },
     {
       "sha": "9dbbd30590fa87f3e719615e0816c231106e01de",
@@ -1100,7 +1100,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.01
+      "duration_s": 0.0
     },
     {
       "sha": "ae17c8e47b93596cffeb2ec9241465cf39c7f8eb",
@@ -1118,7 +1118,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.0
+      "duration_s": 0.01
     },
     {
       "sha": "b19ea99f63b85bbe2bcbdb67bd57459a79f4e677",
@@ -1127,7 +1127,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.02
+      "duration_s": 0.01
     },
     {
       "sha": "b1a941400d68445d76056ab8833cd6d2e3455954",
@@ -1136,10 +1136,10 @@
       "split": "dev",
       "status": "evaluated",
       "reason": null,
-      "duration_s": 108.5,
+      "duration_s": 91.68,
       "uses_total": 45,
-      "unresolved_total": 1851,
-      "unresolved_rate": 97.63,
+      "unresolved_total": 1498,
+      "unresolved_rate": 97.08,
       "bumpproof": {
         "tp": 2,
         "fp": 0,
@@ -1362,7 +1362,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.0
+      "duration_s": 0.02
     },
     {
       "sha": "e70bd198fa1e1d65f86e071b8ebdd021141cfa95",
@@ -1371,7 +1371,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.05
+      "duration_s": 0.0
     },
     {
       "sha": "ea33b5101edffc0242967cbf21c1016378b18483",
@@ -1407,10 +1407,10 @@
       "split": "dev",
       "status": "evaluated",
       "reason": null,
-      "duration_s": 64.74,
+      "duration_s": 59.06,
       "uses_total": 23,
-      "unresolved_total": 669,
-      "unresolved_rate": 96.68,
+      "unresolved_total": 363,
+      "unresolved_rate": 94.04,
       "bumpproof": {
         "tp": 5,
         "fp": 18,
@@ -1509,7 +1509,7 @@
       "split": "dev",
       "status": "infra_failed",
       "reason": "docker_unavailable",
-      "duration_s": 0.0
+      "duration_s": 0.01
     }
   ]
 }

@@ -140,7 +140,9 @@ public final class SourceScan {
                 addUse(rel, anchor, "method_call", symbol, owner, receiver,
                         m.getReturnType().describe(), lineText(lines, anchor));
             } catch (Throwable e) {
-                addUnresolved(rel, anchor, "method_call", lineText(lines, anchor), e, importsLibrary);
+                if (!isLombokSyntheticCall(cu, call)) {
+                    addUnresolved(rel, anchor, "method_call", lineText(lines, anchor), e, importsLibrary);
+                }
             }
         }
 
@@ -214,6 +216,35 @@ public final class SourceScan {
 
         addOverrideUses(rel, cu, lines, importsLibrary);
         addInheritedImplementations(rel, cu, lines);
+    }
+
+    private boolean isLombokSyntheticCall(CompilationUnit cu, MethodCallExpr call) {
+        String scopeText = call.getScope().map(Object::toString).orElse("");
+        if (("log".equals(scopeText) || "this.log".equals(scopeText))
+                && !libraryPrefixes.contains("org.slf4j")) {
+            boolean hasLogger = call.findAncestor(ClassOrInterfaceDeclaration.class)
+                    .map(c -> hasAnyAnnotation(c, Set.of("Slf4j", "Log", "Log4j", "Log4j2", "CommonsLog", "XSlf4j")))
+                    .orElse(false);
+            if (hasLogger) {
+                return true;
+            }
+        }
+        String name = call.getNameAsString();
+        if ((name.startsWith("get") || name.startsWith("is") || name.startsWith("set"))
+                && name.length() > 2) {
+            return cu.findAll(ClassOrInterfaceDeclaration.class).stream()
+                    .anyMatch(c -> hasAnyAnnotation(c, Set.of("Getter", "Setter", "Data")));
+        }
+        return false;
+    }
+
+    private static boolean hasAnyAnnotation(ClassOrInterfaceDeclaration decl, Set<String> names) {
+        return decl.getAnnotations().stream().anyMatch(a -> {
+            String n = a.getNameAsString();
+            int dot = n.lastIndexOf('.');
+            String simple = dot >= 0 ? n.substring(dot + 1) : n;
+            return names.contains(simple);
+        });
     }
 
     private void addStaticImportUse(String rel, ImportDeclaration imp, String name, String[] lines) {
