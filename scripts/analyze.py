@@ -738,7 +738,7 @@ def build_analyzer(rebuild: bool) -> None:
     home = java_home()
     if home:
         env["JAVA_HOME"] = home
-    print(f"building analyzer (first build downloads dependencies) ...")
+    print("building analyzer (first build downloads dependencies) ...")
     p = run([str(mvn), "-B", "-f", str(ANALYZER_DIR / "pom.xml"), "package"],
             timeout=1800, env=env)
     if p.returncode != 0:
